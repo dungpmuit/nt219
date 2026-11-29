@@ -1,0 +1,5 @@
+# Keep raw and generated datasets out of Git.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
