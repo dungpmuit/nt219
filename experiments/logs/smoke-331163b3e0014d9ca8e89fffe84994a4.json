@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "run_id": "331163b3e0014d9ca8e89fffe84994a4",
+  "config_sha256": "328a4e91c6c8007b91bfa2f5b07b75272a226a54235ad30437d5c94974c967e5",
+  "dataset": "ASCAD v1 fixed key",
+  "dataset_path": "data/raw/ASCAD.h5",
+  "seed": 42,
+  "seed_check": [
+    89,
+    773,
+    654
+  ],
+  "python_version": "3.12.10",
+  "numpy_version": "2.5.5",
+  "h5py_version": "3.16.0"
+}

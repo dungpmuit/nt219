@@ -1,0 +1,6 @@
+{
+  "dataset": "ASCAD v1 fixed key",
+  "dataset_path": "data/raw/ASCAD.h5",
+  "seed": 42,
+  "log_dir": "experiments/logs"
+}

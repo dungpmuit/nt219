@@ -3,3 +3,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+
+# Local Python environment and cache.
+.venv/
+__pycache__/

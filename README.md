@@ -13,3 +13,17 @@
 | `experiments/` | Log chạy và kết quả thí nghiệm |
 | `notebooks/` | Notebook khám phá dữ liệu |
 | `report/` | Báo cáo đồ án |
+
+## Chạy thử cấu hình ASCAD
+
+Yêu cầu Python 3.12. Mở PowerShell tại thư mục gốc của repo và chạy:
+
+```powershell
+python3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe .\src\data\smoke_config.py .\configs\ascad.json
+```
+
+Có thể dùng `python` thay cho `python3.12` nếu `python --version` hiển thị Python 3.12.
+
+Script đọc cấu hình ASCAD v1 fixed key và dùng seed trong `configs/ascad.json`. Lệnh in `OK - Log: ...` khi tạo được log JSON trong `experiments/logs/` có `run_id`, `config_sha256`, `seed` và phiên bản môi trường. Bước chạy thử này có thể thực hiện trước khi chuẩn bị tệp `ASCAD.h5`.
