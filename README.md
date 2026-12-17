@@ -27,3 +27,16 @@ python3.12 -m venv .venv
 Có thể dùng `python` thay cho `python3.12` nếu `python --version` hiển thị Python 3.12.
 
 Script đọc cấu hình ASCAD v1 fixed key và dùng seed trong `configs/ascad.json`. Lệnh in `OK - Log: ...` khi tạo được log JSON trong `experiments/logs/` có `run_id`, `config_sha256`, `seed` và phiên bản môi trường. Bước chạy thử này có thể thực hiện trước khi chuẩn bị tệp `ASCAD.h5`.
+
+## T11.2 — Chạy thử loader ASCAD
+
+Chạy từ thư mục gốc của repo sau khi chuẩn bị `data/raw/ASCAD.h5`
+theo T11.1 và cài môi trường theo T10.2.
+
+```powershell
+.\.venv\Scripts\python.exe .\src\data\ascad_loader.py --config .\configs\ascad.json ascad_fk_000000 ascad_fk_049999
+```
+
+Kết quả mong đợi là hai trace, mỗi trace có 700 mẫu, kiểu `int8`
+và `desync = 0`. Log tại `experiments/logs/t11.2-loader-smoke.txt`
+cũng ghi kết quả kiểm thử khi thiếu trường `desync`.
