@@ -9,7 +9,7 @@ import numpy as np
 
 
 config_path = Path(sys.argv[1])
-config_bytes = config_path.read_bytes()
+config_bytes = config_path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
 config = json.loads(config_bytes.decode("utf-8-sig"))
 rng = np.random.default_rng(config["seed"])
 
@@ -18,6 +18,7 @@ log = {
     "status": "ok",
     "run_id": run_id,
     "config_sha256": hashlib.sha256(config_bytes).hexdigest(),
+    "config_hash_mode": "sha256-lf",
     "dataset": config["dataset"],
     "dataset_path": config["dataset_path"],
     "seed": config["seed"],

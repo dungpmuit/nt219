@@ -1,6 +1,6 @@
 # NT219 — Topic 01
 
-Đồ án đánh giá rò rỉ kênh kề của triển khai AES theo Track A.
+Đồ án đánh giá rò rỉ kênh bên của triển khai AES theo Track A.
 
 | Thư mục | Nội dung |
 |---|---|
@@ -51,3 +51,9 @@ Chạy từ thư mục gốc của repo trong PowerShell.
 ```
 
 Minh chứng nằm ở `experiments/logs/t13.2-integrity.txt`.
+
+## Xác minh cấu hình và nguồn dữ liệu
+
+`config_sha256` trong log smoke test được tính sau khi chuẩn hóa dấu xuống dòng của tệp cấu hình về LF. `config_hash_mode` ghi quy ước `sha256-lf` để có thể đối chiếu giữa các máy.
+
+Hồ sơ nguồn, phiên bản, checksum và thông tin bàn giao manifest nằm ở `data/manifests/dataset_manifest.json`.

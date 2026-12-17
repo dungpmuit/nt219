@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "dataset_id": "ascad_v1_fixed_key",
+  "source": {
+    "publisher": "ANSSI",
+    "distribution_url": "https://www.data.gouv.fr/api/1/datasets/r/e7ab6f9e-79bf-431f-a5ed-faf0ebe9b08e",
+    "dataset_page": "https://www.data.gouv.fr/datasets/ascad",
+    "upstream_repository": "https://github.com/ANSSI-FR/ASCAD",
+    "upstream_commit": "5d0086353269fe03ebf447e8a7ae85a80d071c56",
+    "license_dataset_portal": "Licence Ouverte / Open Licence",
+    "license_upstream_repository": "BSD"
+  },
+  "verification": {
+    "downloaded_at": "2026-12-16",
+    "downloaded_at_basis": "Local archive creation and last-write dates (UTC+07:00); exact completion time unverified.",
+    "verified_at": "2026-12-17",
+    "verified_sha256": true,
+    "evidence": "https://github.com/dungpmuit/nt219/blob/c0cb9d026af5fa29252f2c7f4bd6f3e96c3e3af0/data/manifests/t11.1-ascad-source.md"
+  },
+  "files": [
+    {
+      "name": "ASCAD_data.zip",
+      "sha256": "a6884faf97133f9397aeb1af247dc71ab7616f3c181190f127ea4c474a0ad72c",
+      "bytes": 4435199469
+    },
+    {
+      "name": "ASCAD.h5",
+      "sha256": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91",
+      "bytes": 46566904,
+      "repo_local_path": "data/raw/ASCAD.h5",
+      "read_only": true
+    },
+    {
+      "name": "ATMega8515_raw_traces.h5",
+      "sha256": "51e722f6c63a590ce2c4633c9a9534e8e1b22a9cde8e4532e32c11ac089d4625",
+      "bytes": 6003842144,
+      "read_only": true
+    }
+  ],
+  "trace_manifest": {
+    "name": "manifest.csv",
+    "source": "https://drive.google.com/file/d/1lBnq-PQWHU8N4hTvJ28SE_ztL06JuVoA/view",
+    "sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+    "rows": 60000,
+    "grouping_rule_version": "g-v0",
+    "group_labels": {
+      "A": 0,
+      "B": 1
+    },
+    "label_definition": "https://docs.google.com/document/d/19881ykUE9AFPBgXkU4cH0jTAQdsryRFBUgfnU5zViXY",
+    "group_counts": {
+      "train": {
+        "A": 20015,
+        "B": 19985
+      },
+      "validation": {
+        "A": 5004,
+        "B": 4996
+      },
+      "final_test": {
+        "A": 4940,
+        "B": 5060
+      }
+    },
+    "session_id_available": false,
+    "device_count": 1,
+    "interpretation_scope": "One acquisition campaign and one device. Metadata assumptions remain subject to E1 review.",
+    "integrity_evidence": "https://github.com/dungpmuit/nt219/blob/530a281688d8b03d07f9c78dca32f9f79b6fb43f/experiments/logs/t13.2-integrity.txt"
+  },
+  "generator_provenance": {
+    "reported_name": "make_manifest.py",
+    "reported_sha256": "e33041b4a6d48e6b90ed8313a4f7b98acd66b3f589db4d6cca1fc37adadba0eb",
+    "report": "https://docs.google.com/document/d/1bqKo5iZJ4BKsDxRQvYPH9Pk2Y19n0YQIPnZ-W5zNrgw",
+    "repository_commit": null
+  }
+}
