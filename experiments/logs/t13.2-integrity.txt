@@ -1,0 +1,60 @@
+﻿{
+  "status": "PASS",
+  "manifest": {
+    "sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+    "unique_ids": 60000,
+    "g1_counts": {
+      "train": {
+        "0": 20015,
+        "1": 19985
+      },
+      "val": {
+        "1": 4996,
+        "0": 5004
+      },
+      "final_test": {
+        "1": 5060,
+        "0": 4940
+      }
+    }
+  },
+  "dataset_sha256": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91",
+  "profiling_samples_checked": [
+    {
+      "trace_id": "ascad_fk_000000",
+      "source_group": "Profiling_traces",
+      "source_index": 0,
+      "desync": 0,
+      "shape": [
+        700
+      ],
+      "dtype": "int8",
+      "min": -63,
+      "max": 38
+    },
+    {
+      "trace_id": "ascad_fk_024999",
+      "source_group": "Profiling_traces",
+      "source_index": 24999,
+      "desync": 0,
+      "shape": [
+        700
+      ],
+      "dtype": "int8",
+      "min": -61,
+      "max": 38
+    },
+    {
+      "trace_id": "ascad_fk_049999",
+      "source_group": "Profiling_traces",
+      "source_index": 49999,
+      "desync": 0,
+      "shape": [
+        700
+      ],
+      "dtype": "int8",
+      "min": -61,
+      "max": 35
+    }
+  ]
+}

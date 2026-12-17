@@ -40,3 +40,14 @@ theo T11.1 và cài môi trường theo T10.2.
 Kết quả mong đợi là hai trace, mỗi trace có 700 mẫu, kiểu `int8`
 và `desync = 0`. Log tại `experiments/logs/t11.2-loader-smoke.txt`
 cũng ghi kết quả kiểm thử khi thiếu trường `desync`.
+
+## T13.2 — Kiểm tra tính toàn vẹn ASCAD
+
+Đặt manifest Kiệt bàn giao tại `w3/fromKiet/manifest.csv`.
+Chạy từ thư mục gốc của repo trong PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.data.audit_ascad --config .\configs\ascad.json --manifest .\w3\fromKiet\manifest.csv
+```
+
+Minh chứng nằm ở `experiments/logs/t13.2-integrity.txt`.
