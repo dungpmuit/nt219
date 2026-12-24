@@ -52,6 +52,10 @@ Chạy từ thư mục gốc của repo trong PowerShell.
 
 Minh chứng nằm ở `experiments/logs/t13.2-integrity.txt`.
 
+## T14.1 — Kiểm tra toàn vẹn 50.000 trace
+
+[Hồ sơ T14.1](report/T14.1/README.md) gồm kết quả trên train và validation, danh sách lỗi và log chạy để duyệt chéo.
+
 ## Xác minh cấu hình và nguồn dữ liệu
 
 `config_sha256` trong log smoke test được tính sau khi chuẩn hóa dấu xuống dòng của tệp cấu hình về LF. `config_hash_mode` ghi quy ước `sha256-lf` để có thể đối chiếu giữa các máy.

@@ -1,0 +1,79 @@
+{
+  "run_id": "integrity-20261221T081228Z-30ccee2f",
+  "started_at_utc": "2026-12-21T08:12:28.973154+00:00",
+  "git_commit": "832a923e41395511bd5d6f4cdbf29308ef3ff0e0",
+  "manifest_path": "w3/fromKiet/manifest.csv",
+  "config_path": "configs/ascad.json",
+  "manifest_sha256_reference": "src/data/audit_ascad.py::MANIFEST_SHA256",
+  "validation_manifest_value": "val",
+  "splits_scanned": [
+    "train",
+    "val"
+  ],
+  "hdf5_dataset_scanned": "Profiling_traces/traces",
+  "expected_trace_shape": [
+    700
+  ],
+  "expected_dtype": "int8",
+  "checks": [
+    "manifest_sha256",
+    "duplicate_trace_id",
+    "shape",
+    "dtype",
+    "nan",
+    "inf"
+  ],
+  "duplicate_scope": "combined train and val; every occurrence of a repeated ID is counted",
+  "python_version": "3.12.16",
+  "numpy_version": "2.5.5",
+  "h5py_version": "3.16.0",
+  "manifest_sha256_expected": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+  "manifest_sha256_actual": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+  "manifest_sha256_matches": true,
+  "hdf5_path": "data/raw/ASCAD.h5",
+  "status": "PASS",
+  "duplicate_unique_ids": 0,
+  "development_traces_read": 50000,
+  "error_rows": 0,
+  "summary": [
+    {
+      "split": "train",
+      "manifest_rows": 40000,
+      "traces_read": 40000,
+      "manifest_sha256_matches": true,
+      "duplicate_id_rows": 0,
+      "shape_error_rows": 0,
+      "dtype_error_rows": 0,
+      "nan_rows": 0,
+      "inf_rows": 0,
+      "nan_values": 0,
+      "inf_values": 0,
+      "error_rows": 0,
+      "observed_shapes": "{\"(700,)\": 40000}",
+      "observed_dtypes": "{\"int8\": 40000}"
+    },
+    {
+      "split": "validation",
+      "manifest_rows": 10000,
+      "traces_read": 10000,
+      "manifest_sha256_matches": true,
+      "duplicate_id_rows": 0,
+      "shape_error_rows": 0,
+      "dtype_error_rows": 0,
+      "nan_rows": 0,
+      "inf_rows": 0,
+      "nan_values": 0,
+      "inf_values": 0,
+      "error_rows": 0,
+      "observed_shapes": "{\"(700,)\": 10000}",
+      "observed_dtypes": "{\"int8\": 10000}"
+    }
+  ],
+  "outputs": [
+    "integrity_summary.csv",
+    "integrity_errors.csv",
+    "integrity_run.json"
+  ],
+  "finished_at_utc": "2026-12-21T08:12:29.628088+00:00",
+  "exit_code": 0
+}
