@@ -1,0 +1,66 @@
+{
+  "started_at": "2026-12-26T00:43:53+07:00",
+  "finished_at": "2026-12-26T00:56:29+07:00",
+  "command": "python -m src.measure_cost configs/ml_v1.json experiments/logs/ml",
+  "config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "cpu_count": 2,
+  "machine": "x86_64",
+  "final_test_read": false,
+  "rows": [
+    {
+      "model": "logreg",
+      "parameters": 701,
+      "epochs": null,
+      "train_seconds": 1.7,
+      "rss_before_mb": 1000,
+      "rss_peak_mb": 1000,
+      "val_auc": 0.6748361860024449,
+      "val_auc_logged": 0.674836186002445
+    },
+    {
+      "model": "rf",
+      "parameters": 2049044,
+      "epochs": null,
+      "train_seconds": 39.4,
+      "rss_before_mb": 1000,
+      "rss_peak_mb": 1087,
+      "val_auc": 0.6608204898586604,
+      "val_auc_logged": 0.6608204898586603
+    },
+    {
+      "model": "mlp",
+      "parameters": 180225,
+      "epochs": 33,
+      "train_seconds": 29.7,
+      "rss_before_mb": 1000,
+      "rss_peak_mb": 1000,
+      "val_auc": 0.725529262481242,
+      "val_auc_logged": 0.7255292624812419
+    },
+    {
+      "model": "cnn",
+      "parameters": 31425,
+      "epochs": 26,
+      "train_seconds": 405.9,
+      "rss_before_mb": 1001,
+      "rss_peak_mb": 1194,
+      "val_auc": 0.6992206254995991,
+      "val_auc_logged": 0.699220625499599
+    },
+    {
+      "model": "cnn_head",
+      "parameters": 90289,
+      "epochs": 40,
+      "train_seconds": 254.6,
+      "rss_before_mb": 1001,
+      "rss_peak_mb": 1131,
+      "val_auc": 0.7559860538550937,
+      "val_auc_logged": 0.7559860538550938
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "h5py": "3.16.0"
+  }
+}

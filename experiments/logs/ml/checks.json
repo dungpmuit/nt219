@@ -1,0 +1,69 @@
+{
+  "run_id": "ml-v1-checks",
+  "started_at": "2026-12-25T14:48:30+07:00",
+  "finished_at": "2026-12-25T15:02:19+07:00",
+  "command": "python -m src.run_checks configs/ml_v1.json experiments/logs/ml",
+  "config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "final_test_read": false,
+  "chance": {
+    "se_auc_under_null": 0.005776102494198589,
+    "interval_95": [
+      0.4886788391113708,
+      0.5113211608886292
+    ]
+  },
+  "majority": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.5,
+    "balanced_accuracy": 0.5,
+    "threshold": 0.0,
+    "n": 9992,
+    "positive_rate": 0.5
+  },
+  "one_sample_threshold": {
+    "sample": 492,
+    "chosen_on": "train",
+    "roc_auc": 0.6106336430233058,
+    "pr_auc": 0.5834778391297324,
+    "balanced_accuracy": 0.5800640512409928,
+    "threshold": 0.24186846613883972,
+    "n": 9992,
+    "positive_rate": 0.5
+  },
+  "shortcut": {
+    "chi_so_trace": 0.502768868417392,
+    "muc_va_do_lech_chuan_cua_trace": 0.5024953309324802,
+    "plaintext_16_byte": 0.49628181328088894,
+    "plaintext_byte_2": 0.4951247026444214,
+    "desync": 0.5
+  },
+  "duplicates_train_val": 0,
+  "plaintext_repeated_train_val": 0,
+  "preprocessing_fit_on_train_only": true,
+  "G2": {
+    "logreg": 0.4862901113955243,
+    "cnn_head": 0.6508605796259721
+  },
+  "permutation_logreg": {
+    "n": 100,
+    "mean": 0.500068099315321,
+    "sd": 0.005657533108208013,
+    "min": 0.48392871623159217,
+    "max": 0.5115490711223903
+  },
+  "permutation_cnn_head": {
+    "n": 3,
+    "mean": 0.5069634971387839,
+    "sd": 0.007488323399395622,
+    "min": 0.5013241377729886,
+    "max": 0.5154597256668425
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cu132",
+    "h5py": "3.16.0"
+  }
+}

@@ -1,0 +1,8 @@
+mo_hinh_1,mo_hinh_2,delta_auc,ci95_duoi,ci95_tren
+MLP nông,Logistic Regression,0.0593,0.0519,0.0666
+Random Forest,Logistic Regression,-0.0138,-0.0202,-0.0073
+1D-CNN v0,Logistic Regression,0.0253,0.0191,0.0313
+1D-CNN v0,MLP nông,-0.034,-0.042,-0.0254
+1D-CNN v1,Logistic Regression,0.0787,0.0699,0.0865
+1D-CNN v1,MLP nông,0.0194,0.0137,0.0253
+1D-CNN v1,1D-CNN v0,0.0534,0.0462,0.06

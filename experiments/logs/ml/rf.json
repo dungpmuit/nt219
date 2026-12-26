@@ -1,0 +1,148 @@
+{
+  "run_id": "ml-v0-rf",
+  "started_at": "2026-12-25T14:23:38+07:00",
+  "finished_at": "2026-12-25T14:26:45+07:00",
+  "command": "python -m src.run_ml configs/ml.json rf experiments/logs/ml",
+  "config_sha256": "418aa17e9f49cb613e8fea537d67576619f300905d5f954c7b00d6b3ea25dbac",
+  "final_test_read": false,
+  "n_train": 39970,
+  "n_val": 9992,
+  "input_length": 700,
+  "train_ids_sha256": "b6d9c99ccd88d573efff979c91c463538c056fbcce16d776c4d4c5f83283751f",
+  "val_ids_sha256": "4dd8df9f19e0aadffc77aae20beda8f5ccc217d9c44eeb9c9da606a4d12a0884",
+  "preprocessing": [
+    "zscore"
+  ],
+  "preprocessing_sha256": "addf47955683f72fee4503daa086169b608cfd921636f5ed0d1da77a3d3f0d05",
+  "chosen": {
+    "min_samples_leaf": 5
+  },
+  "val_auc_mean": 0.6610668572221,
+  "val_auc_sd": 0.0005917274293368061,
+  "grid": [
+    {
+      "params": {
+        "min_samples_leaf": 5
+      },
+      "seed": 0,
+      "train_auc": 0.9999927616465414,
+      "val": {
+        "roc_auc": 0.6608204898586603,
+        "pr_auc": 0.6431249748384877,
+        "balanced_accuracy": 0.6181945556445156,
+        "threshold": 0.48493124054308256,
+        "n": 9992,
+        "positive_rate": 0.5
+      },
+      "parameters": 2049044,
+      "train_seconds": 39.6,
+      "inference_us_per_trace": 48.58,
+      "peak_rss_mb": 1080
+    },
+    {
+      "params": {
+        "min_samples_leaf": 20
+      },
+      "seed": 0,
+      "train_auc": 0.9173070821379733,
+      "val": {
+        "roc_auc": 0.6572590738723886,
+        "pr_auc": 0.6404917829863166,
+        "balanced_accuracy": 0.6140912730184147,
+        "threshold": 0.48747692226171696,
+        "n": 9992,
+        "positive_rate": 0.5
+      },
+      "parameters": 574206,
+      "train_seconds": 30.0,
+      "inference_us_per_trace": 31.48,
+      "peak_rss_mb": 1117
+    },
+    {
+      "params": {
+        "min_samples_leaf": 80
+      },
+      "seed": 0,
+      "train_auc": 0.7401059951831525,
+      "val": {
+        "roc_auc": 0.6496815546913111,
+        "pr_auc": 0.6338036696576462,
+        "balanced_accuracy": 0.6085868694955965,
+        "threshold": 0.4924877434182072,
+        "n": 9992,
+        "positive_rate": 0.5
+      },
+      "parameters": 141458,
+      "train_seconds": 21.6,
+      "inference_us_per_trace": 21.04,
+      "peak_rss_mb": 1128
+    }
+  ],
+  "seeds": [
+    {
+      "params": {
+        "min_samples_leaf": 5
+      },
+      "seed": 0,
+      "train_auc": 0.9999927616465414,
+      "val": {
+        "roc_auc": 0.6608204898586603,
+        "pr_auc": 0.6431249748384877,
+        "balanced_accuracy": 0.6181945556445156,
+        "threshold": 0.48493124054308256,
+        "n": 9992,
+        "positive_rate": 0.5
+      },
+      "parameters": 2049044,
+      "train_seconds": 39.6,
+      "inference_us_per_trace": 48.58,
+      "peak_rss_mb": 1080
+    },
+    {
+      "params": {
+        "min_samples_leaf": 5
+      },
+      "seed": 1,
+      "train_auc": 0.9999910716124408,
+      "val": {
+        "roc_auc": 0.6617419636269464,
+        "pr_auc": 0.6459793680739172,
+        "balanced_accuracy": 0.6193955164131305,
+        "threshold": 0.4996293983793985,
+        "n": 9992,
+        "positive_rate": 0.5
+      },
+      "parameters": 2048608,
+      "train_seconds": 36.5,
+      "inference_us_per_trace": 50.87,
+      "peak_rss_mb": 1133
+    },
+    {
+      "params": {
+        "min_samples_leaf": 5
+      },
+      "seed": 2,
+      "train_auc": 0.9999913370103886,
+      "val": {
+        "roc_auc": 0.6606381181806934,
+        "pr_auc": 0.6445531775047406,
+        "balanced_accuracy": 0.6135908726981585,
+        "threshold": 0.49936109158013137,
+        "n": 9992,
+        "positive_rate": 0.5
+      },
+      "parameters": 2049356,
+      "train_seconds": 44.0,
+      "inference_us_per_trace": 46.96,
+      "peak_rss_mb": 1238
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cu132",
+    "h5py": "3.16.0"
+  }
+}

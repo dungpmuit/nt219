@@ -1,0 +1,26 @@
+{
+  "run_id": "ml-v1-ablation",
+  "started_at": "2026-12-25T14:48:30+07:00",
+  "finished_at": "2026-12-25T16:20:54+07:00",
+  "command": "python -m src.run_ablation configs/ml_v1.json experiments/logs/ml",
+  "config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "final_test_read": false,
+  "chosen": {
+    "logreg": {
+      "C": 0.001
+    },
+    "cnn_head": {
+      "filters": 4,
+      "lr": 0.001,
+      "weight_decay": 0.01
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cu132",
+    "h5py": "3.16.0"
+  }
+}

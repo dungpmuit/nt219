@@ -1,0 +1,17 @@
+{
+  "run_id": "e5-thu-tren-validation",
+  "started_at": "2026-12-25T15:03:27+07:00",
+  "finished_at": "2026-12-25T15:06:17+07:00",
+  "config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "e5_config_sha256": "6edc2f27c15669734488b20791504495d842247b51dbb492c0861104b4327517",
+  "command": "python -m src.run_robust configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml",
+  "final_test_read": false,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cu132",
+    "h5py": "3.16.0"
+  }
+}

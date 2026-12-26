@@ -1,0 +1,6 @@
+mo_hinh,cau_hinh,train_auc,val_auc,do_lech_chuan_seed,ci95_duoi,ci95_tren,pr_auc,balanced_accuracy
+Logistic Regression,"{""C"": 0.001}",0.69,0.6748,0.0,0.6644,0.6858,0.6635,0.6257
+Random Forest,"{""min_samples_leaf"": 5}",1.0,0.6611,0.0006,0.6506,0.6714,0.6446,0.6171
+MLP nông,"{""hidden"": 256, ""lr"": 0.001, ""weight_decay"": 0.01}",0.7941,0.7341,0.0076,0.7245,0.7437,0.7308,0.6716
+1D-CNN v0,"{""filters"": 16, ""lr"": 0.001, ""weight_decay"": 0.01}",0.7434,0.7001,0.0015,0.6904,0.7101,0.6918,0.6433
+1D-CNN v1,"{""filters"": 4, ""lr"": 0.001, ""weight_decay"": 0.01}",0.8106,0.7535,0.0023,0.7441,0.7623,0.7483,0.6853
