@@ -1,0 +1,7 @@
+gia_tri,snr_lon_nhat,mau
+snr1 sbox,0.0073,10
+snr2 sbox^r_out,0.7752,492
+snr3 r_out,0.3306,149
+snr4 sbox^r[3],6.2999,517
+snr5 r[3],1.2769,156
+xao_nhan,0.0074,480
