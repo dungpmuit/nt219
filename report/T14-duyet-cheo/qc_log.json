@@ -1,0 +1,67 @@
+{
+  "task": "Duyệt chéo T14",
+  "started_at": "2026-12-25T14:15:16+07:00",
+  "config": "configs/e1.json",
+  "config_sha256": "c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e",
+  "command": "python -m src.qc.qc_dev configs/e1.json report/T14-duyet-cheo",
+  "traces": 50000,
+  "excluded": 0,
+  "range": [
+    -66,
+    47
+  ],
+  "samples_at_int8_limit": 0,
+  "constant_traces": 0,
+  "duplicate_traces": 0,
+  "lag_counts": {
+    "-1": 1849,
+    "0": 46372,
+    "1": 1779
+  },
+  "corr_with_mean": {
+    "mean": 0.9953720569610596,
+    "p01": 0.9853696227073669,
+    "min": 0.9749892950057983
+  },
+  "index_blocks": {
+    "size": 1000,
+    "anova_F_p": {
+      "muc_trung_binh": [
+        20.230712691001266,
+        8.144282158423013e-174
+      ],
+      "do_lech_chuan": [
+        1.8957056117907158,
+        0.00015721536292204148
+      ]
+    },
+    "spearman_rho_p": {
+      "muc_trung_binh": [
+        0.4405762304921968,
+        0.0013644509387878824
+      ],
+      "do_lech_chuan": [
+        0.17743097238895558,
+        0.21768691775872973
+      ]
+    },
+    "mean_level_range": [
+      -11.6882,
+      -11.4692
+    ]
+  },
+  "first_vs_second_half_by_index": {
+    "max_abs_t": 10.072797927988706,
+    "holm_points": 71
+  },
+  "label_balance_by_block_chi2_p": [
+    34.68714003529209,
+    0.9391473019216137
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0"
+  }
+}
