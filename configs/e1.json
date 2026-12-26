@@ -1,0 +1,33 @@
+{
+  "id": "e1-v0",
+  "locked_before_run": "2026-12-25",
+  "question": "RQ1 / SR-01",
+  "dataset": "data/raw/ASCAD.h5",
+  "dataset_sha256": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91",
+  "manifest": "data/manifests/manifest.csv",
+  "manifest_sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+  "dev_ids": "data/manifests/split_s-v0_dev.csv",
+  "dev_ids_sha256": "ac752d70954dca1f4578ae615e397618f6b8a9d9bf9ab5556aceabb72c92e1ff",
+  "splits": ["train", "val"],
+  "labels": {
+    "G1": "group_g1: bit 0 của sbox(p[2]^k[2]) ^ r_out, nhóm chính",
+    "G2": "group_g2: bit 0 của sbox(p[2]^k[2]) khi chưa mask, nhóm đối chứng",
+    "G3": "group_g1 bị hoán vị ngẫu nhiên, đối chứng xáo nhãn"
+  },
+  "window": [0, 700],
+  "test": "Welch t hai phía tại từng mẫu",
+  "correction": "Holm",
+  "alpha": 0.05,
+  "tvla_reference_t": 4.5,
+  "budget": "cân bằng A/B trong từng tập theo nhóm nhỏ hơn, chọn ngẫu nhiên theo seed",
+  "seed": 0,
+  "permutations": 1000,
+  "growth_per_group": [250, 500, 1000, 2500, 5000, 10000, 20000],
+  "halves": ["random", "index"],
+  "expected": "G1 vượt tiêu chí, G2 và G3 không vượt",
+  "decision": {
+    "leak": "G1 có ít nhất một mẫu đạt Holm ở cả hai nửa và G3 đạt tỷ lệ báo sai không quá 0,05 trong sai số lấy mẫu",
+    "inconclusive": "G1 không đạt, hoặc đối chứng G3 vượt mức cho phép",
+    "g2_note": "Nếu G2 đạt Holm thì báo riêng, không gộp vào kết luận của G1"
+  }
+}

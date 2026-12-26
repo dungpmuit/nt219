@@ -1,0 +1,173 @@
+{
+  "id": "ml-v1",
+  "locked_before_run": "2026-12-25",
+  "question": "RQ2, RQ4, SR-04 (M1)",
+  "dataset": "data/raw/ASCAD.h5",
+  "dataset_sha256": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91",
+  "manifest": "data/manifests/manifest.csv",
+  "manifest_sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+  "dev_ids": "data/manifests/split_s-v0_dev.csv",
+  "dev_ids_sha256": "ac752d70954dca1f4578ae615e397618f6b8a9d9bf9ab5556aceabb72c92e1ff",
+  "desync": {
+    "50": {
+      "dataset": "data/raw/ASCAD_desync50.h5",
+      "dataset_sha256": "8716a01d4aea2df0650636504803af57dd597623854facfa75beae5a563c0937"
+    },
+    "100": {
+      "dataset": "data/raw/ASCAD_desync100.h5",
+      "dataset_sha256": "f6b9e967af287e82f0a152320e58f8f0ded35cd74d499b5f7b1505a5ce338b8e"
+    }
+  },
+  "label": "group_g1, B = 1 là lớp dương",
+  "budget_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary_metric": "ROC-AUC trên validation",
+  "secondary_metrics": [
+    "PR-AUC",
+    "balanced accuracy với ngưỡng chọn trên validation"
+  ],
+  "default_preprocessing": [
+    "zscore"
+  ],
+  "grids": {
+    "logreg": [
+      {
+        "C": 0.0001
+      },
+      {
+        "C": 0.001
+      },
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      }
+    ],
+    "rf": [
+      {
+        "min_samples_leaf": 5
+      },
+      {
+        "min_samples_leaf": 20
+      },
+      {
+        "min_samples_leaf": 80
+      }
+    ],
+    "mlp": [
+      {
+        "hidden": 64,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 256,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 256,
+        "lr": 0.001,
+        "weight_decay": 0.01
+      }
+    ],
+    "cnn": [
+      {
+        "filters": 8,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "filters": 8,
+        "lr": 0.003,
+        "weight_decay": 0.0001
+      },
+      {
+        "filters": 16,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "filters": 16,
+        "lr": 0.001,
+        "weight_decay": 0.01
+      }
+    ],
+    "cnn_head": [
+      {
+        "filters": 4,
+        "lr": 0.001,
+        "weight_decay": 0.01
+      },
+      {
+        "filters": 8,
+        "lr": 0.001,
+        "weight_decay": 0.01
+      },
+      {
+        "filters": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01
+      }
+    ]
+  },
+  "rf": {
+    "n_estimators": 300,
+    "max_features": "sqrt"
+  },
+  "neural": {
+    "batch_size": 256,
+    "max_epochs": 50,
+    "patience": 8,
+    "optimizer": "AdamW",
+    "dropout": 0.3
+  },
+  "bootstrap": 2000,
+  "permutation": {
+    "logreg": 100,
+    "cnn_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "ablation": {
+    "raw": [
+      "scale"
+    ],
+    "zscore": [
+      "zscore"
+    ],
+    "cua_so_450_620": [
+      "crop_450_620",
+      "zscore"
+    ],
+    "lam_muot_5": [
+      "smooth_5",
+      "zscore"
+    ],
+    "giam_mau_2": [
+      "mean_pool_2",
+      "zscore"
+    ],
+    "giam_mau_5": [
+      "mean_pool_5",
+      "zscore"
+    ],
+    "chuan_hoa_tung_trace": [
+      "trace_zscore",
+      "zscore"
+    ]
+  },
+  "ablation_window_source": "cửa sổ 450–620 lấy từ các vùng Holm của G1 trên train trong E1",
+  "changed_from_v0": "Đặt sau khi xem kết quả validation của v0: CNN v0 (lớp cuối tuyến tính) thua MLP, nên thêm cnn_head có một lớp ẩn 64. Phần khác giữ nguyên. Final test chưa mở.",
+  "cnn_model": "cnn_head"
+}

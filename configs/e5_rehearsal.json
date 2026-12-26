@@ -1,0 +1,12 @@
+{
+  "id": "e5-thu-tren-validation",
+  "locked_before_run": "2026-12-25",
+  "note": "Chạy thử E5 trên validation. Bản chính thức chạy một lần trên final test sau T32.",
+  "noise_k": [0, 0.25, 0.5, 1, 2],
+  "noise_seeds": [0, 1, 2],
+  "shift_D": [0, 10, 25, 50, 100],
+  "shift_seeds": [0, 1, 2],
+  "shift_range": "r đều trong [0, D-1] như desync của ASCAD, D = 0 là không dịch",
+  "models": ["logreg", "mlp", "cnn_head"],
+  "window_file": "data/processed/roi800_dev.npz, mẫu raw 45400..46199 của 50.000 trace development"
+}

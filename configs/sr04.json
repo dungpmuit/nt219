@@ -1,0 +1,18 @@
+{
+  "id": "sr04-v0",
+  "locked_before_run": "2026-12-25",
+  "requirement": "SR-04",
+  "dataset": "data/raw/ATMega8515_raw_traces.h5",
+  "dataset_metadata_sha256": "9bd564dec914a936027afbeecbecbd4919ea722ee5a824ff5e3f9e61b9ffbe2a",
+  "traces": [0, 50000],
+  "window": [0, 100000],
+  "target": "bit 0 của sbox(p[i]^k[i]), i = 0..15, tính từ plaintext và khóa công khai",
+  "arms": {"khong_mask": [0, 1], "co_mask": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]},
+  "budget_per_group": 24000,
+  "seed": 0,
+  "test": "Welch t hai phía tại từng mẫu",
+  "correction": "Holm trong từng byte",
+  "alpha": 0.05,
+  "tvla_reference_t": 4.5,
+  "expected": "Byte 0 và 1 vượt tiêu chí, byte 2 đến 15 không vượt"
+}
