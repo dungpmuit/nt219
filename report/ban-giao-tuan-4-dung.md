@@ -26,7 +26,9 @@ Khi ghi nhận xét, Kiệt xác nhận phiên bản đã xem và ghi rõ các m
 
 Bản Dũng dùng để bàn giao là **v0.2 ngày 26/12/2026**, lưu tại `report/T15.1/README.md` trong bản trên máy. Phiếu theo dõi phiên bản bàn giao ghi nhận protocol, cấu hình tham chiếu và bảng mẫu trong mục **Mẫu đầu ra** của bản v0.2.
 
-**Mẫu log riêng còn chờ xác nhận vị trí.** Kết quả thực hiện của T15.2 được theo dõi riêng ở dòng 10.
+README v0.2 trên máy của Dũng đã có **mẫu bảng ghi nhận kết quả để điền** và **mẫu log bàn giao**. Kiệt xem hai mục **Mẫu ghi nhận kết quả bàn giao** và **Mẫu log bàn giao** ở cuối README khi duyệt bản v0.2.
+
+T15.1 vẫn **Chờ nghiệm thu**. Kết quả thực hiện của T15.2 được theo dõi riêng ở dòng 10.
 
 ## Ghi kết quả duyệt
 
