@@ -1,1 +1,22 @@
 configs/ascad.json text eol=lf
+data/manifests/*.csv -text
+src/data/make_manifest.py -text
+src/data/verify_split.py -text
+experiments/logs/t18.2-split.json -text
+src/data/check_manifest_regen.py -text
+experiments/logs/t12.2-regen.json -text
+tests/*.py -text
+experiments/logs/t13*.json -text
+configs/e1.json -text
+configs/sr04.json -text
+configs/ml.json -text
+configs/ml_v1.json -text
+configs/e5_rehearsal.json -text
+experiments/logs/e1/** -text
+experiments/logs/ml/** -text
+experiments/logs/sr04/** -text
+report/T14-duyet-cheo/** -text
+*.pt binary
+*.npz binary
+*.png binary
+experiments/logs/t19.2-pipeline.json -text
