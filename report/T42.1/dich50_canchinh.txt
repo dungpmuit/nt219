@@ -1,0 +1,19 @@
+1. Kiểm tra SHA-256 của dữ liệu và manifest
+   Đạt. Lấy 2000 trace validation, A = 1008, B = 992
+2. Tiền xử lý
+   Đã dịch ngẫu nhiên 0..49 mẫu
+   Đã căn chỉnh theo trace trung bình của train
+3. Kiểm định Welch, Holm 0,05 trên 700 mẫu
+   G1, bit đã mask: max |t| = 8.8 tại mẫu 492, 8 mẫu đạt -> có dấu hiệu rò rỉ bậc 1
+   G2, bit chưa mask: max |t| = 2.5 tại mẫu 76, 0 mẫu đạt -> chưa thấy dấu hiệu rò rỉ bậc 1
+4. Mô hình đã lưu, seed 0
+   Logistic Regression: ROC-AUC = 0.655
+   MLP nông: ROC-AUC = 0.667
+   1D-CNN v1: ROC-AUC = 0.720
+   Năm trace đầu (xác suất thuộc nhóm B theo CNN, nhóm thật):
+     ascad_fk_000004  0.94  B
+     ascad_fk_000012  0.64  B
+     ascad_fk_000024  0.59  B
+     ascad_fk_000115  0.55  B
+     ascad_fk_000116  0.21  B
+5. Đã lưu report/T42.1/dich50_canchinh/demo.png. Tổng 1 giây. Final test không được đọc.
