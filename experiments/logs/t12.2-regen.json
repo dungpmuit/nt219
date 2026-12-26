@@ -1,0 +1,69 @@
+{
+  "task": "T12.2",
+  "result": "PASS",
+  "started_at": "2026-12-24T23:47:22+07:00",
+  "command": "python src/data/make_manifest.py ASCAD.h5 <thư mục tạm>",
+  "sha256": {
+    "ascad_h5": {
+      "expected": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91",
+      "actual": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91",
+      "match": true
+    },
+    "make_manifest_py": {
+      "expected": "e33041b4a6d48e6b90ed8313a4f7b98acd66b3f589db4d6cca1fc37adadba0eb",
+      "actual": "e33041b4a6d48e6b90ed8313a4f7b98acd66b3f589db4d6cca1fc37adadba0eb",
+      "match": true
+    },
+    "manifest_delivered": {
+      "expected": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+      "actual": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+      "match": true
+    },
+    "manifest_regenerated": {
+      "expected": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+      "actual": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+      "match": true
+    }
+  },
+  "make_manifest_git_blob": "d2443594ca3a7c6da6b3180879971311e6d82682",
+  "counts": [
+    {
+      "split": "train",
+      "nhom_A(0)_hop_le": "20015",
+      "nhom_B(1)_hop_le": "19985",
+      "tong_hop_le": "40000",
+      "bi_loai": "0",
+      "tong": "40000"
+    },
+    {
+      "split": "val",
+      "nhom_A(0)_hop_le": "5004",
+      "nhom_B(1)_hop_le": "4996",
+      "tong_hop_le": "10000",
+      "bi_loai": "0",
+      "tong": "10000"
+    },
+    {
+      "split": "final_test",
+      "nhom_A(0)_hop_le": "4940",
+      "nhom_B(1)_hop_le": "5060",
+      "tong_hop_le": "10000",
+      "bi_loai": "0",
+      "tong": "10000"
+    }
+  ],
+  "stdout": [
+    "Khóa chuẩn: 4dfbe0f27221fe10a78d4adc8e490469",
+    "split\tnhom_A(0)_hop_le\tnhom_B(1)_hop_le\ttong_hop_le\tbi_loai\ttong",
+    "train\t20015\t19985\t40000\t0\t40000",
+    "val\t5004\t4996\t10000\t0\t10000",
+    "final_test\t4940\t5060\t10000\t0\t10000",
+    "Lý do loại: không có"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "h5py": "3.16.0",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+  }
+}

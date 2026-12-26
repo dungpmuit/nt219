@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "algorithm": "AES-128 ECB, encrypt",
+  "implementation": "reference Python (S-box tu dinh nghia), khong phai firmware ASCAD",
+  "vector_source": "NIST CAVS 11.1 AESAVS (goi cryptography_vectors)",
+  "vector_file_sha256": {
+    "ECBGFSbox128": "f9b071c9910703f804ddbc816462dad0b3f40fda988e0393dfd8cb3da4376fc4",
+    "ECBKeySbox128": "87c1485e396cc0532d1b96a1f8d5ba7c380def6637be2629e5261eeab0f34d0f",
+    "ECBVarKey128": "c1a39631991065bdb26351804b7f881961316a4c0b89a1435aeedbc749a4ca64",
+    "ECBVarTxt128": "000494372fbd273f684b817454f802fd2e7090f8ae7bbb63b4b402c9e8f239d1"
+  },
+  "script_sha256": "f75a56e2e7b3308674da654ac807bf7fe9e4416526fe7f0db4c4d1469fcd9d8b",
+  "python_version": "3.13.18",
+  "groups": {
+    "FIPS-197": {
+      "total": 2,
+      "pass": 2
+    },
+    "ECBGFSbox128": {
+      "total": 7,
+      "pass": 7
+    },
+    "ECBKeySbox128": {
+      "total": 21,
+      "pass": 21
+    },
+    "ECBVarKey128": {
+      "total": 128,
+      "pass": 128
+    },
+    "ECBVarTxt128": {
+      "total": 128,
+      "pass": 128
+    }
+  },
+  "total": 286,
+  "passed": 286,
+  "failures": []
+}

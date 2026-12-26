@@ -1,0 +1,104 @@
+{
+  "status": "pass",
+  "rule": "s-v0",
+  "seed": 0,
+  "manifest_sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+  "split_file_sha256": "67323916149e5930866963f0810f7c66576b85f9140d03cd48ca32d461789dfa",
+  "dev_file_sha256": "ac752d70954dca1f4578ae615e397618f6b8a9d9bf9ab5556aceabb72c92e1ff",
+  "script_sha256": "208c14e42726975525960d45abdef73491ad9e632ce023d196226d79b29de1d5",
+  "python_version": "3.12.3",
+  "numpy_version": "2.5.5",
+  "id_list_sha256": {
+    "train": "e12f2fc4786ef46d1597ffc1f7192a982dbf1a918eed95c3739ae6c3f1f47b0b",
+    "val": "bdef47567eaddc5c888a507d2f7858a6e13cf9a3380db66f30066dc262629fe9",
+    "final_test": "b83e9d5f582febb3233efd6beccda80ba535a8c33024f2fdc40f517752723c71"
+  },
+  "counts": {
+    "train": {
+      "A_g1_0": 20015,
+      "B_g1_1": 19985,
+      "total": 40000
+    },
+    "val": {
+      "A_g1_0": 5004,
+      "B_g1_1": 4996,
+      "total": 10000
+    },
+    "final_test": {
+      "A_g1_0": 4940,
+      "B_g1_1": 5060,
+      "total": 10000
+    }
+  },
+  "checks": {
+    "manifest_sha256": {
+      "pass": true,
+      "detail": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76"
+    },
+    "rows_60000": {
+      "pass": true,
+      "detail": "60000"
+    },
+    "trace_id_unique": {
+      "pass": true,
+      "detail": "60000 ID khac nhau"
+    },
+    "raw_index_full": {
+      "pass": true,
+      "detail": ""
+    },
+    "qc_all_ok": {
+      "pass": true,
+      "detail": ""
+    },
+    "split_file_rows": {
+      "pass": true,
+      "detail": "60000 dong, 60000 ID"
+    },
+    "split_file_matches_manifest": {
+      "pass": true,
+      "detail": ""
+    },
+    "split_sizes": {
+      "pass": true,
+      "detail": {
+        "train": 40000,
+        "val": 10000,
+        "final_test": 10000
+      }
+    },
+    "sets_disjoint": {
+      "pass": true,
+      "detail": ""
+    },
+    "sets_cover_all": {
+      "pass": true,
+      "detail": ""
+    },
+    "final_test_is_attack": {
+      "pass": true,
+      "detail": ""
+    },
+    "train_val_only_profiling": {
+      "pass": true,
+      "detail": ""
+    },
+    "dev_file_is_train_val": {
+      "pass": true,
+      "detail": "50000 dong"
+    },
+    "dev_file_no_final_test": {
+      "pass": true,
+      "detail": "0 ID final_test"
+    },
+    "rebuild_rule_s-v0": {
+      "pass": true,
+      "detail": "0/50000 trace lech"
+    },
+    "split_seed_column": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "errors": []
+}

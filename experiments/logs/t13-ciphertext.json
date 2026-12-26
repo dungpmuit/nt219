@@ -1,0 +1,10 @@
+{
+  "task": "T13",
+  "result": "PASS",
+  "file": "ATMega8515_raw_traces.h5",
+  "metadata_sha256": "9bd564dec914a936027afbeecbecbd4919ea722ee5a824ff5e3f9e61b9ffbe2a",
+  "rows": 60000,
+  "distinct_keys": 1,
+  "matched": 60000,
+  "mismatched_first_20": []
+}

@@ -1,0 +1,122 @@
+{
+  "task": "T19.2",
+  "started_at": "2026-12-26T00:58:47+07:00",
+  "finished_at": "2026-12-26T00:58:57+07:00",
+  "command": "python -m src.qc.check_pipeline configs/ml_v1.json experiments/logs/t19.2-pipeline.json",
+  "config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "final_test_read": false,
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "check": "z-score: train có trung bình 0, độ lệch chuẩn 1 tại mọi mẫu",
+      "pass": true,
+      "value": 0.00019337591436974222
+    },
+    {
+      "check": "z-score: validation dùng đúng tham số của train",
+      "pass": true,
+      "value": 0.0006649738399850946
+    },
+    {
+      "check": "Thay toàn bộ validation không đổi SHA-256 tham số",
+      "pass": true,
+      "value": "addf47955683f72fee4503daa086169b608cfd921636f5ed0d1da77a3d3f0d05"
+    },
+    {
+      "check": "Khớp lại trên train ra đúng SHA-256",
+      "pass": true,
+      "value": "addf47955683f72fee4503daa086169b608cfd921636f5ed0d1da77a3d3f0d05"
+    },
+    {
+      "check": "Đối chứng: khớp cả train và validation phải ra SHA-256 khác",
+      "pass": true,
+      "value": "8bdb9b5039ee72eef5cca552d9abb3643cbca68ef8d3e78865b7820afc9ce3a7"
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: raw",
+      "pass": true,
+      "value": 700
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: zscore",
+      "pass": true,
+      "value": 700
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: cua_so_450_620",
+      "pass": true,
+      "value": 170
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: lam_muot_5",
+      "pass": true,
+      "value": 696
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: giam_mau_2",
+      "pass": true,
+      "value": 350
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: giam_mau_5",
+      "pass": true,
+      "value": 140
+    },
+    {
+      "check": "Kích thước và giá trị hữu hạn: chuan_hoa_tung_trace",
+      "pass": true,
+      "value": 700
+    },
+    {
+      "check": "Làm mượt 5 mẫu trên dãy 0..19",
+      "pass": true,
+      "value": "2..17"
+    },
+    {
+      "check": "Giảm mẫu 5 lần trên dãy 0..19",
+      "pass": true,
+      "value": "2, 7, 12, 17"
+    },
+    {
+      "check": "Căn chỉnh D = 50: độ dịch tìm được khớp trường desync, sai tối đa 1 mẫu, 50.000 trace",
+      "pass": true,
+      "value": {
+        "0": 32795,
+        "1": 17205
+      }
+    },
+    {
+      "check": "Miền desync D = 50",
+      "pass": true,
+      "value": [
+        0,
+        49
+      ]
+    },
+    {
+      "check": "Căn chỉnh D = 100: độ dịch tìm được khớp trường desync, sai tối đa 1 mẫu, 50.000 trace",
+      "pass": true,
+      "value": {
+        "0": 32497,
+        "1": 17503
+      }
+    },
+    {
+      "check": "Miền desync D = 100",
+      "pass": true,
+      "value": [
+        0,
+        99
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cu132",
+    "h5py": "3.16.0"
+  }
+}
