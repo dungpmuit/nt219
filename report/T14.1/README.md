@@ -62,7 +62,7 @@ Bộ QC chung dùng các ngưỡng kiểm tra sau trên development:
 | Trace trùng nội dung | 0 cho phép | 0 trace |
 | NaN/Inf | 0 cho phép | 0 dòng, 0 giá trị |
 
-Danh sách trace bị loại rỗng nên chưa phát sinh quy tắc loại riêng; quy tắc loại chi tiết trước khi chốt E1 thuộc phạm vi T14.2.
+Danh sách trace bị loại rỗng nên chưa phát sinh quy tắc loại riêng. Lượt QC duyệt chéo chạy sau E1 (14:15 so với 13:45 ngày 25/12/2026) và loại 0 trace, nên kết quả hai lượt không đổi. Quy tắc loại chi tiết của lượt QC thuộc phạm vi T14.2.
 
 ## Minh chứng để duyệt chéo
 
