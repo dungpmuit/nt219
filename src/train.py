@@ -1,6 +1,9 @@
 """Huấn luyện một mô hình trên train, dùng validation để dừng sớm hoặc chọn cấu hình. Không mở final test."""
 import copy
-import resource
+try:
+    import resource  # chỉ có trên Linux/macOS
+except ImportError:
+    resource = None
 import time
 
 import numpy as np
@@ -72,5 +75,5 @@ def fit(name, params, cfg, Xtr, ytr, Xva, yva, seed):
     t1 = time.time()
     score(Xva)
     info["inference_us_per_trace"] = round((time.time() - t1) / len(Xva) * 1e6, 2)
-    info["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    info["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024) if resource else None
     return score, info, state

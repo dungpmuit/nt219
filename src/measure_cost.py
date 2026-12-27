@@ -7,7 +7,10 @@ Huấn luyện lại cấu hình đã chọn với seed 0, nên cũng kiểm tra
 import json
 import os
 import platform
-import resource
+try:
+    import resource  # chỉ có trên Linux/macOS
+except ImportError:
+    resource = None
 import subprocess
 import sys
 from pathlib import Path
@@ -29,10 +32,10 @@ def one(cfg_path, out, name):
     ytr, yva = d["g1"][d["tr"]], d["g1"][d["va"]]
     del d["X"]
     j = json.loads((Path(out) / f"{name}.json").read_text(encoding="utf-8"))
-    before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 if resource else None
     score, info, _ = fit(name, j["chosen"], cfg, Xtr, ytr, Xva, yva, 0)
     return {"model": name, "parameters": info["parameters"], "epochs": info.get("epochs_run"), "train_seconds": info["train_seconds"],
-            "rss_before_mb": round(before), "rss_peak_mb": info["peak_rss_mb"], "val_auc": float(fast_auc(yva, score(Xva))),
+            "rss_before_mb": round(before) if resource else None, "rss_peak_mb": info["peak_rss_mb"], "val_auc": float(fast_auc(yva, score(Xva))),
             "val_auc_logged": j["seeds"][0]["val"]["roc_auc"]}
 
 
