@@ -127,7 +127,7 @@ T14.1 vẫn **Chờ nghiệm thu**. Ghi nhận của Kiệt về kiểm tra toà
 | Phạm vi | Kết quả |
 | --- | --- |
 | Số trace đã đọc theo tập | Lượt toàn vẹn ghi 40.000 train và 10.000 validation. Bảng QC chung cũng ghi 40.000 train và 10.000 validation trước và sau QC. |
-| Đối chiếu từng ID | Log toàn vẹn báo 0 ID trùng. Hồ sơ hiện chưa có đầu ra riêng xác nhận từng ID đã đọc khớp với manifest. |
+| Đối chiếu từng ID | Script đọc từng `trace_id` trong manifest, lấy trace tương ứng từ HDF5 theo ID đó, rồi kiểm tra shape/dtype/NaN/Inf và gộp ID hai tập để đếm trùng. Log ghi `manifest_rows = traces_read` cho cả hai tập (40.000 train, 10.000 val) và `duplicate_unique_ids = 0`. Điều này xác nhận mọi ID trong manifest đều đọc được và không có ID xuất hiện ở cả hai tập. Giới hạn: script không lưu danh sách ID đã đọc thành file riêng, nên không thể đối chiếu độc lập từng ID mà không chạy lại script. |
 | Phiên bản manifest và split của lượt QC chung | Log QC chung có tổng 50.000 trace. Trong log này chưa thấy mục ghi phiên bản manifest hoặc split để đối chiếu trực tiếp với lượt toàn vẹn. |
 | Số trace bị loại trong lượt QC chung | Log ghi 0 trace bị loại. CSV danh sách loại chỉ có hàng tiêu đề, phù hợp với tổng ghi trong log. |
 

@@ -99,6 +99,22 @@ Khoảng 7,3% trace có lag ≠ 0 (±1 mẫu). Dataset gốc ghi `desync = 0` nh
 - Lag ±1 chưa được xác nhận là dịch thời gian thực hay artefact số hóa.
 - Thống kê theo block dùng chỉ số trace (không phải thứ tự đo xác nhận), ghi theo đúng quy ước `src/qc/qc_dev.py`.
 
+## Quy tắc thực sự được áp dụng trong lượt QC
+
+`qc_log.json` ghi `command: "python -m src.qc.qc_dev configs/e1.json report/T14-duyet-cheo"` và `config_sha256`. Script `src/qc/qc_dev.py` tại commit `e2f54da` áp dụng các kiểm tra sau, và log ghi kết quả thực tế của từng kiểm tra:
+
+| Kiểm tra | Trường trong log | Kết quả |
+| --- | --- | --- |
+| Miền giá trị (ghi nhận, không loại) | `range: [-66, 47]` | Ghi nhận |
+| Mẫu chạm biên int8 | `samples_at_int8_limit: 0` | 0 mẫu |
+| Trace hằng (min = max) | `constant_traces: 0` | 0 trace |
+| Trace trùng nội dung | `duplicate_traces: 0` | 0 trace |
+| Lag ≠ 0 (ghi nhận, không loại) | `lag_counts: {"-1": 1849, "0": 46372, "+1": 1779}` | Ghi nhận |
+| Tương quan với trace trung bình (ghi nhận) | `corr_with_mean: {mean: 0.9954, min: 0.9750}` | Ghi nhận |
+| Tổng trace bị loại | `excluded: 0` | **0 trace bị loại** |
+
+Log không ghi riêng các kiểm tra shape/dtype/NaN/Inf vì những mục này đã được xác nhận ở lượt toàn vẹn T14.1 trước đó. `excluded: 0` là tổng hợp tất cả tiêu chí loại. Giới hạn: log không ghi số lượng trace bị loại theo từng tiêu chí riêng lẻ (vì tất cả đều 0).
+
 ## Nguồn truy xuất
 
 | Mục | Giá trị |

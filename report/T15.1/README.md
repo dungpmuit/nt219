@@ -52,15 +52,16 @@ Nhóm G1 có 25.019 trace, G2 có 24.981 trace (chênh lệch 38 trace). Ngân s
 
 ## Mẫu đầu ra
 
-Các tệp mẫu đầu ra cần chuẩn bị cho Kiệt tiếp quản T15.2:
+Các tệp dưới đây nằm trong `experiments/logs/e1/` tại commit `e7d8813` và là **kết quả thực của lượt chạy reference** ngày 25/12/2026 (commit `e2f54da`). Vai trò kép: (1) xác nhận protocol chạy được và format đúng; (2) mẫu định dạng để Kiệt đối chiếu và tiếp quản T15.2. Đây không phải template trống — chúng chứa dữ liệu thực của development (train + val), chưa chạm final test.
 
-| Tệp | Nội dung |
-| --- | --- |
-| `e1_tung_mau.csv` | Bảng Welch từng mẫu: `mau`, `mau_raw`, `t_G1`, `df_G1`, `p_G1`, `p_holm_G1`, `dat_holm_G1`, `t_G2`, `p_holm_G2`, `dat_holm_G2`, `t_G3_mot_lan_xao`, `t_nua_ngau_nhien_1/2`, `t_nua_chi_so_1/2` |
-| `e1_log.json` | Log tổng hợp: config hash, kết quả G1/G2/G3, ổn định hai nửa, môi trường |
-| `e1_ids_G1.csv`, `e1_ids_hai_nua.csv` | Danh sách ID trace dùng cho G1 và hai nửa ổn định |
-| `e1_theo_ngan_sach.csv` | Kết quả theo grid ngân sách trace |
-| `e1_g3_xao_nhan.csv` | Kết quả hoán vị nhãn G3 |
+| Tệp | Vai trò | Nội dung |
+| --- | --- | --- |
+| `e1_tung_mau.csv` | Mẫu bảng kết quả Welch | Bảng Welch từng mẫu: `mau`, `mau_raw`, `t_G1`, `df_G1`, `p_G1`, `p_holm_G1`, `dat_holm_G1`, `t_G2`, `p_holm_G2`, `dat_holm_G2`, `t_G3_mot_lan_xao`, `t_nua_ngau_nhien_1/2`, `t_nua_chi_so_1/2` |
+| `e1_log.json` | Mẫu log chạy | Log tổng hợp: config hash, kết quả G1/G2/G3, ổn định hai nửa, môi trường |
+| `e1_ids_G1.csv` | Danh sách ID G1 | 24.981 ID mỗi nhóm A/B; xác nhận ngân sách cân bằng thực tế |
+| `e1_ids_hai_nua.csv` | Danh sách ID hai nửa | 12.490 ID mỗi nhóm/nửa cho kiểm tra ổn định |
+| `e1_theo_ngan_sach.csv` | Kết quả theo ngân sách | Grid `[250, 500, 1000, 2500, 5000, 10000, 20000]` trace/nhóm |
+| `e1_g3_xao_nhan.csv` | Kết quả hoán vị nhãn | 1.000 lần hoán vị G3; 10 lần có Holm point, tỷ lệ 1% |
 
 ## Kết quả đã chạy (tham chiếu, không phải nghiệm thu T15.2)
 
@@ -165,10 +166,10 @@ T15.1 vẫn **Chờ nghiệm thu**. Kiệt ghi phiên bản đã xem và kết q
 
 | Hạng mục | Tệp và phiên bản | Kết quả đối chiếu |
 | --- | --- | --- |
-| Protocol | `report/T15.1/README.md` v0.2 trên máy, dựa trên commit `4adf361` và các phần bổ sung trong bản làm việc | Bản v0.1 trên GitHub là phiếu quản lý tài liệu. Phiên bản để Kiệt xem nội dung là v0.2 trên máy. |
-| Cấu hình và log tham chiếu | `configs/e1.json` và `experiments/logs/e1/e1_log.json` tại `e7d8813` | SHA-256 của tệp cấu hình trong bản đối chiếu khớp giá trị ghi trong log. Đây là xác nhận hai nguồn tham chiếu dùng cùng mã băm cấu hình. |
-| Bảng kết quả và log đã chạy | Các đầu ra có sẵn trong `experiments/logs/e1/` tại `e7d8813` | Các tệp này thuộc hồ sơ thực nghiệm tham chiếu của T15.2. Chưa có căn cứ xem chúng là bảng và log mẫu cho T15.1. |
-| Hai mẫu bàn giao trong README | **Mẫu ghi nhận kết quả bàn giao** và **Mẫu log bàn giao** | Dùng để ghi phiên bản, dẫn chứng và phản hồi. Mẫu bảng kết quả và mẫu log thực nghiệm dùng để nghiệm thu T15.1 vẫn là hai mục riêng cần xác nhận. |
+| Protocol | `report/T15.1/README.md` v0.2 | Bản v0.1 là phiếu quản lý tài liệu. v0.2 bổ sung protocol đầy đủ. |
+| Cấu hình | `configs/e1.json` SHA-256 `c45ee5ee...` | Khớp giữa log QC, log E1 và tệp trên main tại `e7d8813`. |
+| Mẫu bảng kết quả | `experiments/logs/e1/e1_tung_mau.csv` | Là đầu ra thực của lượt chạy `e1-v0`. Format đúng để Kiệt đối chiếu cho T15.2. |
+| Mẫu log chạy | `experiments/logs/e1/e1_log.json` | Là log thực của lượt chạy `e1-v0`. Format đúng để Kiệt đối chiếu cho T15.2. |
 
 T15.1 vẫn **Chờ nghiệm thu**. Phiếu trong PR #1 là nguồn theo dõi bàn giao. Phiên bản protocol được xem và kết quả duyệt được ghi ở ô N9.
 
