@@ -1,16 +1,16 @@
 # NT219 · Tuần 4 · T15.1 — Protocol, cấu hình và mẫu đầu ra E1
 
-**Bản nháp v0.2 · 26/12/2026 · Dũng lập hồ sơ · Chờ Kiệt duyệt chéo**
+**Bản v0.3 · 27/12/2026 · Dũng lập hồ sơ · Chờ Kiệt duyệt chéo**
 
 Phạm Minh Dũng phụ trách. Nguyễn Tuấn Kiệt duyệt chéo.
 
-Bản v0.1 (24/12/2026) chỉ là phiếu quản lý hành chính. Bản v0.2 mở rộng thành protocol đầy đủ dựa trên `configs/e1.json` đã khóa (25/12/2026) và kết quả chạy E1 tại commit `e2f54da` / log `experiments/logs/e1/e1_log.json`. Hồ sơ quản lý phiên bản vẫn nằm trong `report/T15.1/README.md` (phiên bản cũ).
+Bản v0.3 sửa theo nhận xét duyệt chéo của Kiệt: sửa mô tả nhãn G1/G2 (G1 và G2 là hai cách gán nhãn A/B trên cùng tập trace; G2 làm đối chứng chứ không phải nhóm nhỏ hơn), sửa số trace A/B, diễn đạt lại câu hỏi nghiên cứu, và dọn các mục "trên máy"/"chưa push" đã cũ.
 
 ## Câu hỏi nghiên cứu và mục tiêu
 
-**RQ1 / SR-01**: Có bằng chứng leakage dữ liệu phụ thuộc giữa hai nhóm trace G1 (bit 0 của `sbox(p[2]^k[2]) ^ r_out`, nhóm chính) và G2 (bit 0 của `sbox(p[2]^k[2])` khi chưa mask, nhóm đối chứng) trên ASCAD v1 fixed key?
+**RQ1 / SR-01**: Trên cùng một tập 50.000 trace development, bit 0 của `sbox(p[2]^k[2]) ^ r_out` (masked, gán nhãn A/B) có phụ thuộc thống kê với trace đo được hay không, và mức phụ thuộc đó lớn hơn thế nào so với cùng phép kiểm khi dùng `sbox(p[2]^k[2])` chưa mask (nhãn A/B thay thế làm đối chứng)?
 
-Kết quả E1 là baseline thống kê, không phải tấn công key recovery. Bằng chứng leakage được đánh giá bằng Welch t-test hai phía với hiệu chỉnh Holm.
+Trong E1, mỗi phép kiểm G1/G2/G3 chia cùng tập trace thành hai nhóm A/B theo một cách gán nhãn. G1 dùng nhãn masked làm mục tiêu chính; G2 dùng nhãn chưa mask làm đối chứng để kiểm tra xem leakage có chỉ xuất hiện ở phiên bản masked hay không. G3 xáo nhãn G1 làm đối chứng âm. Kết quả E1 là baseline thống kê, không phải tấn công key recovery; bằng chứng leakage được đánh giá bằng Welch t-test hai phía với hiệu chỉnh Holm.
 
 ## Dữ liệu và split
 
@@ -31,7 +31,7 @@ Kết quả E1 là baseline thống kê, không phải tấn công key recovery.
 | G2 | Nhóm đối chứng, bit 0 của `sbox(p[2]^k[2])` chưa mask | Kiểm tra xem leakage có chỉ ở masked version không |
 | G3 | G1 bị hoán vị ngẫu nhiên | Đối chứng xáo nhãn, kỳ vọng không vượt tiêu chí |
 
-Nhóm G1 có 25.019 trace, G2 có 24.981 trace (chênh lệch 38 trace). Ngân sách cân bằng lấy theo nhóm nhỏ hơn.
+G1 và G2 đều áp dụng trên cùng 50.000 trace development; sự khác nhau là cách gán nhãn A/B. Trong G1: nhóm A = 25.019 trace, nhóm B = 24.981 trace; ngân sách cân bằng = 24.981 (nhóm B nhỏ hơn). Trong G2: nhóm A = nhóm B ≈ 24.919 trace; ngân sách cân bằng = 24.919.
 
 ## Cửa sổ phân tích
 
@@ -95,86 +95,36 @@ Kết luận sơ bộ: G1 có bằng chứng leakage rõ ràng; G2 và G3 không
 | Log chạy | `experiments/logs/e1/e1_log.json` |
 | Script | `src/baselines/run_e1.py`, `src/baselines/welch.py`, `src/data/dev.py` |
 
-## Phiếu quản lý phiên bản (kế thừa từ v0.1)
+## Phiếu quản lý phiên bản
 
 | Phiên bản | Ngày | Thay đổi | Người cập nhật |
 | --- | --- | --- | --- |
 | v0.1 | 24/12/2026 | Tạo phiếu quản lý tài liệu, ghi phân công và trạng thái ban đầu. | Phạm Minh Dũng |
 | v0.2 | 26/12/2026 | Mở rộng thành protocol đầy đủ: nhãn, cửa sổ, phép kiểm định, mẫu đầu ra, kết quả tham chiếu và giới hạn. | Phạm Minh Dũng |
+| v0.3 | 27/12/2026 | Sửa theo nhận xét duyệt chéo của Kiệt: câu hỏi nghiên cứu, mô tả nhãn G1/G2 (gán nhãn A/B khác nhau, không phải nhóm khác tập), số trace A/B trong G1; dọn các mục "bản trên máy"/"chưa push" đã cũ. | Phạm Minh Dũng |
 
-Việc tạo hồ sơ này không thay đổi trạng thái nghiệm thu trên Sheet. Kiệt duyệt chéo T15.1 khi nhận gói T14.1, T14.2, T15.1.
+Kiệt duyệt chéo T15.1 khi nhận gói T14.1, T14.2, T15.1.
 
 ## Phiếu bàn giao và duyệt chéo
 
-Bản Dũng chuyển Kiệt xem là **v0.2 ngày 26/12/2026** của README này. Theo dõi việc duyệt tại [dòng T15.1](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=M9:P9).
+Bàn giao của Dũng là **v0.3 tại commit hiện tại**. Theo dõi việc duyệt tại [dòng T15.1](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=M9:P9).
 
-| Hạng mục bàn giao | Vị trí và trạng thái |
+| Hạng mục bàn giao | Vị trí |
 | --- | --- |
-| Protocol | Nội dung ở bản v0.2 này. Ghi mã commit của bản Kiệt xem khi chốt duyệt. |
-| Cấu hình được dẫn | `configs/e1.json`. Ghi mã commit của cấu hình dùng cùng bản protocol khi chốt bàn giao. |
-| Mẫu bảng kết quả | Có trong mục [Mẫu đầu ra](#mẫu-đầu-ra) của bản v0.2. |
-| Mẫu log bàn giao | Bản v0.2 chưa chỉ ra mẫu log riêng. Cần xác nhận vị trí của mẫu hoặc ghi mục này còn chờ. |
-| Log tham chiếu | `experiments/logs/e1/e1_log.json` là log đã chạy được dẫn để đối chiếu. Kết quả thực hiện và nghiệm thu T15.2 được theo dõi riêng ở dòng 10. |
+| Protocol và cấu hình | README này, mục "Câu hỏi nghiên cứu", "Nhãn", "Phép kiểm định", "Dữ liệu và split". Cấu hình: `configs/e1.json` SHA-256 `c45ee5ee...`. |
+| Mẫu bảng kết quả | Mục [Mẫu đầu ra](#mẫu-đầu-ra): `e1_tung_mau.csv` là đầu ra thực của lượt chạy `e1-v0`. |
+| Mẫu log chạy | Mục [Mẫu đầu ra](#mẫu-đầu-ra): `e1_log.json` là log thực của lượt chạy `e1-v0`. |
+| Log tham chiếu | `experiments/logs/e1/e1_log.json` commit `e7d8813`. Kết quả nghiệm thu T15.2 theo dõi riêng ở dòng 10. |
 
-Kiệt ghi phiên bản đã xem, nhận xét và kết quả duyệt vào ô N9. Nếu protocol và cấu hình nằm ở các commit khác nhau, ghi rõ cả hai mã commit.
+Kiệt ghi phiên bản đã xem, nhận xét và kết quả duyệt vào ô N9.
 
-## Mẫu ghi nhận kết quả bàn giao
+## Minh chứng
 
-Bảng này dùng để ghi lại kết quả đã có trong minh chứng và giúp Kiệt đối chiếu từng mục. Các ô để trống được điền khi bàn giao. Nếu chưa có minh chứng, ghi “Chưa có” trong cột ghi chú.
-
-| STT | Hạng mục | Kết quả ghi trong minh chứng | Tệp và mục cần xem | Phiên bản / commit | Ghi chú của Kiệt |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Protocol và cấu hình | Welch hai phía + Holm α=0,05; nhãn G1/G2/G3; seed=0; ROI [0,700); manifest g-v0 + split s-v0 | README này, mục "Phép kiểm định" và "Dữ liệu và split" | v0.2, commit hiện tại | Chờ Kiệt ghi |
-| 2 | Danh sách ID và ngân sách cân bằng | G1: 24.981 mỗi nhóm; train: 19.985; val: 4.996; nhóm nhỏ hơn = B | README mục "Nhãn"; `e1_ids_G1.csv` | commit `e2f54da` | Chờ Kiệt ghi |
-| 3 | Mẫu bảng kết quả và log chạy | Cột `e1_tung_mau.csv` ghi rõ; `e1_log.json` có config hash, kết quả G1/G2/G3, môi trường | README mục "Mẫu đầu ra"; `experiments/logs/e1/e1_log.json` | commit `e2f54da` / `e7d8813` | Chờ Kiệt ghi |
-
-## Mẫu log bàn giao
-
-Mỗi lần bàn giao hoặc cập nhật minh chứng dùng một bản ghi. Mẫu này bổ sung cho phiếu ở trên và theo dõi việc chuyển, nhận và duyệt hồ sơ.
-
-| Trường | Nội dung |
-| --- | --- |
-| Mã task | T15.1 |
-| Ngày giờ bàn giao | 27/12/2026 |
-| Người bàn giao | Phạm Minh Dũng |
-| Người duyệt chéo | Nguyễn Tuấn Kiệt |
-| Phiên bản README bàn giao | v0.2 |
-| Tệp đính kèm hoặc liên kết và phiên bản tương ứng | `configs/e1.json` SHA-256 `c45ee5...`; `experiments/logs/e1/e1_log.json`; commit `e2f54da` |
-| Nội dung thay đổi so với lần bàn giao trước | v0.1 là phiếu quản lý tài liệu; v0.2 bổ sung protocol đầy đủ: nhãn G1/G2/G3, cửa sổ ROI, phép kiểm định, mẫu đầu ra, kết quả tham chiếu và giới hạn |
-| Mục còn chờ xác nhận | Kiệt ghi phiên bản đã xem và kết quả duyệt vào ô N9 |
-| Ngày giờ và phiên bản Kiệt đã xem | Chờ Kiệt ghi |
-| Nhận xét của Kiệt | Chờ Kiệt ghi |
-| Trạng thái tại thời điểm lập mẫu | Chờ nghiệm thu |
-| Kết quả duyệt chéo | [Ô N9 trong Task tuần 4](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=N9) · Chưa kiểm tra |
-
-## Đối chiếu phản hồi của Kiệt
-
-Kiệt nhận xét bản v0.1 trên GitHub chưa đủ để nghiệm thu protocol. Bản v0.1 là phiếu quản lý tài liệu. Bản **v0.2 ngày 26/12/2026** là bản protocol nháp đang lưu trên máy của Dũng và là phiên bản được nêu trong phiếu bàn giao.
-
-| Mục bàn giao | Phiên bản và trạng thái |
-| --- | --- |
-| Phiếu trên GitHub | [PR #1](https://github.com/dungpmuit/nt219/pull/1) chứa phiếu bàn giao và ghi rõ bản v0.2 lưu trên máy. |
-| Protocol và cấu hình tham chiếu | README v0.2 có nội dung protocol và tham chiếu cấu hình. Kiệt cần xác nhận bản protocol và cấu hình thực tế đã xem trước khi ghi kết quả duyệt. |
-| Mẫu bảng và mẫu log | Hai mục cuối của lần bổ sung trước là mẫu ghi nhận kết quả và mẫu log **bàn giao**. Chúng dùng để theo dõi minh chứng, phiên bản và nhận xét. Phần xác nhận mẫu đầu ra và log thực nghiệm theo tiêu chí T15.1 vẫn còn mở. |
-| Nhận xét về phiên bản Git | Theo nhánh `main` tại commit `e7d8813`, thư mục `report/T14-duyet-cheo/`, `src/qc/`, `configs/e1.json` và các tệp hiện có trong `experiments/logs/e1/` đã được Git theo dõi. Trạng thái untracked của tệp khác trên máy không áp dụng cho những tệp này. |
-
-T15.1 vẫn **Chờ nghiệm thu**. Kiệt ghi phiên bản đã xem và kết quả ở ô N9. Kết quả chạy và nghiệm thu T15.2 được theo dõi riêng.
-
-## Phiên bản minh chứng của T15.1
-
-Đối chiếu các tệp theo nhánh `main` tại commit `e7d8813`. Bản protocol nháp v0.2 có các phần bàn giao bổ sung trong README này trên máy Dũng.
-
-| Hạng mục | Tệp và phiên bản | Kết quả đối chiếu |
+| Hạng mục | Tệp và phiên bản | Ghi chú |
 | --- | --- | --- |
-| Protocol | `report/T15.1/README.md` v0.2 | Bản v0.1 là phiếu quản lý tài liệu. v0.2 bổ sung protocol đầy đủ. |
-| Cấu hình | `configs/e1.json` SHA-256 `c45ee5ee...` | Khớp giữa log QC, log E1 và tệp trên main tại `e7d8813`. |
-| Mẫu bảng kết quả | `experiments/logs/e1/e1_tung_mau.csv` | Là đầu ra thực của lượt chạy `e1-v0`. Format đúng để Kiệt đối chiếu cho T15.2. |
-| Mẫu log chạy | `experiments/logs/e1/e1_log.json` | Là log thực của lượt chạy `e1-v0`. Format đúng để Kiệt đối chiếu cho T15.2. |
+| Protocol | `report/T15.1/README.md` v0.3, commit hiện tại | Kiệt ghi mã commit đã xem khi chốt duyệt |
+| Cấu hình | `configs/e1.json` SHA-256 `c45ee5ee...` | Khớp giữa log QC (`39b9271`), log E1 (`e2f54da`) và tệp trên main (`e7d8813`) |
+| Mẫu bảng kết quả | `experiments/logs/e1/e1_tung_mau.csv` commit `e7d8813` | Đầu ra thực của lượt chạy `e1-v0`; format cho T15.2 |
+| Mẫu log chạy | `experiments/logs/e1/e1_log.json` commit `e7d8813` | Log thực của lượt chạy `e1-v0`; format cho T15.2 |
 
-T15.1 vẫn **Chờ nghiệm thu**. Phiếu trong PR #1 là nguồn theo dõi bàn giao. Phiên bản protocol được xem và kết quả duyệt được ghi ở ô N9.
-
-## Đối chiếu phiên bản cấu hình giữa hai hồ sơ
-
-SHA-256 cấu hình trong log QC chung, SHA-256 ghi trong log E1 tham chiếu và SHA-256 tính từ tệp cấu hình trên `main` tại `e7d8813` khớp nhau. Git cũng ghi cùng nội dung tệp cấu hình ở commit QC `39b9271` và ở `e7d8813`.
-
-Kết quả này bổ sung minh chứng rằng hai log dẫn cùng phiên bản cấu hình. Phiên bản README để Kiệt xem vẫn là v0.2 trên máy. Mẫu bảng kết quả thực nghiệm và mẫu log thực nghiệm vẫn là các mục riêng còn mở.
+T15.1 vẫn **Chờ nghiệm thu**. Kết quả duyệt ghi ở ô N9.

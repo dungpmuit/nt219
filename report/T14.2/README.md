@@ -1,23 +1,30 @@
 # NT219 · Tuần 4 · T14.2 — Tóm tắt phân bố, độ ổn định và quy tắc loại trace
 
-**Bản nháp v0.1 · 26/12/2026 · Dũng lập hồ sơ · Chờ Kiệt duyệt chéo**
+**Bản v0.2 · 27/12/2026 · Dũng lập hồ sơ · Chờ Kiệt duyệt chéo**
 
 Phạm Minh Dũng phụ trách. Nguyễn Tuấn Kiệt duyệt chéo.
 
-Nguồn dữ liệu: kết quả QC duyệt chéo độc lập tại commit `39b9271` (25/12/2026), chạy bằng `src/qc/qc_dev.py` với `configs/e1.json` SHA-256 `c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e`. Các file tham chiếu thuộc GitHub `dungpmuit/nt219`, chưa có trong local repo (local đang ở `f2f1994`). Hồ sơ T14.1 nằm riêng tại `report/T14.1/README.md`.
+Nguồn dữ liệu: kết quả QC duyệt chéo độc lập tại commit `39b9271` (25/12/2026), chạy bằng `src/qc/qc_dev.py` với `configs/e1.json` SHA-256 `c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e`. Hồ sơ T14.1 nằm riêng tại `report/T14.1/README.md`. Bản v0.2 sửa theo nhận xét duyệt chéo của Kiệt: bổ sung kết quả so hai nửa theo chỉ số, sửa diễn giải drift, đúng quy tắc loại của `qc_dev.py` và thứ tự chạy so với E1.
 
 ## Quy tắc loại trace
 
-Quy tắc được ghi nhận trong `src/qc/qc_dev.py` (commit `e2f54da`) và áp dụng trước khi chốt E1:
+Quy tắc được áp dụng bởi `src/qc/qc_dev.py` trong lượt QC duyệt chéo. Code chỉ loại trace theo ba điều kiện dưới đây; các kiểm tra còn lại chỉ ghi nhận.
 
-| Điều kiện | Hành động |
-| --- | --- |
-| Sai shape hoặc dtype | Loại |
-| Có NaN hoặc Inf | Loại |
-| Trace hằng (min bằng max trên toàn trace) | Loại |
-| Hơn 1% mẫu chạm biên int8 (−128 hoặc 127) | Loại |
-| Biên độ lạ nhưng trong dải int8 | Ghi nhận, không tự loại |
-| Lag ≠ 0 so với trace trung bình | Ghi nhận, không tự loại |
+| Điều kiện | Hành động | Trường trong `qc_log.json` |
+| --- | --- | --- |
+| Trace hằng (min = max trên toàn trace) | Loại | `constant_traces` |
+| Hơn 1% mẫu chạm biên int8 (−128 hoặc 127) | Loại | `samples_at_int8_limit` |
+| Có giá trị không hữu hạn khi ép kiểu `float32` (NaN/Inf) | Loại | gộp trong `excluded`, không ghi riêng |
+| Trace trùng nội dung | Ghi nhận, không loại | `duplicate_traces` |
+| Miền giá trị trong int8 | Ghi nhận, không loại | `range` |
+| Lag ≠ 0 so với trace trung bình train | Ghi nhận, không loại | `lag_counts` |
+| Tương quan với trace trung bình train | Ghi nhận, không loại | `corr_with_mean` |
+
+`qc_dev.py` **không** chứa quy tắc loại theo shape hay dtype. Hai mục này thuộc lượt kiểm tra toàn vẹn của T14.1 (`integrity_run.json` kiểm shape `(700,)`, dtype `int8`, NaN/Inf theo từng dòng manifest).
+
+Thứ tự chạy: lượt QC bắt đầu lúc **14:15 ngày 25/12/2026**, sau E1 (13:45 cùng ngày). Vì không trace nào bị loại (`excluded = 0`), tập trace mà E1 đã dùng và kết quả E1 không thay đổi.
+
+Trước khi đọc dữ liệu, `src/data/dev.py::check_inputs` đối chiếu SHA-256 của dataset, manifest và tệp split với giá trị khóa trong `configs/e1.json`; sai mã băm thì dừng. `load_dev` sau đó đối soát từng dòng manifest với split (`split` và `qc_flag` phải khớp) và yêu cầu đúng 50.000 chỉ số liên tục 0..49999. Như vậy nội dung manifest và split mà lượt QC đọc được xác nhận qua mã băm khóa trong config.
 
 ## Kết quả QC tổng hợp
 
@@ -33,18 +40,20 @@ Quy tắc được ghi nhận trong `src/qc/qc_dev.py` (commit `e2f54da`) và á
 
 Danh sách trace bị loại: [`trace_bi_loai.csv`](trace_bi_loai.csv) chỉ có hàng tiêu đề. **Không có trace nào bị loại.**
 
+Số trace bị loại theo từng tiêu chí thực áp dụng của `qc_dev.py`:
+
 | Tiêu chí loại | Ngưỡng | Số trace bị loại |
 | --- | --- | ---: |
-| Sai shape | ≠ (700,) | 0 |
-| Sai dtype | ≠ int8 | 0 |
-| Có NaN/Inf | bất kỳ | 0 |
 | Trace hằng (min = max) | toàn trace | 0 |
-| Mẫu chạm biên int8 | > 1% mẫu | 0 |
-| **Tổng** | | **0** |
+| Mẫu chạm biên int8 | > 1% mẫu/trace | 0 |
+| NaN/Inf khi ép `float32` | bất kỳ giá trị | 0 |
+| **Tổng (`excluded`)** | | **0** |
+
+`duplicate_traces = 0` (ghi nhận): không có trace trùng nội dung.
 
 ## Phân bố biên độ
 
-Miền giá trị thực tế: `[−66, 47]`, hẹp hơn nhiều so với biên int8 `[−128, 127]`. Không có mẫu nào ở biên int8 (rail_low = 0, rail_high = 0 trên toàn 50.000 trace).
+Miền giá trị thực tế: `[−66, 47]`, hẹp so với biên int8 `[−128, 127]`. Không có mẫu nào chạm biên int8 (`samples_at_int8_limit = 0` trên toàn 50.000 trace).
 
 | Thống kê | Giá trị |
 | --- | --- |
@@ -75,11 +84,24 @@ Development chia thành 50 khối, mỗi khối 1.000 trace theo thứ tự ch�
 | Mức trung bình (mean per trace) | [−11,69, −11,47], biên độ 0,22 | p ≈ 0 | ρ = 0,44, p = 0,0014 |
 | Độ lệch chuẩn (std per trace) | [25,71, 25,78], biên độ 0,07 | p ≈ 0,00016 | ρ = 0,18, p = 0,22 |
 
-Mức trung bình có drift nhỏ theo thứ tự thu nhận (Spearman có ý nghĩa). Biên độ drift là 0,22 đơn vị int8 trên toàn 50.000 trace — nhỏ so với độ lệch chuẩn 25,75. Độ lệch chuẩn ổn định, không có xu hướng theo thứ tự.
+Mức trung bình có xu hướng theo chỉ số trace (Spearman có ý nghĩa). Biên độ xu hướng là 0,22 đơn vị int8 trên toàn 50.000 trace — nhỏ so với độ lệch chuẩn 25,75. Độ lệch chuẩn ổn định, không có xu hướng theo chỉ số. Vì chỉ số trace chưa được xác nhận là thứ tự đo (xem **Hạn chế**), xu hướng này được ghi nhận theo chỉ số, không khẳng định là drift theo thời gian thu nhận.
 
 Tương quan từng trace với trace trung bình của train: mean = 0,9954, min = 0,9750. Căn chỉnh tốt, không có trace ngoại lai.
 
-Cân bằng nhóm theo block: χ² = 34,69, p = 0,939. Nhãn A/B được phân bổ đều theo thứ tự trace, không có block lệch nhóm đáng kể.
+Cân bằng nhóm theo block: χ² = 34,69, p = 0,939. Nhãn A/B được phân bổ đều theo chỉ số trace, không có block lệch nhóm đáng kể.
+
+## So sánh nửa đầu với nửa sau theo chỉ số
+
+Welch t-test hai nửa 25.000 trace theo chỉ số, hiệu chỉnh Holm α = 0,05:
+
+| Phép đo | Giá trị |
+| --- | --- |
+| max \|t\| | **10,07** |
+| Số điểm Holm | **71** |
+
+Đây là dấu hiệu trôi đáng chú ý nhất trong hồ sơ: mức trung bình giữa hai nửa khác nhau có ý nghĩa thống kê tại 71/700 mẫu. Kết hợp với xu hướng theo khối chỉ số ở trên, hồ sơ ghi nhận có khác biệt phân bố theo chỉ số trace.
+
+Các kiểm định E1 không dùng cách chia nửa theo chỉ số: split s-v0 và cân bằng A/B lấy theo manifest, không theo vị trí nửa đầu/nửa sau. Vì vậy kết quả E1 không chịu ảnh hưởng trực tiếp của khác biệt hai nửa. Khác biệt này được ghi nhận để pipeline tiền xử lý tuần 5 xử lý drift nếu cần.
 
 ## Độ trễ thời gian (lag)
 
@@ -95,25 +117,9 @@ Khoảng 7,3% trace có lag ≠ 0 (±1 mẫu). Dataset gốc ghi `desync = 0` nh
 
 ## Hạn chế
 
-- Không có session ID hoặc thứ tự đo xác nhận. Drift nhỏ theo chỉ số trace có thể là thứ tự thu nhận hoặc thứ tự lưu trữ; không phân biệt được.
+- Không có session ID hoặc thứ tự đo xác nhận. Chỉ số trace chưa được xác nhận là thứ tự thu nhận hay thứ tự lưu trữ; mọi nhận xét "theo chỉ số" (khối, xu hướng, hai nửa) được đọc trong giới hạn đó.
 - Lag ±1 chưa được xác nhận là dịch thời gian thực hay artefact số hóa.
-- Thống kê theo block dùng chỉ số trace (không phải thứ tự đo xác nhận), ghi theo đúng quy ước `src/qc/qc_dev.py`.
-
-## Quy tắc thực sự được áp dụng trong lượt QC
-
-`qc_log.json` ghi `command: "python -m src.qc.qc_dev configs/e1.json report/T14-duyet-cheo"` và `config_sha256`. Script `src/qc/qc_dev.py` tại commit `e2f54da` áp dụng các kiểm tra sau, và log ghi kết quả thực tế của từng kiểm tra:
-
-| Kiểm tra | Trường trong log | Kết quả |
-| --- | --- | --- |
-| Miền giá trị (ghi nhận, không loại) | `range: [-66, 47]` | Ghi nhận |
-| Mẫu chạm biên int8 | `samples_at_int8_limit: 0` | 0 mẫu |
-| Trace hằng (min = max) | `constant_traces: 0` | 0 trace |
-| Trace trùng nội dung | `duplicate_traces: 0` | 0 trace |
-| Lag ≠ 0 (ghi nhận, không loại) | `lag_counts: {"-1": 1849, "0": 46372, "+1": 1779}` | Ghi nhận |
-| Tương quan với trace trung bình (ghi nhận) | `corr_with_mean: {mean: 0.9954, min: 0.9750}` | Ghi nhận |
-| Tổng trace bị loại | `excluded: 0` | **0 trace bị loại** |
-
-Log không ghi riêng các kiểm tra shape/dtype/NaN/Inf vì những mục này đã được xác nhận ở lượt toàn vẹn T14.1 trước đó. `excluded: 0` là tổng hợp tất cả tiêu chí loại. Giới hạn: log không ghi số lượng trace bị loại theo từng tiêu chí riêng lẻ (vì tất cả đều 0).
+- So sánh hai nửa theo chỉ số ghi nhận khác biệt có ý nghĩa (max |t| = 10,07; 71 điểm Holm) nhưng chưa kết luận được nguyên nhân vì thiếu metadata thu nhận.
 
 ## Nguồn truy xuất
 
@@ -121,6 +127,7 @@ Log không ghi riêng các kiểm tra shape/dtype/NaN/Inf vì những mục này
 | --- | --- |
 | Commit duyệt chéo | `39b9271` ngày 25/12/2026 |
 | Script QC | `src/qc/qc_dev.py` (commit `e2f54da`) |
+| Nạp dữ liệu | `src/data/dev.py` (kiểm SHA-256 và đối soát manifest/split) |
 | Config | `configs/e1.json` SHA-256 `c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e` |
 | Log QC | `report/T14-duyet-cheo/qc_log.json` |
 | Bảng theo tập/nhóm | `report/T14-duyet-cheo/qc_theo_tap_va_nhom.csv` |
@@ -130,11 +137,11 @@ Log không ghi riêng các kiểm tra shape/dtype/NaN/Inf vì những mục này
 | Hình 2 (phân bố) | `report/T14-duyet-cheo/hinh2_phan_bo.png` |
 | Hình 3 (theo khối) | `report/T14-duyet-cheo/hinh3_theo_khoi.png` |
 
-Tất cả file trên thuộc GitHub `dungpmuit/nt219`, chưa có trong local repo. Hồ sơ này tham chiếu trực tiếp đến commit đó làm căn cứ truy xuất.
+Hồ sơ này tham chiếu trực tiếp bộ QC chung tại commit `39b9271` làm căn cứ truy xuất; các bản sao dùng trong README nằm tại `report/T14.2/`.
 
 ## Phiếu bàn giao và duyệt chéo
 
-Bản bàn giao của Dũng là **v0.1 ngày 26/12/2026**. Bộ minh chứng dùng chung do Kiệt đăng tại [commit `39b9271`](https://github.com/dungpmuit/nt219/tree/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo). Nguyễn Tuấn Kiệt ghi kết quả duyệt riêng cho [dòng T14.2](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=M8:P8).
+Bàn giao của Dũng là **v0.2 ngày 27/12/2026**. Bộ minh chứng dùng chung do Kiệt đăng tại [commit `39b9271`](https://github.com/dungpmuit/nt219/tree/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo). Nguyễn Tuấn Kiệt ghi kết quả duyệt riêng cho [dòng T14.2](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=M8:P8).
 
 | Phần hồ sơ | Tệp trong bộ minh chứng chung |
 | --- | --- |
@@ -144,21 +151,7 @@ Bản bàn giao của Dũng là **v0.1 ngày 26/12/2026**. Bộ minh chứng dù
 | Danh sách trace bị loại | `trace_bi_loai.csv` |
 | Nhật ký QC | `qc_log.json` |
 
-Chỉ số trace chưa được xác nhận là thứ tự đo. Các nhận xét theo khối chỉ số được đọc trong giới hạn đó. Các mục cần thông tin thu nhận như độ ổn định của trigger giữa các phiên vẫn chờ minh chứng. Xem thêm mục **Hạn chế** của bản v0.1.
-
-Kiệt ghi phiên bản đã xem, nhận xét và kết quả duyệt vào ô N8. Phiếu này ghi nhận bộ hồ sơ chung và phần tổng hợp riêng của Dũng.
-
-## Đối chiếu phản hồi của Kiệt
-
-| Mục Kiệt yêu cầu làm rõ | Minh chứng đã có và phần còn mở |
-| --- | --- |
-| Quy tắc, ngưỡng và danh sách loại | Bản v0.1 có mục **Quy tắc loại trace**. Log chung ghi **0 trace bị loại** và `trace_bi_loai.csv` có hàng tiêu đề `trace_id,ly_do`. Hồ sơ hiện chưa xác nhận đầy đủ điều kiện thực áp dụng hoặc số lượng theo từng lý do. Kết quả 0 trace bị loại chưa đủ căn cứ để ghi “không có trace vượt ngưỡng”. |
-| Khác biệt theo chỉ số trace | Kiệt ghi nhận có khác biệt giữa hai nửa theo chỉ số. Chỉ số trace chưa được xác nhận là thứ tự đo và hồ sơ thiếu mã phiên. Nhận xét về ổn định theo thời gian và việc chấp nhận split vẫn cần xác nhận riêng. |
-| Phân bố theo tập và nhóm | `qc_theo_tap_va_nhom.csv` có số liệu cho train A/B và validation A/B. `hinh2_phan_bo.png` trình bày so sánh theo tập và theo nhóm ở hai ô riêng. Bảng chưa đi kèm biểu đồ phân bố cho từng tổ hợp tập và nhóm. |
-| Độ dài | Cột `so_mau` ghi 700 mẫu ở cả bốn nhóm. Hồ sơ hiện có số liệu độ dài trong bảng và chưa có hình phân bố độ dài riêng. |
-| Jitter, trigger và metadata | Hồ sơ có ghi nhận về độ trễ theo mẫu và các giới hạn dữ liệu. Chưa có căn cứ xác nhận định lượng về trigger giữa các phiên. Những nhận xét phụ thuộc vào thứ tự đo hoặc mã phiên cần để ở trạng thái chưa xác nhận. |
-
-Các tệp được đối chiếu nằm trong [bộ QC Kiệt đã đăng tại commit `39b9271`](https://github.com/dungpmuit/nt219/tree/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo). T14.2 vẫn **Chờ nghiệm thu**.
+Kiệt ghi phiên bản đã xem, nhận xét và kết quả duyệt vào ô N8.
 
 ## Biểu đồ độ dài theo tập và nhóm
 
@@ -166,10 +159,17 @@ Các tệp được đối chiếu nằm trong [bộ QC Kiệt đã đăng tại
 
 Hình tổng hợp cột `so_mau` và số trace sau QC của bốn nhóm trong [bảng QC tại commit `39b9271`](https://github.com/dungpmuit/nt219/blob/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo/qc_theo_tap_va_nhom.csv). Bảng ghi cùng một độ dài **700 mẫu/trace** cho train A (20.015), train B (19.985), validation A (5.004) và validation B (4.996), tổng cộng **50.000 trace**.
 
-Hình minh họa dữ liệu đã tổng hợp trong bảng QC. Các mục còn chờ về điều kiện loại thực tế và metadata thu nhận tiếp tục được ghi trong phần **Đối chiếu phản hồi của Kiệt**. T14.2 vẫn **Chờ nghiệm thu**.
+## Đối chiếu phản hồi của Kiệt
 
-## Xác minh nguồn split trong hồ sơ QC chung
+| Mục Kiệt yêu cầu làm rõ | Trạng thái trong bản v0.2 |
+| --- | --- |
+| Quy tắc, ngưỡng và danh sách loại | Mục **Quy tắc loại trace** liệt kê đúng ba điều kiện loại của `qc_dev.py` kèm trường log tương ứng; số bị loại theo từng tiêu chí đều 0; `trace_bi_loai.csv` rỗng phù hợp với `excluded = 0`. |
+| Khác biệt hai nửa theo chỉ số | Mục **So sánh nửa đầu với nửa sau theo chỉ số**: max \|t\| = 10,07; 71 điểm Holm. E1 không dùng chia nửa theo chỉ số nên kết quả E1 không đổi. |
+| Drift "theo thứ tự thu nhận" | Đã sửa thành "xu hướng theo chỉ số trace" ở mục **Độ ổn định theo block**; phần Hạn chế vẫn ghi chỉ số chưa được xác nhận là thứ tự đo. |
+| Quy tắc loại shape/dtype | Đã bỏ khỏi bảng quy tắc. `qc_dev.py` không kiểm shape/dtype; hai mục này do lượt toàn vẹn T14.1 kiểm trong `integrity_run.json`. |
+| "Áp dụng trước khi chốt E1" | Đã sửa: QC chạy 14:15, sau E1 13:45 ngày 25/12/2026; 0 trace bị loại nên kết quả không đổi. |
+| Phân bố theo tập và nhóm | `qc_theo_tap_va_nhom.csv` đủ số liệu bốn tổ hợp; `hinh2_phan_bo.png` so sánh theo tập và theo nhóm; thêm hình phân bố độ dài ở mục **Biểu đồ độ dài**. |
+| Độ dài | 700 mẫu/trace ở cả bốn nhóm, kèm hình phân bố độ dài riêng. |
+| Jitter, trigger và metadata | Lag ±1 được ghi nhận định lượng; trigger giữa các phiên và session ID vẫn chưa có metadata — mục này còn mở cho đến khi có thông tin thu nhận. |
 
-Log QC chung ghi mã băm của cấu hình đã dùng. Tệp cấu hình có cùng mã băm trong bản đối chiếu và ghi tham chiếu đến `data/manifests/split_s-v0_dev.csv`. Tệp split ở commit QC `39b9271` có nội dung Git giống hệt bản ở `main` tại `e7d8813`.
-
-Kết quả trên xác nhận phiên bản **tệp split được cấu hình tham chiếu**. Log hiện chưa ghi mã băm của từng đầu vào tại lúc chạy, nên chưa xác nhận riêng nội dung split hoặc manifest mà lượt QC đã đọc. Điều kiện loại thực tế và các mục phụ thuộc metadata thu nhận tiếp tục được theo dõi ở phần phản hồi của Kiệt.
+T14.2 vẫn **Chờ nghiệm thu**.
