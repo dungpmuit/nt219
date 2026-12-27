@@ -32,15 +32,15 @@ T15.1 vẫn **Chờ nghiệm thu**. Kết quả thực hiện của T15.2 đư�
 
 ## Đối chiếu phản hồi của Kiệt
 
-Ba README trên máy của Dũng đã bổ sung mục đối chiếu phản hồi. Cả ba task vẫn **Chờ nghiệm thu**.
+Ba README trên máy của Dũng đã được bổ sung. Cả ba task vẫn **Chờ nghiệm thu**.
 
-| Task | Đã bổ sung hoặc xác minh | Còn chờ khi duyệt |
+| Task | Đã bổ sung hoặc xác minh | Còn mở khi duyệt |
 | --- | --- | --- |
-| T14.1 | Ghi rõ kết quả PASS áp dụng cho kiểm tra toàn vẹn. Đối chiếu bảng QC chung cho số trace trước/sau QC theo tập và nhóm, miền giá trị và số mẫu chạm biên. | Xác nhận minh chứng đối chiếu từng ID và việc hai lượt dùng cùng phiên bản manifest và split. |
-| T14.2 | Đối chiếu bảng và hình theo tập, nhóm, khối chỉ số và cột độ dài. Log ghi 0 trace bị loại, khớp với danh sách chỉ có hàng tiêu đề. Ghi nhận phản hồi về khác biệt theo chỉ số và giới hạn do thiếu metadata thu nhận. | Xác nhận điều kiện loại thực tế và cách ghi số lượng theo lý do. Làm rõ mức chi tiết của minh chứng theo từng tập và nhóm, cùng các mục về jitter và trigger còn thiếu căn cứ. Chỉ số trace chưa được xác nhận là thứ tự đo, nên phần ổn định theo thời gian và việc chấp nhận split vẫn còn mở. |
-| T15.1 | Phân biệt phiếu v0.1 trên GitHub với protocol nháp v0.2 trên máy. Bản v0.2 có mẫu ghi nhận kết quả bàn giao và mẫu log bàn giao. | Xác nhận phiên bản protocol và cấu hình Kiệt đã xem, cùng mẫu đầu ra và log thực nghiệm dùng khi nghiệm thu. |
+| T14.1 | SHA-256 của bản manifest lưu trên máy, bản trên `main` tại `e7d8813` và giá trị trong log toàn vẹn khớp nhau. Tổng số trace theo train/validation cũng khớp giữa hai báo cáo. | Chưa có minh chứng đối chiếu từng ID. Cấu hình QC chung ghi đường dẫn manifest, nhưng log chưa xác nhận nội dung manifest và split thực đọc ở lượt QC đó. |
+| T14.2 | Bản trên máy có hình riêng về độ dài trace theo bốn nhóm train/validation × A/B, lấy từ bảng QC của Kiệt. Tệp split được cấu hình QC tham chiếu có cùng nội dung ở `39b9271` và `e7d8813`. Log ghi 0 trace bị loại, khớp với CSV chỉ có hàng tiêu đề. | Còn chờ xác nhận điều kiện loại thực tế và các mục phụ thuộc vào metadata thu nhận, gồm jitter và trigger. Chỉ số trace chưa được xác nhận là thứ tự đo. |
+| T15.1 | README v0.2 trên máy có mẫu bảng ghi nhận kết quả bàn giao và mẫu log bàn giao. Mã băm cấu hình trong log QC và log E1 cùng khớp với tệp trên `main` tại `e7d8813`. | Còn chờ xác nhận phiên bản protocol v0.2 được xem và hai đầu ra thực nghiệm dùng khi nghiệm thu gồm bảng kết quả mẫu và log mẫu. Hai mẫu hành chính đã thêm phục vụ ghi nhận bàn giao. |
 
-Trên [nhánh main tại commit `e7d8813`](https://github.com/dungpmuit/nt219/tree/e7d88131fdceb7cdca1f626f3d01caf0fb43817b), Git đã theo dõi bộ QC chung trong `report/T14-duyet-cheo/`, `src/qc/`, `configs/e1.json` và các tệp log E1 hiện có. Các phiên bản README trên máy được ghi riêng trong từng mục.
+Trên [nhánh main tại commit `e7d8813`](https://github.com/dungpmuit/nt219/tree/e7d88131fdceb7cdca1f626f3d01caf0fb43817b), Git đã theo dõi bộ QC chung trong `report/T14-duyet-cheo/`, `src/qc/`, `configs/e1.json` và các tệp log E1 hiện có. Các README cập nhật và hình độ dài mới hiện nằm trên máy Dũng.
 
 ## Ghi kết quả duyệt
 
