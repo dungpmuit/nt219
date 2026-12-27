@@ -36,7 +36,7 @@ Nguồn lưu trace ở dtype `int8`, tức miền biểu diễn `[−128, 127]`.
 | --- | --- | --- |
 | Giá trị nhỏ nhất | −66 | ≥ −128 |
 | Giá trị lớn nhất | 47 | ≤ 127 |
-| Số mẫu chạm biên int8 (clipping/saturation) | 0 | Ngưỡng cho phép: 0 |
+| Số mẫu chạm biên int8 (clipping/saturation) | 0 | Loại trace khi hơn 1% mẫu chạm biên |
 
 Kết luận clipping/saturation áp dụng cho phạm vi được ghi trong bộ QC chung (development train + validation, không gồm final test).
 
@@ -56,11 +56,11 @@ Bộ QC chung dùng các ngưỡng kiểm tra sau trên development:
 
 | Kiểm tra | Ngưỡng | Kết quả thực tế |
 | --- | --- | --- |
-| Trace bị loại (excluded) | 0 cho phép | 0 trace bị loại |
-| Mẫu chạm biên int8 | 0 cho phép | 0 mẫu |
-| Trace hằng số (constant) | 0 cho phép | 0 trace |
-| Trace trùng nội dung | 0 cho phép | 0 trace |
-| NaN/Inf | 0 cho phép | 0 dòng, 0 giá trị |
+| Trace bị loại (excluded) | Tổng theo ba điều kiện: trace hằng, chạm biên, NaN/Inf | 0 trace bị loại |
+| Mẫu chạm biên int8 | Loại trace khi hơn 1% mẫu chạm biên | 0 mẫu |
+| Trace hằng số (constant) | Loại | 0 trace |
+| Trace trùng nội dung | Chỉ ghi nhận | 0 trace |
+| NaN/Inf | Loại | 0 dòng, 0 giá trị |
 
 Danh sách trace bị loại rỗng nên chưa phát sinh quy tắc loại riêng. Lượt QC duyệt chéo chạy sau E1 (14:15 so với 13:45 ngày 25/12/2026) và loại 0 trace, nên kết quả hai lượt không đổi. Quy tắc loại chi tiết của lượt QC thuộc phạm vi T14.2.
 
