@@ -31,7 +31,16 @@ Quy tắc được ghi nhận trong `src/qc/qc_dev.py` (commit `e2f54da`) và á
 | val | A+B | 10.000 | 0 | 10.000 | (700,) | int8 | −66 | 47 | 0 |
 | **Tổng** | — | **50.000** | **0** | **50.000** | — | — | — | — | — |
 
-Danh sách trace bị loại: `report/T14-duyet-cheo/trace_bi_loai.csv` chỉ có hàng tiêu đề. **Không có trace nào bị loại.**
+Danh sách trace bị loại: [`trace_bi_loai.csv`](trace_bi_loai.csv) chỉ có hàng tiêu đề. **Không có trace nào bị loại.**
+
+| Tiêu chí loại | Ngưỡng | Số trace bị loại |
+| --- | --- | ---: |
+| Sai shape | ≠ (700,) | 0 |
+| Sai dtype | ≠ int8 | 0 |
+| Có NaN/Inf | bất kỳ | 0 |
+| Trace hằng (min = max) | toàn trace | 0 |
+| Mẫu chạm biên int8 | > 1% mẫu | 0 |
+| **Tổng** | | **0** |
 
 ## Phân bố biên độ
 
@@ -42,7 +51,11 @@ Miền giá trị thực tế: `[−66, 47]`, hẹp hơn nhiều so với biên 
 | Trung bình (mức trung bình của từng trace) | khoảng −11,59 |
 | Độ lệch chuẩn (std của từng trace) | khoảng 25,75 |
 
-Phân bố biên độ theo tập (train / val) và theo nhóm (A / B) trùng khít nhau, phù hợp với giả định rằng biên độ nền không phụ thuộc nhãn G1 trực tiếp. Hình `hinh2_phan_bo.png` tại commit `39b9271`.
+Phân bố biên độ theo tập (train / val) và theo nhóm (A / B) trùng khít nhau, phù hợp với giả định rằng biên độ nền không phụ thuộc nhãn G1 trực tiếp.
+
+![Trace mẫu theo tập và nhóm A/B](hinh1_trace_mau.png)
+
+![Phân bố biên độ theo tập và nhóm A/B](hinh2_phan_bo.png)
 
 Cân bằng nhóm trong development: nhóm A — 25.019 trace, nhóm B — 24.981 trace. Chênh lệch 38 trace (< 0,2%). Nhóm nhỏ hơn là **B với 24.981 trace**.
 
@@ -54,6 +67,8 @@ Ngân sách cân bằng A/B tối đa cho E1:
 ## Độ ổn định theo block
 
 Development chia thành 50 khối, mỗi khối 1.000 trace theo thứ tự chỉ số:
+
+![Mức trung bình và độ lệch chuẩn theo khối chỉ số](hinh3_theo_khoi.png)
 
 | Chỉ số | Khoảng dao động (50 khối) | ANOVA p | Spearman ρ / p |
 | --- | --- | --- | --- |
@@ -100,3 +115,45 @@ Khoảng 7,3% trace có lag ≠ 0 (±1 mẫu). Dataset gốc ghi `desync = 0` nh
 | Hình 3 (theo khối) | `report/T14-duyet-cheo/hinh3_theo_khoi.png` |
 
 Tất cả file trên thuộc GitHub `dungpmuit/nt219`, chưa có trong local repo. Hồ sơ này tham chiếu trực tiếp đến commit đó làm căn cứ truy xuất.
+
+## Phiếu bàn giao và duyệt chéo
+
+Bản bàn giao của Dũng là **v0.1 ngày 26/12/2026**. Bộ minh chứng dùng chung do Kiệt đăng tại [commit `39b9271`](https://github.com/dungpmuit/nt219/tree/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo). Nguyễn Tuấn Kiệt ghi kết quả duyệt riêng cho [dòng T14.2](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=M8:P8).
+
+| Phần hồ sơ | Tệp trong bộ minh chứng chung |
+| --- | --- |
+| Bảng tổng hợp theo tập và nhóm | `qc_theo_tap_va_nhom.csv` |
+| Bảng tổng hợp theo khối chỉ số | `qc_theo_khoi.csv` |
+| Hình minh họa | `hinh1_trace_mau.png`, `hinh2_phan_bo.png`, `hinh3_theo_khoi.png` |
+| Danh sách trace bị loại | `trace_bi_loai.csv` |
+| Nhật ký QC | `qc_log.json` |
+
+Chỉ số trace chưa được xác nhận là thứ tự đo. Các nhận xét theo khối chỉ số được đọc trong giới hạn đó. Các mục cần thông tin thu nhận như độ ổn định của trigger giữa các phiên vẫn chờ minh chứng. Xem thêm mục **Hạn chế** của bản v0.1.
+
+Kiệt ghi phiên bản đã xem, nhận xét và kết quả duyệt vào ô N8. Phiếu này ghi nhận bộ hồ sơ chung và phần tổng hợp riêng của Dũng.
+
+## Đối chiếu phản hồi của Kiệt
+
+| Mục Kiệt yêu cầu làm rõ | Minh chứng đã có và phần còn mở |
+| --- | --- |
+| Quy tắc, ngưỡng và danh sách loại | Bản v0.1 có mục **Quy tắc loại trace**. Log chung ghi **0 trace bị loại** và `trace_bi_loai.csv` có hàng tiêu đề `trace_id,ly_do`. Hồ sơ hiện chưa xác nhận đầy đủ điều kiện thực áp dụng hoặc số lượng theo từng lý do. Kết quả 0 trace bị loại chưa đủ căn cứ để ghi “không có trace vượt ngưỡng”. |
+| Khác biệt theo chỉ số trace | Kiệt ghi nhận có khác biệt giữa hai nửa theo chỉ số. Chỉ số trace chưa được xác nhận là thứ tự đo và hồ sơ thiếu mã phiên. Nhận xét về ổn định theo thời gian và việc chấp nhận split vẫn cần xác nhận riêng. |
+| Phân bố theo tập và nhóm | `qc_theo_tap_va_nhom.csv` có số liệu cho train A/B và validation A/B. `hinh2_phan_bo.png` trình bày so sánh theo tập và theo nhóm ở hai ô riêng. Bảng chưa đi kèm biểu đồ phân bố cho từng tổ hợp tập và nhóm. |
+| Độ dài | Cột `so_mau` ghi 700 mẫu ở cả bốn nhóm. Hồ sơ hiện có số liệu độ dài trong bảng và chưa có hình phân bố độ dài riêng. |
+| Jitter, trigger và metadata | Hồ sơ có ghi nhận về độ trễ theo mẫu và các giới hạn dữ liệu. Chưa có căn cứ xác nhận định lượng về trigger giữa các phiên. Những nhận xét phụ thuộc vào thứ tự đo hoặc mã phiên cần để ở trạng thái chưa xác nhận. |
+
+Các tệp được đối chiếu nằm trong [bộ QC Kiệt đã đăng tại commit `39b9271`](https://github.com/dungpmuit/nt219/tree/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo). T14.2 vẫn **Chờ nghiệm thu**.
+
+## Biểu đồ độ dài theo tập và nhóm
+
+![Số trace sau QC được ghi ở độ dài 700 mẫu cho train A, train B, validation A và validation B](phan_bo_do_dai_trace.png)
+
+Hình tổng hợp cột `so_mau` và số trace sau QC của bốn nhóm trong [bảng QC tại commit `39b9271`](https://github.com/dungpmuit/nt219/blob/39b92717176df5098873d8c833b1dcdddeb7efc3/report/T14-duyet-cheo/qc_theo_tap_va_nhom.csv). Bảng ghi cùng một độ dài **700 mẫu/trace** cho train A (20.015), train B (19.985), validation A (5.004) và validation B (4.996), tổng cộng **50.000 trace**.
+
+Hình minh họa dữ liệu đã tổng hợp trong bảng QC. Các mục còn chờ về điều kiện loại thực tế và metadata thu nhận tiếp tục được ghi trong phần **Đối chiếu phản hồi của Kiệt**. T14.2 vẫn **Chờ nghiệm thu**.
+
+## Xác minh nguồn split trong hồ sơ QC chung
+
+Log QC chung ghi mã băm của cấu hình đã dùng. Tệp cấu hình có cùng mã băm trong bản đối chiếu và ghi tham chiếu đến `data/manifests/split_s-v0_dev.csv`. Tệp split ở commit QC `39b9271` có nội dung Git giống hệt bản ở `main` tại `e7d8813`.
+
+Kết quả trên xác nhận phiên bản **tệp split được cấu hình tham chiếu**. Log hiện chưa ghi mã băm của từng đầu vào tại lúc chạy, nên chưa xác nhận riêng nội dung split hoặc manifest mà lượt QC đã đọc. Điều kiện loại thực tế và các mục phụ thuộc metadata thu nhận tiếp tục được theo dõi ở phần phản hồi của Kiệt.
