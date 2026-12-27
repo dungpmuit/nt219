@@ -31,7 +31,7 @@ Trong E1, mỗi phép kiểm G1/G2/G3 chia cùng tập trace thành hai nhóm A/
 | G2 | Nhóm đối chứng, bit 0 của `sbox(p[2]^k[2])` chưa mask | Kiểm tra xem leakage có chỉ ở masked version không |
 | G3 | G1 bị hoán vị ngẫu nhiên | Đối chứng xáo nhãn, kỳ vọng không vượt tiêu chí |
 
-G1 và G2 đều áp dụng trên cùng 50.000 trace development; sự khác nhau là cách gán nhãn A/B. Trong G1: nhóm A = 25.019 trace, nhóm B = 24.981 trace; ngân sách cân bằng = 24.981 (nhóm B nhỏ hơn). Trong G2: nhóm A = nhóm B ≈ 24.919 trace; ngân sách cân bằng = 24.919.
+G1 và G2 đều áp dụng trên cùng 50.000 trace development; sự khác nhau là cách gán nhãn A/B. Trong G1: nhóm A = 25.019 trace, nhóm B = 24.981 trace; ngân sách cân bằng = 24.981 (nhóm B nhỏ hơn). Trong G2: hai nhóm có 24.983 và 25.017 trace; ngân sách cân bằng = 24.919 trace mỗi nhóm, lấy theo nhóm nhỏ hơn trong từng tập (train 19.951, validation 4.968).
 
 ## Cửa sổ phân tích
 
