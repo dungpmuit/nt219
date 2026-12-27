@@ -1,6 +1,6 @@
 # NT219 · Tuần 4 · T15.1 — Protocol, cấu hình và mẫu đầu ra E1
 
-**Bản v0.3 · 27/12/2026 · Dũng lập hồ sơ · Chờ Kiệt duyệt chéo**
+**Bản v0.3 · 27/12/2026 · Dũng lập hồ sơ · Kiệt duyệt chéo đạt ngày 27/12/2026**
 
 Phạm Minh Dũng phụ trách. Nguyễn Tuấn Kiệt duyệt chéo.
 
