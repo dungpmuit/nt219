@@ -37,12 +37,14 @@ Ba README trên máy của Dũng đã được bổ sung. Cả ba task vẫn **C
 | Task | Đã bổ sung hoặc xác minh | Còn mở khi duyệt |
 | --- | --- | --- |
 | T14.1 | SHA-256 của bản manifest lưu trên máy, bản trên `main` tại `e7d8813` và giá trị trong log toàn vẹn khớp nhau. Tổng số trace theo train/validation cũng khớp giữa hai báo cáo. | Log T18.2 xác nhận danh sách ID của split khớp manifest. Chưa có minh chứng đối chiếu từng ID mà lượt T14.1 thực đọc. Cấu hình QC chung ghi đường dẫn manifest, nhưng log chưa xác nhận nội dung manifest và split thực đọc ở lượt QC đó. |
-| T14.2 | Bản trên máy có hình riêng về độ dài trace theo bốn nhóm train/validation × A/B, lấy từ bảng QC của Kiệt. Tệp split được cấu hình QC tham chiếu có cùng nội dung ở `39b9271` và `e7d8813`. Log ghi 0 trace bị loại, khớp với CSV chỉ có hàng tiêu đề. | Còn chờ xác nhận điều kiện loại thực tế và các mục phụ thuộc vào metadata thu nhận, gồm jitter và trigger. Chỉ số trace chưa được xác nhận là thứ tự đo. |
+| T14.2 | Bản trên máy có hình riêng về độ dài trace theo bốn nhóm train/validation × A/B, lấy từ bảng QC của Kiệt. Tệp split được cấu hình QC tham chiếu có cùng nội dung ở `39b9271` và `e7d8813`. Log ghi 0 trace bị loại, khớp với CSV chỉ có hàng tiêu đề. | Còn chờ xác nhận điều kiện loại thực tế. Phần jitter và trigger chưa xác nhận được do thiếu metadata thu nhận. Hồ sơ nguồn T17.1 ghi thiếu mã phiên, thời điểm đo và mô tả trigger. Chỉ số trace chưa được xác nhận là thứ tự đo. |
 | T15.1 | README v0.2 trên máy có mẫu bảng ghi nhận kết quả bàn giao và mẫu log bàn giao. Mã băm cấu hình trong log QC và log E1 cùng khớp với tệp trên `main` tại `e7d8813`. | Còn chờ xác nhận phiên bản protocol v0.2 được xem và hai đầu ra thực nghiệm dùng khi nghiệm thu gồm bảng kết quả mẫu và log mẫu. Hai mẫu hành chính đã thêm phục vụ ghi nhận bàn giao. |
 
 Trên [nhánh main tại commit `e7d8813`](https://github.com/dungpmuit/nt219/tree/e7d88131fdceb7cdca1f626f3d01caf0fb43817b), Git đã theo dõi bộ QC chung trong `report/T14-duyet-cheo/`, `src/qc/`, `configs/e1.json` và các tệp log E1 hiện có. Các README cập nhật và hình độ dài mới hiện nằm trên máy Dũng.
 
 **Minh chứng nguồn từ T18.2.** [Log kiểm tra split](https://github.com/dungpmuit/nt219/blob/e7d88131fdceb7cdca1f626f3d01caf0fb43817b/experiments/logs/t18.2-split.json) ghi kết quả đạt cho việc đối chiếu danh sách ID của split với manifest và xác nhận split development chỉ có train/validation. Mã băm manifest trong log T18.2 khớp với log toàn vẹn T14.1. Mã băm split development cũng khớp với tệp trên `main`. Minh chứng này xác nhận danh sách đầu vào đã lưu. Việc đối chiếu từng ID mà lượt T14.1 thực đọc và xác nhận mã băm đầu vào tại lúc chạy QC chung vẫn còn mở.
+
+**Phạm vi đánh giá T14.2.** Tiêu chí ở dòng 8 yêu cầu ghi nhận jitter hoặc ổn định trigger khi đo được. [Hồ sơ nguồn T17.1](https://docs.google.com/spreadsheets/d/1zwi1Nn0W7cZRH88pgeWxW4Jkujk4kCkSueZCsldWxSA/edit?gid=411426814&range=M13) ghi rõ nguồn không cung cấp mã phiên, thời điểm đo hoặc mô tả trigger. Phiếu ghi nhận giới hạn đó. Điều kiện loại thực tế vẫn cần minh chứng riêng.
 
 ## Ghi kết quả duyệt
 
