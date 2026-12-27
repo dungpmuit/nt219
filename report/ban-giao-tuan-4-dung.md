@@ -30,6 +30,18 @@ README v0.2 trên máy của Dũng đã có **mẫu bảng ghi nhận kết qu�
 
 T15.1 vẫn **Chờ nghiệm thu**. Kết quả thực hiện của T15.2 được theo dõi riêng ở dòng 10.
 
+## Đối chiếu phản hồi của Kiệt
+
+Ba README trên máy của Dũng đã bổ sung mục đối chiếu phản hồi. Cả ba task vẫn **Chờ nghiệm thu**.
+
+| Task | Đã bổ sung hoặc xác minh | Còn chờ khi duyệt |
+| --- | --- | --- |
+| T14.1 | Ghi rõ kết quả PASS áp dụng cho kiểm tra toàn vẹn. Đối chiếu bảng QC chung cho số trace trước/sau QC theo tập và nhóm, miền giá trị và số mẫu chạm biên. | Xác nhận minh chứng đối chiếu từng ID và việc hai lượt dùng cùng phiên bản manifest và split. |
+| T14.2 | Đối chiếu bảng và hình theo tập, nhóm, khối chỉ số và cột độ dài. Log ghi 0 trace bị loại, khớp với danh sách chỉ có hàng tiêu đề. Ghi nhận phản hồi về khác biệt theo chỉ số và giới hạn do thiếu metadata thu nhận. | Xác nhận điều kiện loại thực tế và cách ghi số lượng theo lý do. Làm rõ mức chi tiết của minh chứng theo từng tập và nhóm, cùng các mục về jitter và trigger còn thiếu căn cứ. Chỉ số trace chưa được xác nhận là thứ tự đo, nên phần ổn định theo thời gian và việc chấp nhận split vẫn còn mở. |
+| T15.1 | Phân biệt phiếu v0.1 trên GitHub với protocol nháp v0.2 trên máy. Bản v0.2 có mẫu ghi nhận kết quả bàn giao và mẫu log bàn giao. | Xác nhận phiên bản protocol và cấu hình Kiệt đã xem, cùng mẫu đầu ra và log thực nghiệm dùng khi nghiệm thu. |
+
+Trên [nhánh main tại commit `e7d8813`](https://github.com/dungpmuit/nt219/tree/e7d88131fdceb7cdca1f626f3d01caf0fb43817b), Git đã theo dõi bộ QC chung trong `report/T14-duyet-cheo/`, `src/qc/`, `configs/e1.json` và các tệp log E1 hiện có. Các phiên bản README trên máy được ghi riêng trong từng mục.
+
 ## Ghi kết quả duyệt
 
 Kiệt ghi phiên bản đã xem, nhận xét và kết quả riêng cho từng task tại các ô dưới đây. Nếu bản trên máy chưa được cung cấp để xem, ghi rõ phần hồ sơ còn chờ.
