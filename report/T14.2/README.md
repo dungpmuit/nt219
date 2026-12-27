@@ -101,7 +101,7 @@ Welch t-test hai nửa 25.000 trace theo chỉ số, hiệu chỉnh Holm α = 0,
 
 Đây là dấu hiệu trôi đáng chú ý nhất trong hồ sơ: mức trung bình giữa hai nửa khác nhau có ý nghĩa thống kê tại 71/700 mẫu. Kết hợp với xu hướng theo khối chỉ số ở trên, hồ sơ ghi nhận có khác biệt phân bố theo chỉ số trace.
 
-Các kiểm định E1 không dùng cách chia nửa theo chỉ số: split s-v0 và cân bằng A/B lấy theo manifest, không theo vị trí nửa đầu/nửa sau. Vì vậy kết quả E1 không chịu ảnh hưởng trực tiếp của khác biệt hai nửa. Khác biệt này được ghi nhận để pipeline tiền xử lý tuần 5 xử lý drift nếu cần.
+E1 cũng chia development theo hai cách, ngẫu nhiên và theo chỉ số. Cả hai nửa theo chỉ số đều phát hiện rò rỉ G1 (91 và 71 điểm Holm, trùng nhau 61, đỉnh cùng ở mẫu 492), nên kết luận G1 của E1 vẫn giữ. Split s-v0 giữ nguyên. Khác biệt theo chỉ số được ghi là giới hạn, cần lưu ý khi làm pipeline tiền xử lý tuần 5.
 
 ## Độ trễ thời gian (lag)
 
@@ -164,7 +164,7 @@ Hình tổng hợp cột `so_mau` và số trace sau QC của bốn nhóm trong 
 | Mục Kiệt yêu cầu làm rõ | Trạng thái trong bản v0.2 |
 | --- | --- |
 | Quy tắc, ngưỡng và danh sách loại | Mục **Quy tắc loại trace** liệt kê đúng ba điều kiện loại của `qc_dev.py` kèm trường log tương ứng; số bị loại theo từng tiêu chí đều 0; `trace_bi_loai.csv` rỗng phù hợp với `excluded = 0`. |
-| Khác biệt hai nửa theo chỉ số | Mục **So sánh nửa đầu với nửa sau theo chỉ số**: max \|t\| = 10,07; 71 điểm Holm. E1 không dùng chia nửa theo chỉ số nên kết quả E1 không đổi. |
+| Khác biệt hai nửa theo chỉ số | Mục **So sánh nửa đầu với nửa sau theo chỉ số**: max \|t\| = 10,07; 71 điểm Holm. Trong E1, cả hai nửa theo chỉ số đều phát hiện rò rỉ G1 (91 và 71 điểm Holm, trùng 61). |
 | Drift "theo thứ tự thu nhận" | Đã sửa thành "xu hướng theo chỉ số trace" ở mục **Độ ổn định theo block**; phần Hạn chế vẫn ghi chỉ số chưa được xác nhận là thứ tự đo. |
 | Quy tắc loại shape/dtype | Đã bỏ khỏi bảng quy tắc. `qc_dev.py` không kiểm shape/dtype; hai mục này do lượt toàn vẹn T14.1 kiểm trong `integrity_run.json`. |
 | "Áp dụng trước khi chốt E1" | Đã sửa: QC chạy 14:15, sau E1 13:45 ngày 25/12/2026; 0 trace bị loại nên kết quả không đổi. |
