@@ -43,11 +43,11 @@ cũng ghi kết quả kiểm thử khi thiếu trường `desync`.
 
 ## T13.2 — Kiểm tra tính toàn vẹn ASCAD
 
-Đặt manifest Kiệt bàn giao tại `w3/fromKiet/manifest.csv`.
+Đặt manifest Kiệt bàn giao tại `data/manifests/manifest.csv`.
 Chạy từ thư mục gốc của repo trong PowerShell.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.data.audit_ascad --config .\configs\ascad.json --manifest .\w3\fromKiet\manifest.csv
+.\.venv\Scripts\python.exe -m src.data.audit_ascad --config .\configs\ascad.json --manifest .\data\manifests\manifest.csv
 ```
 
 Minh chứng nằm ở `experiments/logs/t13.2-integrity.txt`.
