@@ -1,0 +1,51 @@
+{
+  "task": "T20.2",
+  "started_at": "2026-12-28T12:30:53+07:00",
+  "finished_at": "2026-12-28T12:30:53+07:00",
+  "command": "python -m src.qc.check_data_leak configs/e1.json experiments/logs/t20.2-data-leak.json",
+  "config_sha256": "c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e",
+  "final_test_read": false,
+  "checks": [
+    {
+      "ten": "so_trace_id_trung_train_val",
+      "gia_tri": 0,
+      "dat": true
+    },
+    {
+      "ten": "so_gia_tri_plaintext2_chung_train_val",
+      "gia_tri": 256,
+      "dat": true,
+      "ghi_chu": "ASCAD fixed-key: 256 gia tri plaintext[2] chia deu ca train lan val la binh thuong, vi khoa co dinh nen nguon entropy cua plaintext giong nhau. Tiep theo can xac nhan mo hinh khong nhan plaintext lam input."
+    },
+    {
+      "ten": "tu_khoa_cam_trong_pipeline_py",
+      "gia_tri": {
+        "plaintext": false,
+        "key": false,
+        "mask": false,
+        "label": false,
+        "group_g1": false,
+        "group_g2": false
+      },
+      "dat": true
+    },
+    {
+      "ten": "so_id_trung_noi_bo_train",
+      "gia_tri": 0,
+      "dat": true
+    },
+    {
+      "ten": "so_id_trung_noi_bo_val",
+      "gia_tri": 0,
+      "dat": true
+    }
+  ],
+  "so_phep_dat": 5,
+  "ket_luan": "Khong phat hien ro du lieu. Train va val tach biet, pipeline khong bao gom metadata nhan.",
+  "env": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "h5py": "3.16.0"
+  },
+  "tong_phep": 5
+}
