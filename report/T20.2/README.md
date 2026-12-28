@@ -4,24 +4,27 @@ Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo. Log: [t20.
 
 ## Kết quả
 
-5/5 phép kiểm tra đạt.
+6/6 phép kiểm tra đạt.
 
 | Kiểm tra | Kết quả | Đạt |
 |---|---|---|
 | Số trace_id trùng train và val | 0 | Có |
-| Giá trị plaintext[2] chung train và val | 256/256 | Có (bình thường với fixed-key) |
+| Số trace trùng byte giữa train và val | 0 | Có |
+| Số trace val có plaintext đầy đủ (16 byte) trùng trong train | 0 | Có |
 | Từ khóa cấm trong pipeline.py | 0 | Có |
 | ID trùng nội bộ train | 0 | Có |
 | ID trùng nội bộ val | 0 | Có |
 
+Lưu ý: 256 giá trị plaintext[2] đều xuất hiện ở cả train lẫn val — bình thường với ASCAD fixed-key vì khóa cố định dẫn đến phân phối plaintext đều nhau. Không có cặp plaintext đầy đủ nào trùng lặp.
+
 ## Kết luận
 
-Train và val tách bỉt, pipeline không nhận plaintext, khóa, mask hay nhãn làm input. Không phát hiện rò dữ liệu giữa các tập.
+Train và val tách biệt hoàn toàn. Pipeline không nhận plaintext, khóa, mask hay nhãn làm đầu vào. Không phát hiện rò dữ liệu.
 
 ## Giới hạn
 
-- Phép kiểm tra plaintext[2] chỉ so giá trị trên hai tập, chưa kiểm tra cặp plaintext–trace trùng hoàn toàn.
-- Không kiểm tra trùng nội dung trace byte giữa train và val.
+- Phép đếm trace trùng byte dùng SHA-256 trên 700 mẫu int8; va chạm hash được coi là xác suất bỏ qua được.
+- Không kiểm tra phần final test.
 
 ## Chạy lại
 

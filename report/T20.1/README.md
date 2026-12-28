@@ -15,16 +15,18 @@ Không đặc trưng nào đoán nhãn G1 vượt khoảng 95% của phân phố
 | Desync | 0,5000 | Không |
 | Kết hợp cả 5 | 0,5053 | Không |
 
-Khoảng 95% null: [0,4774; 0,5226].
+Khoảng 95% null: **[0,4887; 0,5113]**.
+
+Công thức phương sai null: `(n0+n1+1) / (12·n0·n1)` với n0=n1=4.996 (phân phối Mann–Whitney không có hòa giá trị), nhân z₀.₀₂₅ = 1,9600.
 
 ## Kết luận
 
-Không phát hiện đường tắt từ metadata trace, plaintext hay desync. Phân phối plaintext[2] quay lại trong cả train và val là bình thường với ASCAD fixed-key vì 256 giá trị chia đều ở cả hai tập.
+0/6 đặc trưng vượt khoảng tin cậy. Không phát hiện đường tắt từ metadata trace, plaintext hay desync.
 
 ## Giới hạn
 
-- Chỉ kiểm tra trên tập validation cân bằng; đường tắt trên tập train chưa được đánh giá.
-- Chỉ xét 5 đặc trưng metadata đơn lẻ và kết hợp tuyến tính. Không loại trừ rò rỉ phi tuyến từ các đặc trưng khác.
+- Chỉ kiểm tra trên tập validation cân bằng; không đánh giá đường tắt phi tuyến.
+- Chỉ xét 5 đặc trưng metadata đơn lẻ và kết hợp tuyến tính.
 
 ## Chạy lại
 

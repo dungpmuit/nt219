@@ -1,15 +1,15 @@
 {
   "task": "T20.1",
-  "started_at": "2026-12-28T12:30:55+07:00",
-  "finished_at": "2026-12-28T12:30:56+07:00",
+  "started_at": "2026-12-28T16:11:43+07:00",
+  "finished_at": "2026-12-28T16:11:44+07:00",
   "command": "python -m src.qc.check_metadata_shortcut configs/e1.json experiments/logs/t20.1-metadata-shortcut.json",
   "config_sha256": "c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e",
   "final_test_read": false,
   "n_val_per_group": 4996,
   "n_val_total": 9992,
   "null_ci_95": {
-    "lo": 0.4774,
-    "hi": 0.5226
+    "lo": 0.4887,
+    "hi": 0.5113
   },
   "n_features_vuot_ci": 0,
   "ket_luan": "Khong co dac trung nao doan nhan G1 tot hon ngau nhien tren validation can bang.",

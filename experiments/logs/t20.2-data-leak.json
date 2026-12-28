@@ -1,7 +1,7 @@
 {
   "task": "T20.2",
-  "started_at": "2026-12-28T12:30:53+07:00",
-  "finished_at": "2026-12-28T12:30:53+07:00",
+  "started_at": "2026-12-28T16:13:09+07:00",
+  "finished_at": "2026-12-28T16:13:10+07:00",
   "command": "python -m src.qc.check_data_leak configs/e1.json experiments/logs/t20.2-data-leak.json",
   "config_sha256": "c45ee5eea25dae3de743fd58a0220e7519a8a1013e1f161a014ce301d72c730e",
   "final_test_read": false,
@@ -12,10 +12,16 @@
       "dat": true
     },
     {
-      "ten": "so_gia_tri_plaintext2_chung_train_val",
-      "gia_tri": 256,
+      "ten": "so_trace_trung_byte_train_val",
+      "gia_tri": 0,
       "dat": true,
-      "ghi_chu": "ASCAD fixed-key: 256 gia tri plaintext[2] chia deu ca train lan val la binh thuong, vi khoa co dinh nen nguon entropy cua plaintext giong nhau. Tiep theo can xac nhan mo hinh khong nhan plaintext lam input."
+      "ghi_chu": "Dem trace trong val co chuoi 700 byte giong het it nhat mot trace trong train (SHA-256)."
+    },
+    {
+      "ten": "so_plaintext_day_du_trung_train_val",
+      "gia_tri": 0,
+      "dat": true,
+      "ghi_chu": "So trace trong val co plaintext day du (16 byte) trung voi plaintext bat ky trong train. ASCAD fixed-key: 256 gia tri plaintext[2] chia deu ca hai tap la binh thuong, nhung khong co plaintext day du nao trung hoan toan."
     },
     {
       "ten": "tu_khoa_cam_trong_pipeline_py",
@@ -40,12 +46,12 @@
       "dat": true
     }
   ],
-  "so_phep_dat": 5,
+  "so_phep_dat": 6,
+  "tong_phep": 6,
   "ket_luan": "Khong phat hien ro du lieu. Train va val tach biet, pipeline khong bao gom metadata nhan.",
   "env": {
     "python": "3.12.10",
     "numpy": "2.5.3",
     "h5py": "3.16.0"
-  },
-  "tong_phep": 5
+  }
 }

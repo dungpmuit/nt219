@@ -3,17 +3,19 @@
 
 ROC-AUC khi chi dung chi so trace, trung binh/do lech chuan cua trace,
 plaintext[2] va desync de doan nhan G1 tren tap validation can bang.
-So sanh voi khoang 95% cua phan phoi AUC null (n1=n0).
+So sanh voi khoang 95% cua phan phoi AUC null: AUC=0.5, phuong sai
+(n0+n1+1)/(12*n0*n1) vi roc_auc_score khong tinh hoa gia tri.
 
 Dung:
     python -m src.qc.check_metadata_shortcut configs/e1.json experiments/logs/t20.1-metadata-shortcut.json
 """
 import json
-import math
 import sys
 from pathlib import Path
 
 import h5py
+import numpy as np
+import scipy.stats
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
@@ -26,15 +28,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def auc_null_ci(n0, n1, alpha=0.05):
-    """Khoang tin cay hai phia cua AUC duoi gia thuyet null (AUC=0.5)."""
-    q1 = 0.5 / (2 - 0.5)
-    q2 = 2 * 0.5**2 / (1 + 0.5)
-    var = (1 + (n1 - 1) * q1 + (n0 - 1) * q2) / (n0 * n1)
-    z = -math.log(alpha / 2)  # approx normal, but use proper z
-    # exact z for two-sided alpha
-    import scipy.stats
+    """Khoang tin cay hai phia cua AUC duoi gia thuyet null (AUC=0.5, Mann-Whitney khong co hoa gia tri)."""
+    var = (n0 + n1 + 1) / (12.0 * n0 * n1)
     z = scipy.stats.norm.ppf(1 - alpha / 2)
-    se = math.sqrt(var)
+    se = var ** 0.5
     return float(0.5 - z * se), float(0.5 + z * se)
 
 
