@@ -8,6 +8,7 @@ Mọi lệnh chạy từ thư mục gốc của repo, sau khi đặt `ASCAD.h5` 
 
 | Task | Lệnh (sau `.\.venv\Scripts\python.exe -m`) | Thời gian trên 2 lõi CPU |
 |---|---|---|
+| T13.2 | `src.data.audit_ascad --config configs/ascad.json --manifest data/manifests/manifest.csv --out experiments/logs/t13.2-integrity.json` | vài giây |
 | T14, QC | `src.qc.qc_dev configs/e1.json report/T14-duyet-cheo` | 10 giây |
 | T15.2, T16 | `src.baselines.run_e1 configs/e1.json experiments/logs/e1` | 10 giây |
 | SNR | `src.baselines.run_snr configs/e1.json experiments/logs/e1` | 10 giây |

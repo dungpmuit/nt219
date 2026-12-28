@@ -47,10 +47,10 @@ cũng ghi kết quả kiểm thử khi thiếu trường `desync`.
 Chạy từ thư mục gốc của repo trong PowerShell.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.data.audit_ascad --config .\configs\ascad.json --manifest .\data\manifests\manifest.csv
+.\.venv\Scripts\python.exe -m src.data.audit_ascad --config .\configs\ascad.json --manifest .\data\manifests\manifest.csv --out .\experiments\logs\t13.2-integrity.json
 ```
 
-Minh chứng nằm ở `experiments/logs/t13.2-integrity.txt`.
+Minh chứng nằm ở `experiments/logs/t13.2-integrity.json`.
 
 ## T14.1 — Kiểm tra toàn vẹn 50.000 trace
 

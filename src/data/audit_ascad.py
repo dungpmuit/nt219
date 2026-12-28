@@ -104,15 +104,36 @@ def inspect_sample(dataset_path, trace_id, manifest_row):
 
 
 def main():
+    import sys
+    from src.runlog import env, now, write_json
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--out", type=Path, help="Duong dan file log JSON")
     args = parser.parse_args()
 
-    result = {"status": "PARTIAL", "manifest": "not supplied"}
+    started = now()
+    config_bytes = args.config.read_bytes()
+    config_sha = hashlib.sha256(config_bytes).hexdigest()
+    cmd = (
+        f"python -m src.data.audit_ascad --config {args.config}"
+        + (f" --manifest {args.manifest}" if args.manifest else "")
+        + (f" --out {args.out}" if args.out else "")
+    )
+
+    result = {
+        "task": "T13.2",
+        "started_at": started,
+        "command": cmd,
+        "config_sha256": config_sha,
+        "final_test_read": False,
+        "status": "PARTIAL",
+        "manifest": "not supplied",
+    }
     exit_code = 0
     try:
-        config = json.loads(args.config.read_text(encoding="utf-8-sig"))
+        config = json.loads(config_bytes.decode("utf-8-sig"))
         dataset_path = Path(config["dataset_path"])
         result["dataset_sha256"] = verify_checksum(dataset_path, DATASET_SHA256)
         sample_rows = {}
@@ -136,7 +157,12 @@ def main():
         result["error"] = str(error)
         exit_code = 1
 
-    print(json.dumps(result, indent=2))
+    result["finished_at"] = now()
+    result["env"] = env()
+
+    if args.out is not None:
+        write_json(args.out, result)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     return exit_code
 
 
