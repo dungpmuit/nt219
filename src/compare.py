@@ -40,7 +40,7 @@ def main(cfg_path, out):
         rows.append([NAMES[m], json.dumps(J[m]["chosen"]), round(np.mean([x["train_auc"] for x in r]), 4), round(np.mean(a), 4), round(np.std(a, ddof=1), 4),
                      *(round(v, 4) for v in ci(mean_b[m])), round(np.mean([x["pr_auc"] for x in met]), 4), round(np.mean([x["balanced_accuracy"] for x in met]), 4)])
     write_csv(out / "so_sanh.csv", ["mo_hinh", "cau_hinh", "train_auc", "val_auc", "do_lech_chuan_seed", "ci95_duoi", "ci95_tren", "pr_auc", "balanced_accuracy"], rows)
-    for a, b in (("mlp", "logreg"), ("rf", "logreg"), ("cnn", "logreg"), ("cnn", "mlp"), ("cnn_head", "logreg"), ("cnn_head", "mlp"), ("cnn_head", "cnn")):
+    for a, b in (("mlp", "logreg"), ("rf", "logreg"), ("cnn", "logreg"), ("cnn", "mlp"), ("cnn_head", "logreg"), ("cnn_head", "mlp"), ("cnn_head", "cnn"), ("mlp", "rf")):
         d = mean_b[a] - mean_b[b]
         pairs.append([NAMES[a], NAMES[b], round(float(np.mean([fast_auc(y, s) for s in S[a]]) - np.mean([fast_auc(y, s) for s in S[b]])), 4), *(round(v, 4) for v in ci(d))])
     write_csv(out / "so_sanh_cap.csv", ["mo_hinh_1", "mo_hinh_2", "delta_auc", "ci95_duoi", "ci95_tren"], pairs)
