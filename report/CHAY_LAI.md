@@ -14,6 +14,7 @@ Mọi lệnh chạy từ thư mục gốc của repo, sau khi đặt `ASCAD.h5` 
 | SNR | `src.baselines.run_snr configs/e1.json experiments/logs/e1` | 10 giây |
 | SR-04 | `src.baselines.run_sr04 configs/sr04.json TAM`, rồi `src.baselines.sr04_report configs/sr04.json TAM/partial.npz experiments/logs/sr04` | 1 phút, cần `ATMega8515_raw_traces.h5` |
 | T23, T24 | `src.run_ml configs/ml.json logreg experiments/logs/ml`, thay `logreg` bằng `rf` hoặc `mlp` | 0,5 đến 5 phút |
+| T23.2 | `src.qc.compare_weights_t experiments/logs/ml/checkpoints/logreg_seed0.npz experiments/logs/e1/e1_tung_mau.csv report/T23.2` | vài giây, cần log T23 và T15.2 đã có |
 | T27, T28 | `src.run_ml configs/ml.json cnn experiments/logs/ml` và `src.run_ml configs/ml_v1.json cnn_head experiments/logs/ml` | 25 phút mỗi lệnh |
 | T20–T22 | `src.run_checks configs/ml_v1.json experiments/logs/ml` | 15 phút |
 | T19.2 | `src.qc.check_pipeline configs/ml_v1.json experiments/logs/t19.2-pipeline.json` | 1 phút, cần hai tệp desync |
