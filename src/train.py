@@ -36,7 +36,11 @@ def fit(name, params, cfg, Xtr, ytr, Xva, yva, seed):
     """Trả về (hàm chấm điểm, thông tin huấn luyện, trạng thái để lưu)."""
     t0 = time.time()
     if name == "logreg":
-        m = LogisticRegression(alpha=1 / params["C"], max_iter=3000, random_state=seed).fit(Xtr, ytr)
+        try:
+            m = LogisticRegression(alpha=1 / params["C"], max_iter=3000, random_state=seed)
+        except TypeError:  # sklearn < 1.10 chi co C, voi C = 1/alpha
+            m = LogisticRegression(C=params["C"], max_iter=3000, random_state=seed)
+        m = m.fit(Xtr, ytr)
         info = {"iterations": int(m.n_iter_[0]), "converged": bool(m.n_iter_[0] < 3000), "parameters": int(m.coef_.size + 1)}
         score, state = m.decision_function, {"coef": m.coef_[0], "intercept": m.intercept_}
     elif name == "rf":
