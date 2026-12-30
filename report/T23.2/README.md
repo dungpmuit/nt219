@@ -59,7 +59,7 @@ LR tập trung trọng số vào vùng Holm rõ hơn vùng ngoài gấp 2,27 l�
 
 Kết quả quét lại trên toàn bộ lưới C (cùng Xtr từ E2):
 
-| C | max |coef| | ‖coef‖₂ | Pearson coef↔t | val AUC |
+| C | max \|coef\| | ‖coef‖₂ | Pearson coef↔t | val AUC |
 |---|---|---|---|---|
 | 0.0001 | 0,0959 | 0,285 | **0,7315** | 0,6621 |
 | **0.001** | 0,1584 | 0,726 | **0,4779** | **0,6748** |

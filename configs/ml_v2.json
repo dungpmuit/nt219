@@ -35,6 +35,73 @@
   ],
   "cnn_model": "cnn_head",
   "grids": {
+    "logreg": [
+      {
+        "C": 0.0001
+      },
+      {
+        "C": 0.001
+      },
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      }
+    ],
+    "rf": [
+      {
+        "min_samples_leaf": 5
+      },
+      {
+        "min_samples_leaf": 20
+      },
+      {
+        "min_samples_leaf": 80
+      }
+    ],
+    "mlp": [
+      {
+        "hidden": 64,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 256,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 256,
+        "lr": 0.001,
+        "weight_decay": 0.01
+      }
+    ],
+    "cnn": [
+      {
+        "filters": 8,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "filters": 8,
+        "lr": 0.003,
+        "weight_decay": 0.0001
+      },
+      {
+        "filters": 16,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      {
+        "filters": 16,
+        "lr": 0.001,
+        "weight_decay": 0.01
+      }
+    ],
     "cnn_head": [
       {
         "filters": 4,
@@ -52,7 +119,8 @@
     "max_epochs": 50,
     "patience": 8,
     "optimizer": "AdamW",
-    "dropout": 0.3
+    "dropout": 0.3,
+    "early_stopping_metric": "ROC-AUC validation"
   },
   "bootstrap": 2000,
   "permutation": {
@@ -92,5 +160,5 @@
     ]
   },
   "ablation_window_source": "cửa sổ 450–620 lấy từ các vùng Holm của G1 trên train trong E1",
-  "changed_from_v1": "E3: giu nguyen cau hinh tot nhat cnn_head (filters=4, lr=0.001, wd=0.01) tu E2, bo het cac configs khac. Khoa truoc khi chay E3. Final test chua mo."
+  "changed_from_v1": "E3: rua luoi cnn_head xuong 1 cau hinh tot nhat E2 (filters=4, lr=0.001, wd=0.01). Giu nguyen cac grids khac (logreg, rf, mlp, cnn) va toan bo ablation/permutation de T29, T30, T33-T35 chay duoc voi cung config. Them early_stopping_metric de ghi ro co chay dum theo ROC-AUC validation. Khoa 2026-12-30, truoc khi chay E3. Final test chua mo."
 }

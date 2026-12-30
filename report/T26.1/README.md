@@ -104,9 +104,13 @@ Lớp ẩn FC
 
 ## Lý do chọn kernel=11, AvgPool, BatchNorm
 
+### Chỉ dùng tín hiệu
+
+Cả `cnn` và `cnn_head` nhận đầu vào là vector 700 mẫu điện từ từ `Profiling_traces` — không dùng metadata, nhãn phụ, hay bất kỳ thông tin nào ngoài tín hiệu thô. Tiền xử lý duy nhất là z-score theo `default_preprocessing` trong config, đã được khóa trước khi chạy.
+
 ### Kernel=11
 
-Mỗi nơ-ron conv nhìn 11 mẫu liên tiếp (~15.7 µs ở 700 MHz). Lý do:
+Mỗi nơ-ron conv nhìn 11 mẫu liên tiếp trên trục thời gian. Lý do:
 
 1. **Khớp đặc trưng vật lý:** Rò điện từ AES thường trải trên vài mươi mẫu liên tiếp — ngắn hơn kernel thì mất ngữ cảnh, dài hơn thì kết hợp quá nhiều chu kỳ không liên quan.
 2. **Tương quan lag-1 của tín hiệu cao:** Từ T23.2, hệ số tự tương quan lag-1 của đường t G1 trên train = 0.948 — tín hiệu rất mượt theo thời gian. Kernel 11 đủ rộng để nắm đỉnh t-test mà không bị "san phẳng" quá mức.
