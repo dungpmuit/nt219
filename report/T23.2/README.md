@@ -47,7 +47,7 @@ Các đoạn Holm nhỏ ở đầu dải (34–39, 64, 66–69, 100) không đ�
 
 ### Tỷ lệ |coef| trong vùng Holm vs ngoài
 
-| Nhóm | |coef| trung bình |
+| Nhóm | \|coef\| trung bình |
 |---|---|
 | Trong vùng Holm (106 mẫu) | 0,03519 |
 | Ngoài vùng Holm (594 mẫu) | 0,01552 |

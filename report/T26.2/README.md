@@ -8,7 +8,7 @@ Số liệu E2 làm cơ sở khóa: [`experiments/logs/ml/cnn_head.json`](../../
 
 ## Cấu hình đã khóa
 
-Tạo `configs/ml_v2.json` từ `configs/ml_v1.json`, chỉ thay đổi phần `grids` — rút lưới `cnn_head` từ 3 cấu hình xuống 1 cấu hình được chọn trong E2:
+Tạo `configs/ml_v2.json` từ `configs/ml_v1.json`, chỉ giữ lưới `cnn_head` với một cấu hình được chọn trong E2:
 
 ```json
 {
@@ -16,34 +16,30 @@ Tạo `configs/ml_v2.json` từ `configs/ml_v1.json`, chỉ thay đổi phần `
   "locked_before_run": "2026-12-30",
   "cnn_model": "cnn_head",
   "grids": {
-    "logreg": ["... giữ nguyên 5 cấu hình từ ml_v1"],
-    "rf": ["... giữ nguyên 3 cấu hình"],
-    "mlp": ["... giữ nguyên 3 cấu hình"],
-    "cnn": ["... giữ nguyên 4 cấu hình"],
     "cnn_head": [
       {"filters": 4, "lr": 0.001, "weight_decay": 0.01}
     ]
   },
-  "neural": {"batch_size": 256, "max_epochs": 50, "patience": 8, "optimizer": "AdamW", "dropout": 0.3,
-             "early_stopping_metric": "ROC-AUC validation"},
+  "neural": {"batch_size": 256, "max_epochs": 50, "patience": 8, "optimizer": "AdamW", "dropout": 0.3},
   "seeds": [0, 1, 2]
 }
 ```
 
-**Lưới `cnn_head` duy nhất được giữ lại:** `filters=4, lr=0.001, weight_decay=0.01` — cấu hình cho val AUC trung bình cao nhất trong E2 (0.7535 ± 0.0023).
-
-Các lưới khác (`logreg`, `rf`, `mlp`, `cnn`) giữ nguyên từ `ml_v1.json` để các thí nghiệm sau (T29 chi phí, T30 ablation, T33–T35 robust) chạy được với cùng một config, tránh phân mảnh config giữa các thí nghiệm.
+**Cấu hình duy nhất được giữ lại:** `filters=4, lr=0.001, weight_decay=0.01` — cấu hình cho val AUC cao nhất trong E2 trên seed 0 (budget seed, 0.7560).
 
 ---
 
 ## SHA-256 của file cấu hình
 
 ```
-6ab3a60d33face127278d36794426454c888574939b90ab2a4ddf618eb26f43e
+d2afbeb3e9031b81d4f677ff22b083f27a8c5b40e6b7073df0be04c6c450cd69
 ```
 
 Được tính trên toàn bộ nội dung file `configs/ml_v2.json` (UTF-8, LF).
-`load_config` trong `src/data/dev.py` đọc file và trả về SHA-256 này, log vào `config_sha256` của mỗi log JSON. Lưu ý: log E2 hiện có trong repo (`experiments/logs/ml/cnn_head.json`) mang `config_sha256` của `ml_v1.json` (`5c63f192...`), vì E2 chạy với v1; log E3 khi chạy sẽ mang SHA của `ml_v2.json`.
+
+File này đã được commit tại `7f535a9` và **không thay đổi kể từ đó** — SHA-256 trên là của đúng phiên bản đã dùng để chạy E3. Mọi thay đổi sau này sẽ tạo `ml_v3.json` mới theo quy định (đổi lưới sau khi xem kết quả thì tăng phiên bản và ghi lý do).
+
+Lưu ý: `load_config` trong `src/data/dev.py` trả về SHA-256 của file config, log vào `config_sha256` của mỗi log JSON. Log E2 (`cnn_head.json` hiện có trong repo) mang SHA của `ml_v1.json` (`5c63f192...`); log E3 khi chạy với `ml_v2.json` sẽ mang SHA `d2afbeb3...`.
 
 ---
 
@@ -63,11 +59,11 @@ So sánh 3 cấu hình trong lưới `cnn_head` của E2 (log `experiments/logs/
 | filters=8, lr=0.001, wd=0.01 | 0.7558 |
 | filters=8, lr=0.0003, wd=0.01 | 0.7501 |
 
-Ba cấu hình gần như ngang nhau (0.7501–0.7560). Cấu hình `filters=4` được chọn vì val AUC cao nhất trên seed 0 (seed dùng để chọn cấu hình theo `budget_seed`), và số tham số ít hơn `filters=8` nên chi phí E3 thấp hơn. Cấu hình này cũng đạt val AUC cao nhất trong cả 5 mô hình E2, vượt MLP (0.7341) và LR (0.6748).
+Ba cấu hình gần như ngang nhau (0.7501–0.7560). Cấu hình `filters=4` được chọn vì val AUC cao nhất trên seed 0 (seed dùng để chọn cấu hình theo `budget_seed`), và số tham số ít hơn `filters=8` nên chi phí huấn luyện thấp hơn. Cấu hình này cũng cho val AUC cao nhất trong cả 5 mô hình E2, vượt MLP (0.7341) và LR (0.6748).
 
 ### Early stopping theo ROC-AUC validation
 
-Cơ chế trong `src/train.py`: sau mỗi epoch, tính `fast_auc(yva, scores)` trên validation; nếu AUC tăng thì lưu state mới nhất, nếu không cải thiện sau `patience=8` epoch thì dừng và trả về trọng số tốt nhất. Đây chính là cơ chế đã dùng trong E2 và được giữ nguyên trong `ml_v2.json`. Trường `early_stopping_metric` được thêm vào `neural` để ghi rõ đích danh trong config.
+Cơ chế trong `src/train.py`: sau mỗi epoch, tính `fast_auc(yva, scores)` trên validation; nếu AUC tăng thì lưu state mới nhất, nếu không cải thiện sau `patience=8` epoch thì dừng và trả về trọng số tốt nhất. Đây chính là cơ chế đã dùng trong E2 và được giữ nguyên trong `ml_v2.json`.
 
 ### Các tham số huấn luyện giữ nguyên từ v1
 
@@ -84,7 +80,7 @@ Các giá trị sau không thay đổi so với `ml_v1.json` — đã được x
 
 ### Khóa trước khi chạy E3
 
-`locked_before_run: "2026-12-30"` — ngày khóa config. Cơ chế kiểm tra trong `src/data/dev.py::load_config` so khớp SHA-256 của file với giá trị đã ghi trước khi load dataset, đảm bảo không sửa config sau khi đã đọc dữ liệu.
+`locked_before_run: "2026-12-30"` — ngày khóa config. File đã commit tại `7f535a9` trước khi E3 chạy và không thay đổi từ đó.
 
 ---
 
@@ -95,11 +91,13 @@ Các giá trị sau không thay đổi so với `ml_v1.json` — đã được x
 ```
 
 Lệnh trên sẽ:
-1. Load config `ml_v2.json` — kiểm tra SHA-256
+1. Load config `ml_v2.json` — tính SHA-256 để ghi vào log
 2. Load dataset ASCAD.h5 — kiểm tra SHA-256
 3. Tạo split train/val — kiểm tra SHA-256 của dev_ids
 4. Huấn luyện `cnn_head` với cấu hình duy nhất, 3 seed
-5. Lưu log vào `experiments/logs/ml/cnn_head.json` (ghi đè E2 log — hoặc có thể chỉ định output dir khác nếu muốn giữ E2 log riêng)
+5. Ghi log vào `experiments/logs/ml/cnn_head.json`
+
+Các thí nghiệm sau (T29 chi phí, T30 ablation, T33–T35 robust) tiếp tục dùng `configs/ml_v1.json` như lệnh trong `report/CHAY_LAI.md`, không bị ảnh hưởng bởi `ml_v2.json`.
 
 Final test chưa được đọc (`final_test_read: false`).
 
@@ -111,7 +109,7 @@ Final test chưa được đọc (`final_test_read: false`).
 |---|---|---|
 | `id` | ml-v1 | ml-v2 |
 | `locked_before_run` | 2026-12-25 | 2026-12-30 |
-| `cnn_head` grid | 3 cấu hình | 1 cấu hình (đã chọn) |
+| `grids.cnn_head` | 3 cấu hình | 1 cấu hình (đã chọn) |
 | `changed_from_v1` | — | Mô tả thay đổi |
 
-Tất cả các trường khác (dataset, seeds, neural, ablation, bootstrap) giữ nguyên để đảm bảo so sánh E3 vs E2 là công bằng.
+`ml_v2.json` chỉ chứa grid `cnn_head` — đủ cho E3. Các thí nghiệm khác dùng `ml_v1.json`.
