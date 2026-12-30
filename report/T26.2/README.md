@@ -37,7 +37,7 @@ d2afbeb3e9031b81d4f677ff22b083f27a8c5b40e6b7073df0be04c6c450cd69
 
 Được tính trên toàn bộ nội dung file `configs/ml_v2.json` (UTF-8, LF).
 
-File này đã được commit tại `7f535a9` và **không thay đổi kể từ đó** — SHA-256 trên là của đúng phiên bản đã dùng để chạy E3. Mọi thay đổi sau này sẽ tạo `ml_v3.json` mới theo quy định (đổi lưới sau khi xem kết quả thì tăng phiên bản và ghi lý do).
+Bản `ml_v2.json` dùng cho E3 có SHA-256 dưới đây. Repo từng có các commit chỉnh sửa trung gian, vì vậy cần đối chiếu trực tiếp SHA của file và log E3 thay vì giả định file không từng thay đổi.
 
 Lưu ý: `load_config` trong `src/data/dev.py` trả về SHA-256 của file config, log vào `config_sha256` của mỗi log JSON. Log E2 (`cnn_head.json` hiện có trong repo) mang SHA của `ml_v1.json` (`5c63f192...`); log E3 khi chạy với `ml_v2.json` sẽ mang SHA `d2afbeb3...`.
 
@@ -72,22 +72,22 @@ Các giá trị sau không thay đổi so với `ml_v1.json` — đã được x
 | Tham số | Giá trị | Lý do |
 |---|---|---|
 | `batch_size` | 256 | Đủ lớn cho BatchNorm hoạt động ổn định, vừa đủ để mô hình hội tụ trong ≤50 epoch |
-| `max_epochs` | 50 | Early stopping thường kích hoạt trước epoch 30 |
+| `max_epochs` | 50 | Số epoch thực tế được ghi trong log E3, không dùng mốc giả định |
 | `patience` | 8 | Chờ 8 epoch không cải thiện trước khi dừng — tránh dừng quá sớm |
 | `optimizer` | AdamW | Weight decay tách khỏi gradient, ổn định hơn Adam thường cho bài toán nhỏ |
-| `dropout` | 0.3 | Regularization chính cho CNN — giảm từ 0.5 vì ASCAD noise thấp |
+| `dropout` | 0.3 | Regularization chính cho CNN — giữ ở mức 0,3 theo cấu hình đã khóa |
 | `seeds` | [0, 1, 2] | 3 seed để báo cáo độ lệch chuẩn, kiểm tra tính ổn định |
 
 ### Khóa trước khi chạy E3
 
-`locked_before_run: "2026-12-30"` — ngày khóa config. File đã commit tại `7f535a9` trước khi E3 chạy và không thay đổi từ đó.
+`locked_before_run: "2026-12-30"` — ngày khóa config. File được đối chiếu theo SHA và log E3, không suy diễn rằng file không từng thay đổi giữa các commit.
 
 ---
 
 ## Cách chạy E3
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.run_ml configs/ml_v2.json cnn_head experiments/logs/ml
+.\.venv\Scripts\python.exe -m src.run_ml configs/ml_v2.json cnn_head experiments/logs/e3
 ```
 
 Lệnh trên sẽ:
@@ -95,7 +95,7 @@ Lệnh trên sẽ:
 2. Load dataset ASCAD.h5 — kiểm tra SHA-256
 3. Tạo split train/val — kiểm tra SHA-256 của dev_ids
 4. Huấn luyện `cnn_head` với cấu hình duy nhất, 3 seed
-5. Ghi log vào `experiments/logs/ml/cnn_head.json`
+5. Ghi log vào `experiments/logs/e3/cnn_head.json`
 
 Các thí nghiệm sau (T29 chi phí, T30 ablation, T33–T35 robust) tiếp tục dùng `configs/ml_v1.json` như lệnh trong `report/CHAY_LAI.md`, không bị ảnh hưởng bởi `ml_v2.json`.
 

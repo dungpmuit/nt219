@@ -40,10 +40,9 @@ Chỉ số 463 nằm trong đoạn Holm **460–465** — cũng trùng.
 
 ### Vùng lệch đáng chú ý
 
-Các đoạn Holm nhỏ ở đầu dải (34–39, 64, 66–69, 100) không để lại dấu ấn rõ trong trọng số LR. Nguyên nhân:
+Các đoạn Holm ngắn ở đầu dải có trọng số thấp hơn vùng chính và cần được diễn giải thận trọng. Riêng đoạn **34–39** vẫn để lại dấu ấn rõ trong trọng số LR: |coef| trung bình của đoạn này là **0,069**, gần gấp bốn mức chung **0,018**, nên không được xếp vào nhóm “không để lại dấu ấn”. Các đoạn 64, 66–69 và 100 có ảnh hưởng nhỏ hơn và không nằm trong nhóm trọng số lớn nhất.
 
-1. **Phạt L2 mạnh**: khi C nhỏ, LR buộc phải phân phối "ngân sách" trọng số theo tín hiệu tương đối — vùng có |t| cao nhất chiếm phần lớn, đoạn ngắn ở đầu dải bị lấn át.
-2. **Tương quan mẫu kề nhau**: hệ số tự tương quan lag-1 của trọng số LR = **0,7471**, của đường t = **0,9480**. Tín hiệu rò điện từ liên tục theo thời gian, L2 kết hợp sự liên tục này khiến trọng số bị "san phẳng" — đoạn ngắn hòa vào nền.
+1. **Tương quan mẫu kề nhau:** hệ số tự tương quan lag-1 của trọng số LR = **0,7471**, của đường t = **0,9480**. Tín hiệu rò điện từ liên tục theo thời gian, nên các mẫu kề nhau có thể chia sẻ ảnh hưởng trong trọng số LR.
 
 ### Tỷ lệ |coef| trong vùng Holm vs ngoài
 
