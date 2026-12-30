@@ -138,20 +138,24 @@ BatchNorm chuẩn hóa phân phối kích hoạt theo batch, giúp:
 | Thành phần | Benadjila 2020 (CNN_best) | `cnn` (E2, v0) | `cnn_head` (E2, v1) |
 |---|---|---|---|
 | Số khối conv | 5 | 3 | 2 |
+| Số filter mỗi khối | 64 → 128 → 256 → 512 → 512 | 16 → 32 → 64 | 4 → 8 |
 | Kernel | 11 | 11 | 11 |
 | Pooling | AvgPool(2) mỗi khối | AvgPool(4) khối 1, AvgPool(2) còn lại | AvgPool(2) mỗi khối |
-| BN | Có (VGG-inspired) | Có | Có |
+| BatchNorm | Không (Conv-ReLU nhúng-AvgPool, không BN) | Có | Có |
 | FC head | 2 lớp FC 4.096 nơ-ron → 256 lớp | 1 Linear → logit nhị phân | 1 FC 64 nơ-ron → logit nhị phân |
-| Số tham số | ~2,2 triệu | 31.425 | 90.289 |
-| Bài toán | 256 lớp (key byte) | Nhị phân (G1) | Nhị phân (G1) |
+| Số tham số | ≈ 66,7 triệu | 31.425 | 90.289 |
+| Bài toán | 256 lớp (key byte), softmax | Nhị phân (G1), logit | Nhị phân (G1), logit |
 | Đầu vào | 700 mẫu | 700 mẫu | 700 mẫu |
 
-**Điểm tương đồng:** Cả hai đều dùng kernel=11 trên dữ liệu ASCAD 700 mẫu, avg pooling, và BN — đây là kết hợp được xác nhận hiệu quả trong tài liệu.
+Kiểm chứng từ source gốc: hàm `cnn_best` trong [`ASCAD_train_models.py` của ANSSI-FR/ASCAD](https://github.com/ANSSI-FR/ASCAD/blob/master/ASCAD_train_models.py) — 5 khối `Conv1D(f, 11, activation='relu', padding='same')` + `AveragePooling1D(2, strides=2)`, rồi `Flatten → Dense(4096) → Dense(4096) → Dense(256, softmax)`, không có lớp BatchNorm. Số tham số tính lại trên đầu vào 700 mẫu: phần conv 4.778.112; sau 5 lần pool còn 21×512 = 10.752 đặc trưng, hai lớp Dense(4096) chiếm 44,0 triệu + 16,8 triệu, lớp ra 1,05 triệu — tổng ≈ 66,7 triệu.
+
+**Điểm tương đồng:** kernel=11 trên dữ liệu ASCAD 700 mẫu, avg pooling thay vì max pooling, kiến trúc nhiều khối conv tăng dần số filter (mô phỏng VGG), đầu vào 700 mẫu chỉ gồm tín hiệu.
 
 **Điểm khác biệt có chủ ý:**
 
-- **Ít khối conv hơn (2–3 vs 5):** Bài toán của dự án là phân loại nhị phân (nhóm G1), đơn giản hơn so với bài toán 256 lớp trong bài gốc. Với 700 mẫu đầu vào, 3 khối đã đưa chiều thời gian xuống ~43, đủ compact. Thêm khối sẽ làm mất thông tin cục bộ cần để phân biệt G1.
-- **FC head gọn hơn:** Thay 2 lớp FC 4.096 nơ-ron bằng 1 lớp 64 nơ-ron (cnn_head). Điều này giảm nguy cơ overfitting rõ rệt — thực tế RF overfits hoàn toàn (train AUC=1.0), nên giữ FC nhỏ là hợp lý. `cnn_head` đạt val AUC=0.7535 với chỉ 90.289 tham số, so với cnn_v0 31.425 tham số nhưng val AUC thấp hơn (0.7001) do thiếu lớp ẩn phi tuyến giữa feature và logit.
+- **Ít khối conv hơn và hẹp hơn nhiều (2–3 khối, 4–64 filter vs 5 khối, 64–512 filter):** Bài toán của dự án là phân loại nhị phân (nhóm G1), đơn giản hơn so với bài toán 256 lớp trong bài gốc, và development chỉ có 50.000 trace nên mô hình 66,7 triệu tham số sẽ overfit nặng. Với 700 mẫu đầu vào, 3 khối đã đưa chiều thời gian xuống ~43, đủ compact.
+- **Có BatchNorm, bài gốc thì không:** BN được thêm sau mỗi lớp conv để ổn định phân phối kích hoạt khi huấn luyện với AdamW và early stopping theo validation AUC. Đây là khác biệt có chủ ý so với CNN_best gốc.
+- **FC head gọn hơn nhiều:** Thay 2 lớp FC 4.096 nơ-ron bằng 1 lớp 64 nơ-ron (cnn_head). Điều này giảm nguy cơ overfitting rõ rệt — thực tế RF overfits hoàn toàn (train AUC=1.0), nên giữ FC nhỏ là hợp lý. `cnn_head` đạt val AUC=0.7535 với chỉ 90.289 tham số, so với cnn_v0 31.425 tham số nhưng val AUC thấp hơn (0.7001) do thiếu lớp ẩn phi tuyến giữa feature và logit.
 - **Binary output:** Softmax 256 lớp không phù hợp; logit một nơ-ron + BCEWithLogitsLoss chuẩn hơn cho bài toán phân loại nhị phân này.
 
 ---
