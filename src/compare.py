@@ -22,6 +22,7 @@ NAMES = {"logreg": "Logistic Regression", "rf": "Random Forest", "mlp": "MLP nô
 
 def main(cfg_path, out):
     out = Path(out)
+    started = now()
     cfg, cfg_sha = load_config(cfg_path)
     J, S = {}, {}
     for m in NAMES:
@@ -70,7 +71,7 @@ def main(cfg_path, out):
         ts.append(time.perf_counter() - t)
     cost.insert(0, [NAMES["logreg"], 701, round(np.median(ts) / len(X) * 1e6, 2)])
     write_csv(out / "chi_phi.csv", ["mo_hinh", "tham_so", "us_suy_luan_moi_trace"], cost)
-    write_json(out / "so_sanh.json", {"finished_at": now(), "command": f"python -m src.compare {cfg_path} {out}", "config_sha256": cfg_sha, "n_val": len(y),
+    write_json(out / "so_sanh.json", {"started_at": started, "finished_at": now(), "command": f"python -m src.compare {cfg_path} {out}", "config_sha256": cfg_sha, "n_val": len(y),
                "bootstrap": cfg["bootstrap"], "final_test_read": False, "environment": env()})
 
     fig, ax = plt.subplots(figsize=(6.4, 3))
