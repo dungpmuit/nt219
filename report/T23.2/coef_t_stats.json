@@ -1,41 +1,46 @@
 {
-  "pearson_coef_vs_t": 0.4891,
-  "pearson_abs_coef_vs_abs_t": 0.5885,
-  "spearman_abs_coef_vs_abs_t": 0.2459,
+  "task": "T23.2",
+  "t_source": "train",
+  "n_train": 39970,
+  "holm_alpha": 0.05,
+  "max_abs_t": 42.833,
+  "sample_at_max_abs_t": 492,
+  "pearson_coef_vs_t": 0.4779,
+  "pearson_abs": 0.5635,
+  "spearman_abs": 0.2202,
   "lag1_autocorr_coef": 0.7471,
-  "lag1_autocorr_t": 0.9488,
-  "mean_abs_coef_in_holm": 0.037827,
-  "mean_abs_coef_out_holm": 0.014816,
-  "ratio_in_vs_out": 2.55,
-  "n_holm_samples": 112,
-  "n_holm_regions": 15,
+  "lag1_autocorr_t": 0.948,
+  "mean_abs_coef_in_holm": 0.03519,
+  "mean_abs_coef_out_holm": 0.015519,
+  "ratio_in_vs_out": 2.27,
+  "n_holm_samples": 106,
   "holm_regions": [
     [
-      33,
+      34,
       39
     ],
     [
+      64,
+      64
+    ],
+    [
       66,
-      68
+      69
     ],
     [
-      99,
-      101
-    ],
-    [
-      116,
-      118
+      100,
+      100
     ],
     [
       460,
-      468
+      465
     ],
     [
       479,
       480
     ],
     [
-      486,
+      487,
       503
     ],
     [
@@ -47,19 +52,19 @@
       531
     ],
     [
-      536,
+      535,
       544
     ],
     [
       547,
-      560
+      559
     ],
     [
       565,
       573
     ],
     [
-      581,
+      580,
       588
     ],
     [
@@ -67,7 +72,7 @@
       601
     ],
     [
-      611,
+      610,
       611
     ]
   ],
@@ -85,5 +90,56 @@
   ],
   "coef_max": 0.158405,
   "coef_min": -0.100463,
-  "coef_max_abs": 0.158405
+  "coef_max_abs": 0.158405,
+  "l2_sweep": [
+    {
+      "C": 0.0001,
+      "max_abs_coef": 0.095945,
+      "l2_norm": 0.284531,
+      "pearson_coef_vs_t": 0.7315,
+      "val_auc": 0.6621
+    },
+    {
+      "C": 0.001,
+      "max_abs_coef": 0.158405,
+      "l2_norm": 0.726094,
+      "pearson_coef_vs_t": 0.4779,
+      "val_auc": 0.6748
+    },
+    {
+      "C": 0.01,
+      "max_abs_coef": 0.225325,
+      "l2_norm": 1.519787,
+      "pearson_coef_vs_t": 0.2817,
+      "val_auc": 0.672
+    },
+    {
+      "C": 0.1,
+      "max_abs_coef": 0.305599,
+      "l2_norm": 2.051228,
+      "pearson_coef_vs_t": 0.2223,
+      "val_auc": 0.6684
+    },
+    {
+      "C": 1.0,
+      "max_abs_coef": 0.322699,
+      "l2_norm": 2.153578,
+      "pearson_coef_vs_t": 0.2133,
+      "val_auc": 0.6677
+    }
+  ],
+  "checkpoint_consistency_pearson": 1.0,
+  "started_at": "2026-12-30T15:18:17+07:00",
+  "finished_at": "2026-12-30T15:18:38+07:00",
+  "command": "python -m src.qc.compare_weights_t configs/ml.json experiments/logs/ml/checkpoints/logreg_seed0.npz report\\T23.2",
+  "config_sha256": "418aa17e9f49cb613e8fea537d67576619f300905d5f954c7b00d6b3ea25dbac",
+  "final_test_read": false,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "h5py": "3.16.0"
+  }
 }

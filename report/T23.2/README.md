@@ -3,63 +3,83 @@
 Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo.
 Script: [`src/qc/compare_weights_t.py`](../../src/qc/compare_weights_t.py).
 Checkpoint: [`experiments/logs/ml/checkpoints/logreg_seed0.npz`](../../experiments/logs/ml/checkpoints/logreg_seed0.npz).
-Đường t: [`experiments/logs/e1/e1_tung_mau.csv`](../../experiments/logs/e1/e1_tung_mau.csv).
 Số liệu: [`coef_t_stats.json`](coef_t_stats.json).
 
-## Hình 1 — Trọng số LR cạnh đường t G1
+## Nguồn dữ liệu
+
+Đường t G1 được tính bằng kiểm định Welch **trên tập train** của E2 (n=39.970, 19.985 trace mỗi nhóm) — cùng split cân bằng mà LR đã học. Hiệu chỉnh Holm α=0.05 cho 700 mẫu, kết quả 106 mẫu đạt ngưỡng (15 đoạn), max |t|=42.83 tại mẫu 492. Trọng số lấy từ checkpoint `logreg_seed0.npz` (C=0.001).
+
+## Hình 1 — Trọng số LR cạnh đường t G1 (train)
 
 ![Hình 1](hinh1_coef_vs_t.png)
 
-Panel trên: thống kê t Welch của G1 theo 700 mẫu thời gian. Vùng màu cam là 112 mẫu đạt Holm (15 đoạn liên tiếp).
+Panel trên: thống kê t Welch của G1 trên train theo 700 mẫu thời gian. Vùng màu cam là 106 mẫu đạt Holm (15 đoạn liên tiếp).
 Panel dưới: trọng số LR (C=0.001) của cùng 700 mẫu. Cột xanh là coef dương, cột cam là coef âm. Vùng Holm được đánh dấu lại để so sánh trực quan.
 
 ## Hình 2 — Scatter |coef| vs |t|
 
 ![Hình 2](hinh2_scatter_coef_t.png)
 
-Mỗi điểm là một mẫu. Pearson(|coef|, |t|) = **0,5885**; Spearman = **0,2459**.
+Mỗi điểm là một mẫu. Pearson(|coef|, |t| trên train) = **0,5635**; Spearman = **0,2202**.
+
+## Hình 3 — Phụ thuộc trọng số và AUC vào mức phạt L2
+
+![Hình 3](hinh3_phu_thuoc_l2.png)
+
+Quét lại LR trên 5 mức C trong lưới. Kết quả chi tiết trong phần bảng bên dưới.
 
 ## Vùng trùng và vùng lệch
 
 ### Vùng trùng rõ nhất
 
-Top 10 chỉ số theo |coef|: `489, 490, 491, 492, 493, 494, 495, 496, 487, 463`.
+Top 10 chỉ số theo |coef|: `492, 490, 489, 493, 491, 494, 495, 463, 496, 487`.
 
-Các chỉ số 489–496 nằm trong đoạn Holm **486–503** — đây là vùng có |t| lớn nhất (đỉnh t ≈ 47 tại mẫu 492) và cũng là nơi LR tập trung trọng số lớn nhất (|coef|_max = 0,1584 tại mẫu 492). Trùng khớp hoàn toàn.
+Các chỉ số 489–496 nằm hoàn toàn trong đoạn Holm **487–503** — đây là vùng có |t|_train lớn nhất (đỉnh 42.83 tại mẫu 492) và cũng nơi LR tập trung trọng số lớn nhất (|coef|_max = 0,1584 tại mẫu 492). Trùng khớp hoàn toàn.
 
-Chỉ số 463 nằm trong đoạn Holm **460–468** — cũng trùng.
+Chỉ số 463 nằm trong đoạn Holm **460–465** — cũng trùng.
 
 ### Vùng lệch đáng chú ý
 
-Các đoạn Holm nhỏ ở đầu dải (33–39, 66–68, 99–101, 116–118) không để lại dấu ấn rõ ràng trong trọng số LR. Nguyên nhân khả dĩ:
+Các đoạn Holm nhỏ ở đầu dải (34–39, 64, 66–69, 100) không để lại dấu ấn rõ trong trọng số LR. Nguyên nhân:
 
-1. **Phạt L2 mạnh (C=0.001 ↔ α=1000)**: tất cả trọng số bị ép về 0. Khi nhiều vùng cùng có tín hiệu, L2 phân phối đều "ngân sách trọng số" thay vì cô đặc vào từng vùng nhỏ — vùng có |t| cao hơn chiếm phần lớn.
-2. **Tương quan mẫu kề nhau**: hệ số tự tương quan lag-1 của trọng số LR = **0,7471**, của đường t = **0,9488**. Tín hiệu sinh lý học (rò điện từ trong SBox) liên tục theo thời gian. L2 kết hợp với sự tương quan này khiến LR "san phẳng" trọng số qua các mẫu kề — đoạn ngắn dễ bị hòa vào nền.
-3. **Dữ liệu z-score**: sau chuẩn hóa, mẫu có phương sai cao (nhiễu nhiều) bị giảm đóng góp tương đối.
+1. **Phạt L2 mạnh**: khi C nhỏ, LR buộc phải phân phối "ngân sách" trọng số theo tín hiệu tương đối — vùng có |t| cao nhất chiếm phần lớn, đoạn ngắn ở đầu dải bị lấn át.
+2. **Tương quan mẫu kề nhau**: hệ số tự tương quan lag-1 của trọng số LR = **0,7471**, của đường t = **0,9480**. Tín hiệu rò điện từ liên tục theo thời gian, L2 kết hợp sự liên tục này khiến trọng số bị "san phẳng" — đoạn ngắn hòa vào nền.
 
 ### Tỷ lệ |coef| trong vùng Holm vs ngoài
 
 | Nhóm | |coef| trung bình |
 |---|---|
-| Trong vùng Holm (112 mẫu) | 0,03783 |
-| Ngoài vùng Holm (588 mẫu) | 0,01482 |
-| **Tỷ lệ trong/ngoài** | **2,55×** |
+| Trong vùng Holm (106 mẫu) | 0,03519 |
+| Ngoài vùng Holm (594 mẫu) | 0,01552 |
+| **Tỷ lệ trong/ngoài** | **2,27×** |
 
-LR tập trung trọng số vào vùng Holm rõ hơn vùng ngoài gấp 2,55 lần — xác nhận mô hình đã khai thác đúng vùng rò.
+LR tập trung trọng số vào vùng Holm rõ hơn vùng ngoài gấp 2,27 lần — xác nhận mô hình đã khai thác đúng vùng rò.
 
 ## Phụ thuộc trọng số vào mức phạt L2
 
-Với C=0.001 (α=1000), LR bị ép rất mạnh: |coef|_max = 0,1584, |coef|_min = −0,1005. Nếu tăng C (giảm phạt), ví dụ C=0.01 hay C=0.1, trọng số sẽ lớn hơn nhưng AUC validation thấp hơn (0,6720 và 0,6684). Điều này cho thấy phạt L2 tại C=0.001 đã tìm được điểm cân bằng tốt giữa độ khớp train và khả năng tổng quát hóa trên dữ liệu có nhiều mẫu tương quan.
+Kết quả quét lại trên toàn bộ lưới C (cùng Xtr từ E2):
+
+| C | max |coef| | ‖coef‖₂ | Pearson coef↔t | val AUC |
+|---|---|---|---|---|
+| 0.0001 | 0,0959 | 0,285 | **0,7315** | 0,6621 |
+| **0.001** | 0,1584 | 0,726 | **0,4779** | **0,6748** |
+| 0.01 | 0,2253 | 1,520 | 0,2817 | 0,6720 |
+| 0.1 | 0,3056 | 2,051 | 0,2223 | 0,6684 |
+| 1.0 | 0,3227 | 2,154 | 0,2133 | 0,6677 |
+
+Phát hiện quan trọng: **khi phạt L2 mạnh hơn (C nhỏ hơn), tương quan coef↔t cao hơn**. Nguyên nhân: với C=0.0001, L2 ép toàn bộ trọng số về 0 đồng đều — mô hình không thể "cô đặc" vào vài mẫu, nên trọng số phân phối gần tỷ lệ thuận với cường độ tín hiệu từng mẫu (phản ánh bởi |t|). Với C lớn hơn (ít phạt), LR tự do chọn tập con mẫu ít tương quan hơn, tách xa phân phối đường t.
+
+Checkpoint `logreg_seed0.npz` đã xác nhận nhất quán với LR huấn luyện lại tại C=0.001: Pearson(checkpoint_coef, refitted_coef) = **1.0000**.
 
 ## Chạy lại
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.qc.compare_weights_t `
+    configs/ml.json `
     experiments/logs/ml/checkpoints/logreg_seed0.npz `
-    experiments/logs/e1/e1_tung_mau.csv `
     report/T23.2
 ```
 
-Đầu ra: `report/T23.2/hinh1_coef_vs_t.png`, `hinh2_scatter_coef_t.png`, `coef_t_stats.json`.
+Đầu ra: `report/T23.2/hinh1_coef_vs_t.png`, `hinh2_scatter_coef_t.png`, `hinh3_phu_thuoc_l2.png`, `coef_t_stats.json`.
 
-Final test chưa được đọc.
+Final test chưa được đọc (`final_test_read: false`).
