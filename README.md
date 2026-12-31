@@ -79,17 +79,6 @@ Minh chứng nằm ở `experiments/logs/t13.2-integrity.json`.
 
 Hồ sơ nguồn, phiên bản, checksum và thông tin bàn giao manifest nằm ở `data/manifests/dataset_manifest.json`.
 
-## T39.1 — Reproducibility
+## Hồ sơ nộp
 
-Hướng dẫn cài môi trường, tải ASCAD, chạy các bước chính và kết quả clone sạch nằm ở [report/T39.1/README.md](report/T39.1/README.md). Checklist nộp bài ở [report/T43.1/README.md](report/T43.1/README.md), bộ hỏi đáp ở [report/T44.1/README.md](report/T44.1/README.md).
-
-Bản tóm tắt lệnh chính:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-.\.venv\Scripts\python.exe -m src.check_t41_2 .
-.\.venv\Scripts\python.exe -m src.demo --n 2000 --seed 0 --shift 50 --align --out demo_out
-```
-
-`ASCAD.h5` và `roi800_dev.npz` là dữ liệu ngoài Git. SHA, nguồn tải và giấy phép phải được đối chiếu theo `data/manifests/dataset_manifest.json` trước khi chạy.
+[Đóng gói kết quả](report/T39.1/README.md) · [Kiểm tra clone sạch](report/T41.1/README.md) · [Checklist nộp bài](report/T43.1/README.md) · [Hỏi đáp](report/T44.1/README.md)
