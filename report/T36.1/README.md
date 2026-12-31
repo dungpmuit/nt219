@@ -1,0 +1,24 @@
+# NT219 · Tuần 11 · T36.1: Đánh giá cuối trên final test
+
+Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo. Kiệt chạy theo thống nhất của nhóm ngày 31/12/2026.
+
+Chạy ngày 31/12/2026 bằng `python -m src.run_final test experiments/logs/final`, mã tại commit `91ea216` (commit trước khi mở final test). Trước đó `run_final val` ra đúng ROC-AUC validation đã ghi. Tập đánh giá gồm 9.880 trace `Attack_traces` cân bằng (4.940 mỗi nhóm), khoảng tin cậy 95% bằng bootstrap 2.000 lần. Log: [`experiments/logs/final`](../../experiments/logs/final).
+
+Số của mỗi mô hình là trung bình 3 seed. Ngưỡng lấy từ log validation theo từng seed. Random Forest không có checkpoint nên được huấn luyện lại bằng seed và cấu hình đã khóa.
+
+| Mô hình | ROC-AUC | KTC 95% | PR-AUC | Balanced accuracy |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0,6759 | 0,6656 đến 0,6864 | 0,6608 | 0,6261 |
+| Random Forest | 0,6637 | 0,6537 đến 0,6733 | 0,6486 | 0,6197 |
+| MLP nông | 0,7408 | 0,7314 đến 0,7503 | 0,7344 | 0,6727 |
+| 1D-CNN E3 | 0,7501 | 0,7413 đến 0,7594 | 0,7463 | 0,6809 |
+
+| Cặp | ΔROC-AUC | KTC 95% |
+|---|---:|---:|
+| 1D-CNN E3 − Logistic Regression | 0,0741 | 0,0656 đến 0,0830 |
+| 1D-CNN E3 − MLP nông | 0,0093 | 0,0034 đến 0,0152 |
+| 1D-CNN E3 − Random Forest | 0,0863 | 0,0780 đến 0,0948 |
+| MLP nông − Logistic Regression | 0,0648 | 0,0574 đến 0,0722 |
+| Random Forest − Logistic Regression | −0,0122 | −0,0188 đến −0,0056 |
+
+Mô hình chính đã chọn ở T32.1 (CNN seed 0, ngưỡng 0,113313): ROC-AUC 0,7519, PR-AUC 0,7476, balanced accuracy 0,6815. Kết quả từng seed ở `t36_tung_seed.csv`, danh sách ID ở `ids.csv`.

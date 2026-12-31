@@ -10,10 +10,24 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
+
 from src.data.dev import ROOT, sha256
+from src.evaluate import fast_auc
 
 # Chỉ các tệp xác định; chi_phi.csv chứa thời gian đo nên mỗi lần một khác.
 CHECK = ["ml/so_sanh.csv", "ml/so_sanh_cap.csv", "e3/t29.1_auc.csv", "e3/t29.1_pairs.csv"]
+
+
+def check_final(logs):
+    """Tính lại ROC-AUC trung bình seed của T36 từ điểm đã lưu."""
+    z = np.load(logs / "final/scores.npz")
+    for line in (logs / "final/t36_tong_hop.csv").read_text(encoding="utf-8").splitlines()[1:]:
+        m, auc = line.split(",")[:2]
+        got = np.mean([fast_auc(z["y"], z[f"{m}_seed{s}"]) for s in range(3)])
+        if round(float(got), 4) != float(auc):
+            return False
+    return True
 
 
 def main():
@@ -29,6 +43,9 @@ def main():
             shutil.copy(t / "ml" / f, out / f)
     for f in CHECK:
         print(f, "KHÁC" if f in bad else "khớp")
+    if not check_final(logs):
+        bad.append("final/t36_tong_hop.csv")
+    print("final/t36_tong_hop.csv", "KHÁC" if "final/t36_tong_hop.csv" in bad else "khớp")
     files = subprocess.run(["git", "ls-files", "-z", "experiments/logs", "configs", "data/manifests"], cwd=ROOT,
                            check=True, capture_output=True).stdout.decode().split("\0")
     (out / "SHA256SUMS").write_text("".join(f"{sha256(ROOT / f)}  {f}\n" for f in files if f), encoding="utf-8", newline="\n")

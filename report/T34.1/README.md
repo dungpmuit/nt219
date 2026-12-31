@@ -68,3 +68,17 @@ python -m src.run_robust configs/ml_v1.json configs/e5_rehearsal.json experiment
 ```
 
 Cần `data/processed/roi800_dev.npz` (được tạo bởi T19.1).
+
+---
+
+## Kết quả trên final test (31/12/2026)
+
+Dùng hai bản desync chính thức của ASCAD cho D = 50 và 100, mô hình E3 đã đóng băng.
+
+| D | Logistic Regression | MLP nông | 1D-CNN E3 |
+|---|---:|---:|---:|
+| 0 | 0,6759 [0,6656; 0,6864] | 0,7408 [0,7314; 0,7503] | 0,7501 [0,7413; 0,7594] |
+| 50 | 0,4944 [0,4826; 0,5058] | 0,5022 [0,4913; 0,5127] | 0,5050 [0,4967; 0,5127] |
+| 100 | 0,4900 [0,4786; 0,5015] | 0,5002 [0,4891; 0,5108] | 0,5072 [0,4995; 0,5148] |
+
+D = 10 và 25 chưa chạy trên final test vì cần cắt lại cửa sổ từ `ATMega8515_raw_traces.h5`, máy chạy đánh giá không có tệp này.

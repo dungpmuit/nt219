@@ -72,3 +72,15 @@ python -m src.make_roi800 configs/ml_v1.json
 # Chạy E5b rehearsal
 python -m src.run_robust configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml
 ```
+
+---
+
+## Đối chiếu trên final test (31/12/2026)
+
+| D | Logistic Regression | MLP nông | 1D-CNN E3 |
+|---|---:|---:|---:|
+| 0 | 0,6759 [0,6656; 0,6864] | 0,7408 [0,7314; 0,7503] | 0,7501 [0,7413; 0,7594] |
+| 50 | 0,4944 [0,4826; 0,5058] | 0,5022 [0,4913; 0,5127] | 0,5050 [0,4967; 0,5127] |
+| 100 | 0,4900 [0,4786; 0,5015] | 0,5002 [0,4891; 0,5108] | 0,5072 [0,4995; 0,5148] |
+
+Với desync chính thức, cả ba mô hình về quanh 0,5. Phần tự dịch trên final test chưa có nên chưa so được hai cách tạo dịch trên tập này.

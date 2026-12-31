@@ -29,7 +29,7 @@
 4. Chạy từng bước theo [report/CHAY_LAI.md](report/CHAY_LAI.md), mỗi bước một lệnh, có thời gian chạy.
 5. Kiểm tra bảng so sánh khớp với log đã commit: `.\.venv\Scripts\python.exe -m src.make_package`. Bước này không cần dữ liệu.
 
-Final test (10.000 trace `Attack_traces`) chưa được đọc ở bước nào.
+Final test (`Attack_traces`) chỉ được đọc một lần ở bước đánh giá cuối, xem [report/T36.1](report/T36.1/README.md).
 
 ## Chạy thử cấu hình ASCAD
 
