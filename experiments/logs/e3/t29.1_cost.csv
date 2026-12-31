@@ -1,0 +1,5 @@
+model,parameters,train_seconds,inference_us_per_trace,peak_rss_mb,source
+Logistic Regression,701,1.4,1.75,1000,experiments/logs/e3/t29.1_baseline_cost.json; peak RSS from experiments/logs/ml/chi_phi_huan_luyen.json
+Random Forest,2049044,176.6,33.39,1087,experiments/logs/e3/t29.1_baseline_cost.json; peak RSS from experiments/logs/ml/chi_phi_huan_luyen.json
+MLP nông,180225,39.6,3.39,1000,experiments/logs/e3/t29.1_baseline_cost.json; peak RSS from experiments/logs/ml/chi_phi_huan_luyen.json
+1D-CNN cnn_head (E3),90289,90.87,12.25,1068.67,experiments/logs/e3/cnn_head.json (mean of seeds 0–2)

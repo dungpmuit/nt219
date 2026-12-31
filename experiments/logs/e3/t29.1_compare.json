@@ -1,0 +1,115 @@
+{
+  "task": "T29.1",
+  "started_at": "2026-12-31T09:02:51+07:00",
+  "finished_at": "2026-12-31T09:02:51+07:00",
+  "command": "python -m src.make_t29_1 experiments/logs/ml experiments/logs/e3",
+  "n_validation": 9992,
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 0,
+  "models": [
+    "logreg",
+    "rf",
+    "mlp",
+    "cnn_head"
+  ],
+  "val_ids_sha256": "4dd8df9f19e0aadffc77aae20beda8f5ccc217d9c44eeb9c9da606a4d12a0884",
+  "final_test_read": false,
+  "auc_rows": [
+    [
+      "Logistic Regression",
+      "0.674824; 0.674824; 0.674824",
+      "0.674824",
+      "0.000000",
+      "0.674824",
+      "0.674824",
+      3
+    ],
+    [
+      "Random Forest",
+      "0.660820; 0.661742; 0.660638",
+      "0.661067",
+      "0.000592",
+      "0.660638",
+      "0.661742",
+      3
+    ],
+    [
+      "MLP nông",
+      "0.725529; 0.736809; 0.740025",
+      "0.734121",
+      "0.007612",
+      "0.725529",
+      "0.740025",
+      3
+    ],
+    [
+      "1D-CNN cnn_head (E3)",
+      "0.757674; 0.751389; 0.752547",
+      "0.753870",
+      "0.003345",
+      "0.751389",
+      "0.757674",
+      3
+    ]
+  ],
+  "pair_rows": [
+    [
+      "1D-CNN cnn_head (E3)",
+      "Logistic Regression",
+      "0.079046",
+      "0.070087",
+      "0.087017"
+    ],
+    [
+      "1D-CNN cnn_head (E3)",
+      "Random Forest",
+      "0.092803",
+      "0.084271",
+      "0.100877"
+    ],
+    [
+      "1D-CNN cnn_head (E3)",
+      "MLP nông",
+      "0.019749",
+      "0.013979",
+      "0.025801"
+    ]
+  ],
+  "cost_rows": [
+    [
+      "Logistic Regression",
+      701,
+      1.4,
+      1.75,
+      1000,
+      "experiments/logs/e3/t29.1_baseline_cost.json; peak RSS from experiments/logs/ml/chi_phi_huan_luyen.json"
+    ],
+    [
+      "Random Forest",
+      2049044,
+      176.6,
+      33.39,
+      1087,
+      "experiments/logs/e3/t29.1_baseline_cost.json; peak RSS from experiments/logs/ml/chi_phi_huan_luyen.json"
+    ],
+    [
+      "MLP nông",
+      180225,
+      39.6,
+      3.39,
+      1000,
+      "experiments/logs/e3/t29.1_baseline_cost.json; peak RSS from experiments/logs/ml/chi_phi_huan_luyen.json"
+    ],
+    [
+      "1D-CNN cnn_head (E3)",
+      90289,
+      90.87,
+      12.25,
+      1068.67,
+      "experiments/logs/e3/cnn_head.json (mean of seeds 0–2)"
+    ]
+  ],
+  "cost_note": "LR/RF/MLP train and inference were rerun on 2026-12-31 on the Windows development machine. Their peak RSS comes from the existing Linux benchmark because the Windows run did not expose resource.ru_maxrss. E3 CNN costs are from the 2026-12-30 E3 run. The provenance differs, so this table is a cost report and not a single-machine speed ranking.",
+  "baseline_config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "e3_config_sha256": "d2afbeb3e9031b81d4f677ff22b083f27a8c5b40e6b7073df0be04c6c450cd69"
+}
