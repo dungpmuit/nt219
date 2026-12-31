@@ -1,0 +1,19 @@
+{
+  "task": "T35.1",
+  "started_at": "2026-12-31T09:12:13+07:00",
+  "finished_at": "2026-12-31T09:12:13+07:00",
+  "command": "python -m src.make_t35_1 configs/ml_v1.json experiments\\logs\\ml",
+  "config_sha256": "5c63f192aa35e8d5e8a17442a67a3adec9c2e0998232dda538ca77100fbd2e9d",
+  "split_boundary_trace_index": 25000,
+  "trace_index_is_session_id": false,
+  "final_test_read": false,
+  "rows": 16,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.0",
+    "torch": "2.14.0+cpu",
+    "h5py": "3.16.0"
+  }
+}
