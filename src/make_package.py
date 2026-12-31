@@ -31,6 +31,10 @@ def check_final(logs):
 
 
 def main():
+    # Giữ đầu ra UTF-8 trên Windows để các nhãn tiếng Việt không phụ thuộc
+    # vào code page của terminal (đặc biệt CP1258 không mã hóa được một số ký tự).
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     logs, out = ROOT / "experiments/logs", ROOT / "report/T39.1"
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp) / "logs"

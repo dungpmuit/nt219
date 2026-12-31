@@ -2,7 +2,7 @@
 
 Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo. Kiệt chạy theo thống nhất của nhóm ngày 31/12/2026.
 
-Chạy ngày 31/12/2026 bằng `python -m src.run_final test experiments/logs/final`, mã tại commit `91ea216` (commit trước khi mở final test). Trước đó `run_final val` ra đúng ROC-AUC validation đã ghi. Tập đánh giá gồm 9.880 trace `Attack_traces` cân bằng (4.940 mỗi nhóm), khoảng tin cậy 95% bằng bootstrap 2.000 lần. Log: [`experiments/logs/final`](../../experiments/logs/final).
+Chạy ngày 31/12/2026 bằng `python -m src.run_final test experiments/logs/final`, mã tại commit `91ea216` (commit trước khi mở final test). Trước đó `run_final val` ra đúng ROC-AUC validation đã ghi. Manifest có 10.000 dòng `final_test`. Hàm chọn mẫu cân bằng giữ 4.940 trace mỗi nhóm, nên lượt đánh giá dùng 9.880 trace và loại 120 trace dư của nhóm có nhiều mẫu hơn. Khoảng tin cậy 95% dùng bootstrap 2.000 lần. Log: [`experiments/logs/final`](../../experiments/logs/final).
 
 Số của mỗi mô hình là trung bình 3 seed. Ngưỡng lấy từ log validation theo từng seed. Random Forest không có checkpoint nên được huấn luyện lại bằng seed và cấu hình đã khóa.
 

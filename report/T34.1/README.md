@@ -5,7 +5,7 @@ Script: [`src/run_robust.py`](../../src/run_robust.py) — phần `dich`.
 Log: [`experiments/logs/ml/e5_thu.csv`](../../experiments/logs/ml/e5_thu.csv) (cột `phep_thu='dich'`).
 Config: [`configs/ml_v1.json`](../../configs/ml_v1.json), SHA-256 `5c63f192…`.
 
-**Đây là rehearsal trên validation (development). Final test chưa được đọc** (`final_test_read: false`).
+Phần đầu của báo cáo là rehearsal trên validation (development). Kết quả đối chiếu final test được bổ sung ở cuối sau lượt chạy khóa ngày 31/12/2026.
 
 ---
 
@@ -57,7 +57,7 @@ D ∈ {0, 10, 25, 50, 100} mẫu. D=0 dùng seed 0 duy nhất; D>0 dùng 3 noise
 
 Ngay cả dịch nhỏ nhất (D=10) cũng làm ROC-AUC giảm mạnh xuống ~0,51–0,52 cho cả ba mô hình — gần mức ngẫu nhiên. Điều này cho thấy mô hình phụ thuộc mạnh vào **vị trí tuyệt đối** của tín hiệu rò rỉ trong cửa sổ 700 mẫu. Dịch từ 10 đến 100 mẫu đều cho kết quả tương tự nhau (AUC ≈ 0,50), nghĩa là một khi vị trí bị lệch, mô hình không còn khai thác được thông tin dù độ lệch lớn hơn.
 
-Đây là kết quả **rehearsal trên validation**, chưa phải đánh giá cuối. Final test sẽ chạy lại E5b sau khi T32.1 được xác nhận.
+Đây là kết quả **rehearsal trên validation**, chưa phải đánh giá cuối. Đánh giá final test được ghi ở mục cuối sau khi T32.1 được xác nhận.
 
 ---
 

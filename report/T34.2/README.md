@@ -3,7 +3,7 @@
 Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo.
 Dùng checkpoint E3 `cnn_head_seed0.pt` (SHA-256 `88947940…`) và `logreg_seed0.npz` trên tập validation 9.992 trace (cân bằng).
 
-**Đây là so sánh trên development validation. Final test chưa được đọc** (`final_test_read: false`).
+Phần đầu là so sánh trên development validation. Kết quả đối chiếu final test được bổ sung ở cuối sau lượt chạy khóa ngày 31/12/2026.
 
 ---
 
@@ -60,8 +60,8 @@ Theo tài liệu ASCAD, desync nằm trong khoảng **[0, D−1]** (không phả
 ## Giới hạn
 
 - So sánh này dùng **checkpoint E3** (Kiệt chạy) cho CNN và **checkpoint E2** cho LR — khác config file nhưng cùng siêu tham số.
-- Chưa chạy trên Attack_traces (final test) vì T32.1 chưa được nghiệm thu chính thức.
-- Final test vẫn đóng cho đến T33.2.
+- Ở thời điểm bản rehearsal này được tạo, chưa chạy trên Attack_traces (final test) vì T32.1 chưa được nghiệm thu chính thức.
+- Phần final test được bổ sung ở mục cuối sau T33.2.
 
 ## Chạy lại
 
