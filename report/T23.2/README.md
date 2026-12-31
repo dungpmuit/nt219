@@ -9,6 +9,10 @@ Số liệu: [`coef_t_stats.json`](coef_t_stats.json).
 
 Đường t G1 được tính bằng kiểm định Welch **trên tập train** của E2 (n=39.970, 19.985 trace mỗi nhóm) — cùng split cân bằng mà LR đã học. Hiệu chỉnh Holm α=0.05 cho 700 mẫu, kết quả 106 mẫu đạt ngưỡng (15 đoạn), max |t|=42.83 tại mẫu 492. Trọng số lấy từ checkpoint `logreg_seed0.npz` (C=0.001).
 
+### Đối chiếu với T15.2 (đường t của E1)
+
+T15.2 tính t trên toàn development (n≈49.960, 24.981 trace mỗi nhóm): 112/700 mẫu đạt Holm, max |t|=47,43 tại mẫu 492 ([hồ sơ T15.2](../T15.2/README.md)). Bản tính trên train split của T23.2 cho 106/700 mẫu đạt Holm, max |t|=42,83, cùng đỉnh tại mẫu 492. Đỉnh và vùng Holm lớn (487–503) trùng nhau giữa hai bản tính; số mẫu đạt ngưỡng giảm nhẹ do train split bỏ đi ~10.000 trace validation. LR học trên đúng train split này, nên mọi đối chiếu trọng số ở hồ sơ này dùng bản t của train.
+
 ## Hình 1 — Trọng số LR cạnh đường t G1 (train)
 
 ![Hình 1](hinh1_coef_vs_t.png)
