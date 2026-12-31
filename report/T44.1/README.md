@@ -1,6 +1,21 @@
-# NT219 · T44.1 — Bộ hỏi đáp dự kiến
+# NT219 · T44.1: Slide, phân công nói và hỏi đáp
 
-Các câu trả lời dưới đây chỉ dùng số liệu đã có trong repo và không mở rộng kết luận quá phạm vi validation.
+Slide: [slide_nt219.pptx](slide_nt219.pptx) (10 slide, khoảng 12 phút).
+
+| Slide | Nội dung | Người nói | Phút |
+|---:|---|---|---:|
+| 1–3 | Đề tài, hệ thống, mô hình đe dọa và yêu cầu | Kiệt | 3 |
+| 4–5 | Dữ liệu, giao thức, mô hình | Dũng | 2,5 |
+| 6–7 | E1, so sánh mô hình | Kiệt | 2,5 |
+| 8 | Nhiễu và lệch thời gian | Dũng | 1,5 |
+| 9 | Ma trận kết luận và giới hạn | Dũng | 1,5 |
+| 10 | Demo | Kiệt | 1 |
+
+Chưa tập lần nào. Ghi thời gian hai lần tập vào đây trước khi nộp.
+
+## Hỏi đáp dự kiến
+
+Các câu trả lời dưới đây chỉ dùng số liệu đã có trong repo và ghi rõ số nào từ validation, số nào từ final test.
 
 ## 1. Vì sao chọn ASCAD v1 fixed-key?
 
@@ -16,7 +31,7 @@ G1 có 112/700 mẫu đạt Holm với max |t| = 47,43 ở mẫu 492. G2 không 
 
 ## 4. CNN có tốt hơn baseline không?
 
-Trên validation đã khóa, `cnn_head` đạt 0,7539 ± 0,0033 ROC-AUC, MLP nông 0,7341 ± 0,0076 và Logistic Regression 0,6748. T29.1 dùng bootstrap theo cặp, nhưng chưa phải kết quả final test.
+Có. Trên final test (9.880 trace), 1D-CNN E3 đạt ROC-AUC 0,7501, MLP nông 0,7408, Logistic Regression 0,6759, Random Forest 0,6637. CNN hơn MLP 0,0093 (khoảng 95%: 0,0034 đến 0,0152), chênh lệch nhỏ.
 
 ## 5. Vì sao không báo accuracy là chỉ số chính?
 
@@ -24,7 +39,7 @@ ROC-AUC và PR-AUC phù hợp hơn khi cần đánh giá khả năng phân biệ
 
 ## 6. Có dùng final test để chọn model hoặc ROI không?
 
-Không. Các log hiện tại đều ghi `final_test_read: false`. Final test phải chờ mốc đóng băng T32.1 và quy trình của nhóm.
+Không. Mô hình, checkpoint, ngưỡng và z-score được đóng băng ở T32.1, sau đó final test chạy một lần ngày 31/12/2026 tại commit `91ea216`.
 
 ## 7. T27.2 xác minh checkpoint ra sao?
 
@@ -36,7 +51,7 @@ T30.2 chỉ dịch cửa sổ để mô phỏng hiding hoặc desynchronization.
 
 ## 9. Kết quả E5a nói gì?
 
-Trong rehearsal validation, CNN giảm từ khoảng 0,7535 ở k = 0 xuống 0,5824 ở k = 2. T33.1 chưa thay thế cho T33.2 trên final test.
+Trên final test, CNN giảm từ 0,7501 ở k = 0 xuống 0,5767 ở k = 2 và vẫn cao nhất. MLP xuống dưới Logistic Regression từ k = 1.
 
 ## 10. Có đánh giá unseen session hoặc device không?
 
@@ -60,4 +75,8 @@ Bằng chứng hiện hỗ trợ kết luận rằng triển khai trong ASCAD c�
 
 ## 15. Nếu bị hỏi phần còn thiếu?
 
-Nói thẳng T33.2, T36.1, T37.1 và nghiệm thu chéo vẫn còn mở. Không dùng số liệu validation để thay cho final test và không gọi checklist nội bộ là nghiệm thu của giảng viên.
+Báo cáo chưa được duyệt chéo và chưa xuất bản cuối. D = 10, 25 chưa chạy trên final test. SR-04 mới có đối sách mô phỏng. Checklist nội bộ không phải nghiệm thu của giảng viên.
+
+## 16. Lệch thời gian làm mô hình hỏng, vậy desync có phải đối sách tốt không?
+
+Chưa kết luận được vậy. Con số quanh 0,5 đo mô hình huấn luyện trên trace đồng bộ. Trên validation, căn chỉnh rồi huấn luyện lại đưa CNN về 0,71 đến 0,73 (T30.2).

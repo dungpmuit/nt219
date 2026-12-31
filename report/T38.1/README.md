@@ -12,6 +12,10 @@ RQ3. Nhiễu Gauss làm ROC-AUC giảm dần, ở k = 2 CNN còn 0,5767. Desync 
 
 RQ4. Trên validation, z-score, làm mượt và giảm mẫu cho kết quả gần nhau, cắt cửa sổ 450–620 làm CNN giảm còn 0,664. Với trace bị dịch, căn chỉnh khôi phục CNN từ quanh 0,51 lên 0,71 đến 0,73 (T30.2).
 
+## Kết luận theo yêu cầu
+
+SR-01 không đạt. SR-02 đạt trong phạm vi một chiến dịch đo. SR-03 đạt trên development. SR-04 chưa kết luận được vì đối sách chỉ là mô phỏng. SR-05 không áp dụng. CR-01, CR-02 đạt, CR-03 đạt về mô tả, CR-04 đạt một phần. Chi tiết ở mục 10 của [bản nháp T40.1](../T40.1/bao_cao_nhap.md).
+
 ## Hạn chế
 
 Dữ liệu từ một thiết bị, một khóa cố định và một chiến dịch đo. Không có session ID nên chia theo chỉ số trace không phải đánh giá qua phiên. Chỉ xét một bit nhãn. Desync trên final test mới có hai mức 50 và 100, và chưa thử căn chỉnh trên tập này. Đối sách so trước/sau là đối sách mô phỏng.
