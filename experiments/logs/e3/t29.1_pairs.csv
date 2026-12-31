@@ -1,0 +1,4 @@
+model_1,model_2,delta_auc,ci95_low,ci95_high
+1D-CNN cnn_head (E3),Logistic Regression,0.079046,0.070087,0.087017
+1D-CNN cnn_head (E3),Random Forest,0.092803,0.084271,0.100877
+1D-CNN cnn_head (E3),MLP nông,0.019749,0.013979,0.025801

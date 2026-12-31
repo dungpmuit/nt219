@@ -1,0 +1,48 @@
+{
+  "task": "T27.2",
+  "config_sha256": "d2afbeb3e9031b81d4f677ff22b083f27a8c5b40e6b7073df0be04c6c450cd69",
+  "preprocessing_sha256": "addf47955683f72fee4503daa086169b608cfd921636f5ed0d1da77a3d3f0d05",
+  "final_test_read": false,
+  "selected_seed": 0,
+  "results": [
+    {
+      "seed": 0,
+      "checkpoint": "cnn_head_seed0.pt",
+      "sha256_match": true,
+      "sha256": "88947940883fe1553f9560b5a3d8fd5056d79a707588666c2436f1add2244b61",
+      "train_auc": 0.820332726402445,
+      "val_auc_logged": 0.7576744141510164,
+      "val_auc_reload": 0.7576744141510166,
+      "abs_diff": 1.1102230246251565e-16,
+      "overfit_gap": 0.0626583122514286,
+      "best_epoch": 31,
+      "epochs_run": 40
+    },
+    {
+      "seed": 1,
+      "checkpoint": "cnn_head_seed1.pt",
+      "sha256_match": true,
+      "sha256": "541a583da7b753d31244d27ece5b6d641e962be86d402b70d9785cf05fe3a50e",
+      "train_auc": 0.8123856414953197,
+      "val_auc_logged": 0.7513891818018066,
+      "val_auc_reload": 0.7513891818018066,
+      "abs_diff": 0.0,
+      "overfit_gap": 0.06099645969351308,
+      "best_epoch": 26,
+      "epochs_run": 35
+    },
+    {
+      "seed": 2,
+      "checkpoint": "cnn_head_seed2.pt",
+      "sha256_match": true,
+      "sha256": "93c54f98022bfb397a7a3d568d98bf78fab13c4caa65ecb548d2dd9b2ca9b570",
+      "train_auc": 0.8032653424268852,
+      "val_auc_logged": 0.7525465728868121,
+      "val_auc_reload": 0.7525465728868123,
+      "abs_diff": 1.1102230246251565e-16,
+      "overfit_gap": 0.05071876954007304,
+      "best_epoch": 25,
+      "epochs_run": 34
+    }
+  ]
+}
