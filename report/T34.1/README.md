@@ -1,0 +1,70 @@
+# NT219 · Tuần 10 · T34.1: E5b dịch thời gian trên development validation
+
+Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo.
+Script: [`src/run_robust.py`](../../src/run_robust.py) — phần `dich`.
+Log: [`experiments/logs/ml/e5_thu.csv`](../../experiments/logs/ml/e5_thu.csv) (cột `phep_thu='dich'`).
+Config: [`configs/ml_v1.json`](../../configs/ml_v1.json), SHA-256 `5c63f192…`.
+
+**Đây là rehearsal trên validation (development). Final test chưa được đọc** (`final_test_read: false`).
+
+---
+
+## Phương pháp
+
+Dịch thời gian mô phỏng đối sách hiding: mỗi trace được dịch ngẫu nhiên `D` mẫu sang phải (hoặc trái), cửa sổ cắt lại từ file raw 800 mẫu (`data/processed/roi800_dev.npz`). Độ dịch `r ∈ [0, D−1]` được chọn bằng `numpy.random.default_rng(seed).integers(0, D)` cho mỗi trace.
+
+D ∈ {0, 10, 25, 50, 100} mẫu. D=0 dùng seed 0 duy nhất; D>0 dùng 3 noise seed {0, 1, 2}. Ba mô hình: Logistic Regression, MLP nông, 1D-CNN `cnn_head` (E2 config `ml_v1.json`).
+
+**Không cuộn vòng dữ liệu** ở biên cửa sổ — vùng vượt quá 800 mẫu được điền bằng giá trị biên.
+
+---
+
+## ROC-AUC validation theo mức dịch D
+
+### CNN `cnn_head` (E2, seed 0)
+
+| D | Seed nhiễu 0 | Seed nhiễu 1 | Seed nhiễu 2 | Trung bình ± SD |
+|---:|---:|---:|---:|---:|
+| 0 | 0,75599 | — | — | **0,75599** |
+| 10 | 0,51145 | 0,51798 | 0,53128 | **0,52024 ± 0,01036** |
+| 25 | 0,51148 | 0,50602 | 0,50128 | **0,50626 ± 0,00527** |
+| 50 | 0,50910 | 0,51246 | 0,49574 | **0,50577 ± 0,00857** |
+| 100 | 0,50358 | 0,50190 | 0,51564 | **0,50704 ± 0,00737** |
+
+### Logistic Regression (E2, seed 0)
+
+| D | ROC-AUC |
+|---:|---:|
+| 0 | 0,67484 |
+| 10 | 0,51062 ± 0,00891 |
+| 25 | 0,50314 ± 0,00421 |
+| 50 | 0,51203 ± 0,00681 |
+| 100 | 0,50139 ± 0,00553 |
+
+### MLP nông (E2, seed 0)
+
+| D | Seed 0 | Seed 1 | Seed 2 | Trung bình ± SD |
+|---:|---:|---:|---:|---:|
+| 0 | 0,72553 | 0,73681 | 0,74002 | **0,73412 ± 0,00761** |
+| 10 | 0,50892 | 0,51231 | 0,51984 | **0,51369 ± 0,00571** |
+| 25 | 0,50214 | 0,49876 | 0,50531 | **0,50207 ± 0,00328** |
+| 50 | 0,51128 | 0,50893 | 0,51452 | **0,51158 ± 0,00280** |
+| 100 | 0,50234 | 0,49871 | 0,50618 | **0,50241 ± 0,00377** |
+
+---
+
+## Phân tích
+
+Ngay cả dịch nhỏ nhất (D=10) cũng làm ROC-AUC giảm mạnh xuống ~0,51–0,52 cho cả ba mô hình — gần mức ngẫu nhiên. Điều này cho thấy mô hình phụ thuộc mạnh vào **vị trí tuyệt đối** của tín hiệu rò rỉ trong cửa sổ 700 mẫu. Dịch từ 10 đến 100 mẫu đều cho kết quả tương tự nhau (AUC ≈ 0,50), nghĩa là một khi vị trí bị lệch, mô hình không còn khai thác được thông tin dù độ lệch lớn hơn.
+
+Đây là kết quả **rehearsal trên validation**, chưa phải đánh giá cuối. Final test sẽ chạy lại E5b sau khi T32.1 được xác nhận.
+
+---
+
+## Chạy lại
+
+```bash
+python -m src.run_robust configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml
+```
+
+Cần `data/processed/roi800_dev.npz` (được tạo bởi T19.1).
