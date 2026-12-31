@@ -14,6 +14,23 @@
 | `notebooks/` | Notebook khám phá dữ liệu |
 | `report/` | Báo cáo đồ án |
 
+## Chạy lại toàn bộ
+
+1. Clone repo, cài môi trường (Python 3.12): `python -m venv .venv`, rồi `.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt`.
+2. Tải [`ASCAD_data.zip`](https://www.data.gouv.fr/api/1/datasets/r/e7ab6f9e-79bf-431f-a5ed-faf0ebe9b08e) (4,4 GB), giải nén, chép `ASCAD.h5`, `ASCAD_desync50.h5`, `ASCAD_desync100.h5` vào `data/raw/`.
+3. Đối chiếu `Get-FileHash -Algorithm SHA256`:
+
+| Tệp | SHA-256 |
+|---|---|
+| `ASCAD.h5` | `f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91` |
+| `ASCAD_desync50.h5` | `8716a01d4aea2df0650636504803af57dd597623854facfa75beae5a563c0937` |
+| `ASCAD_desync100.h5` | `f6b9e967af287e82f0a152320e58f8f0ded35cd74d499b5f7b1505a5ce338b8e` |
+
+4. Chạy từng bước theo [report/CHAY_LAI.md](report/CHAY_LAI.md), mỗi bước một lệnh, có thời gian chạy.
+5. Kiểm tra bảng so sánh khớp với log đã commit: `.\.venv\Scripts\python.exe -m src.make_package`. Bước này không cần dữ liệu.
+
+Final test (10.000 trace `Attack_traces`) chưa được đọc ở bước nào.
+
 ## Chạy thử cấu hình ASCAD
 
 Yêu cầu Python 3.12. Mở PowerShell tại thư mục gốc của repo và chạy:

@@ -27,5 +27,6 @@ Mọi lệnh chạy từ thư mục gốc của repo, sau khi đặt `ASCAD.h5` 
 | T33–T35, thử trên validation | `src.run_robust configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml` | 5 phút |
 | T34, thử căn chỉnh với mô hình cũ | `src.run_align_check configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml/can_chinh_mo_hinh_cu.csv` | 1 phút |
 | T42.1, demo | `src.demo`, thêm `--shift 50` hoặc `--shift 50 --align` | vài giây |
+| T39.1, sinh lại bảng và SHA-256 | `src.make_package` | 1 phút, không cần dữ liệu |
 
 `run_robust`, `run_align_check` và `demo --shift` cần thêm `data/processed/roi800_dev.npz`, là mẫu raw 45.400–46.199 của 50.000 trace development.
