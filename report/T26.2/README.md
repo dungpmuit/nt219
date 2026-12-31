@@ -109,7 +109,9 @@ Final test chưa được đọc (`final_test_read: false`).
 |---|---|---|
 | `id` | ml-v1 | ml-v2 |
 | `locked_before_run` | 2026-12-25 | 2026-12-30 |
+| `cnn_model` | _(không có)_ | `cnn_head` |
 | `grids.cnn_head` | 3 cấu hình | 1 cấu hình (đã chọn) |
-| `changed_from_v1` | — | Mô tả thay đổi |
+| `grids.logreg/rf/mlp/cnn` | có | _(bị bỏ — ml_v2 chỉ dùng cho E3)_ |
+| `changed_from_v1` | — | "E3: giu nguyen cau hinh tot nhat cnn_head… Khoa truoc khi chay E3." |
 
-`ml_v2.json` chỉ chứa grid `cnn_head` — đủ cho E3. Các thí nghiệm khác dùng `ml_v1.json`.
+`ml_v2.json` chỉ chứa grid `cnn_head` — đủ cho E3. Các thí nghiệm khác (T29–T35) dùng `ml_v1.json`.

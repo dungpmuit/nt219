@@ -94,10 +94,11 @@ def main(cfg_path, npz_path, out_dir):
             "val_auc": round(float(fast_auc(yva, s)), 4),
         })
     stats["l2_sweep"] = sweep
-    # Do nhat quan giua coef checkpoint va coef quet lai tai C da chon
-    chosen_c = cfg["grids"]["logreg"]
+    # Do nhat quan giua coef checkpoint va coef quet lai tai C duoc chon trong E2
+    chosen_c = max(sweep, key=lambda s_: s_["val_auc"])["C"]
+    stats["chosen_c_for_consistency"] = chosen_c
     stats["checkpoint_consistency_pearson"] = round(
-        float(pearsonr(fit_lr(0.001, Xtr, ytr).coef_.ravel(), coef)[0]), 4)
+        float(pearsonr(fit_lr(chosen_c, Xtr, ytr).coef_.ravel(), coef)[0]), 4)
 
     # Hinh 1: duong t (train) va trong so LR canh nhau
     x = np.arange(len(coef))
