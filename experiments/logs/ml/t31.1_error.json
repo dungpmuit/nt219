@@ -1,0 +1,74 @@
+{
+  "task": "T31.1",
+  "started_at": "2026-12-31T13:31:48+07:00",
+  "finished_at": "2026-12-31T13:31:48+07:00",
+  "command": "python -m src.make_t31_1 experiments/logs/ml experiments/logs/e3",
+  "config_sha256": "418aa17e9f49cb613e8fea537d67576619f300905d5f954c7b00d6b3ea25dbac",
+  "final_test_read": false,
+  "n_validation": 9992,
+  "val_ids_sha256": "4dd8df9f19e0aadffc77aae20beda8f5ccc217d9c44eeb9c9da606a4d12a0884",
+  "seed": 0,
+  "thresholds": {
+    "logreg": 0.030467,
+    "rf": 0.484931,
+    "mlp": -0.03153,
+    "cnn_head": 0.060821
+  },
+  "val_auc_seed0": {
+    "logreg": 0.674824,
+    "rf": 0.66082,
+    "mlp": 0.725529,
+    "cnn_head": 0.755986
+  },
+  "confusion_seed0": {
+    "logreg": {
+      "tp": 3030,
+      "fp": 1774,
+      "tn": 3222,
+      "fn": 1966,
+      "error_rate": 0.374299
+    },
+    "rf": {
+      "tp": 3331,
+      "fp": 2150,
+      "tn": 2846,
+      "fn": 1665,
+      "error_rate": 0.381805
+    },
+    "mlp": {
+      "tp": 3402,
+      "fp": 1756,
+      "tn": 3240,
+      "fn": 1594,
+      "error_rate": 0.335268
+    },
+    "cnn_head": {
+      "tp": 3326,
+      "fp": 1473,
+      "tn": 3523,
+      "fn": 1670,
+      "error_rate": 0.314552
+    }
+  },
+  "agreement": {
+    "agree_all4": 5846,
+    "agree_all4_pct": 58.51,
+    "cnn_uniquely_right": 521,
+    "cnn_right_lr_wrong": 1654,
+    "cnn_right_mlp_wrong": 1061,
+    "lr_right_cnn_wrong": 1057,
+    "both_cnn_lr_wrong": 2086,
+    "cnn_wrong_lr_mlp_right": 594
+  },
+  "cnn_error_analysis": {
+    "fp_count": 1473,
+    "fn_count": 1670,
+    "fp_score_mean": 0.619,
+    "fn_score_mean": -0.5122,
+    "cnn_thr": 0.060821
+  },
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3"
+  }
+}
