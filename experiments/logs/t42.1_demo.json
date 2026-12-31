@@ -1,0 +1,41 @@
+{
+  "task": "T42.1",
+  "status": "PASS",
+  "run_utc": "2026-12-31T02:33:07.577855+00:00",
+  "command": "python -m src.demo --n 2000 --seed 0",
+  "n_validation": 2000,
+  "seed": 0,
+  "final_test_read": false,
+  "variants": [
+    {
+      "name": "goc",
+      "command": "python -m src.demo --n 2000 --seed 0 --shift 0 --out report/T42.1/goc",
+      "stdout_file": "report/T42.1/goc.txt",
+      "plot": "report/T42.1/goc/demo.png"
+    },
+    {
+      "name": "dich50",
+      "command": "python -m src.demo --n 2000 --seed 0 --shift 50 --out report/T42.1/dich50",
+      "stdout_file": "report/T42.1/dich50.txt",
+      "plot": "report/T42.1/dich50/demo.png"
+    },
+    {
+      "name": "dich50_canchinh",
+      "command": "python -m src.demo --n 2000 --seed 0 --shift 50 --align --out report/T42.1/dich50_canchinh",
+      "stdout_file": "report/T42.1/dich50_canchinh.txt",
+      "plot": "report/T42.1/dich50_canchinh/demo.png"
+    }
+  ],
+  "roi800_dev": {
+    "path": "data/processed/roi800_dev.npz",
+    "sha256": "7e9c6fc286dcd63ee22204b57a6ee3633d197249162758bca970a1190d4b09da",
+    "note": "derived local input, ignored by Git, copied from the project working tree for the shift demo"
+  },
+  "checks": [
+    "config and manifest SHA validated",
+    "validation-only sampling",
+    "Welch and Holm on 700-sample ROI",
+    "LR/MLP/CNN scores loaded from saved development models",
+    "no final_test access"
+  ]
+}
