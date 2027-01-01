@@ -46,3 +46,4 @@ Bản kiểm kê dựa trên 20 mục checklist của Topic 01 và 7 nhóm sản
 3. Merge nhánh `codex/fix-t23-t26` vào `main` và đẩy tag `freeze-t32.1` lên remote.
 4. Hỏi giảng viên M1 có đủ cho SR-04 không.
 5. Tập thuyết trình hai lần có bấm giờ ([T44.1](../T44.1/README.md)).
+6. Báo cáo giảng viên về việc một phần `Attack_traces` đã được đọc trước final test (xem [T36.1](../T36.1/README.md)) và xin đánh giá ảnh hưởng.

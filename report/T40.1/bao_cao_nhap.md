@@ -86,7 +86,7 @@ Bảng 5. Yêu cầu mật mã.
 
 Đối sách của DUT là masking Boolean bậc 1: mỗi byte trạng thái được che bằng một mask, S-box được tính lại với cặp mask vào/ra (r_in, r_out). Đại lượng được đánh giá là v = Sbox(p[2] ⊕ k[2]) ⊕ r_out. Hai byte đầu của bộ dữ liệu có mask bằng 0.
 
-Để kết luận đáng tin, quy trình đánh giá có các chốt sau: kiểm SHA-256 của file raw trước khi đọc; manifest ghi nguồn, trace ID, nhóm và tập; chia train, validation, final test trước khi phân tích; tham số tiền xử lý chỉ tính trên train; đóng băng mô hình, checkpoint và ngưỡng rồi mới chạy final test một lần.
+Để kết luận đáng tin, quy trình đánh giá có các chốt sau: kiểm SHA-256 của file raw trước khi đọc; manifest ghi nguồn, trace ID, nhóm và tập; chia train, validation, final test trước khi phân tích; tham số tiền xử lý chỉ tính trên train; đóng băng mô hình, checkpoint và ngưỡng rồi mới chạy final test một lần (lưu ý: một phần `Attack_traces` đã được đọc trước lượt chạy, xem mục 12).
 
 ## 6. Dữ liệu
 
@@ -244,7 +244,7 @@ Final test được chạy ngày 31/12/2026 tại commit `91ea216` (tag `freeze-
 
 ## 12. Giới hạn, rủi ro còn lại và đạo đức
 
-Kết quả chỉ áp dụng cho một thiết bị, một khóa và một chiến dịch đo. Final test lấy cùng thiết bị và cùng chiến dịch với development. Chỉ xét một bit của một byte, và nhãn cần biết mask, nên các con số không cho biết khóa có lấy được hay không. Không thấy rò rỉ ở một phép thử không chứng minh thiết bị an toàn. Phần tự dịch D = 10 và 25 chưa chạy trên final test vì máy đánh giá không có file raw. Đối sách dùng cho SR-04 là mô phỏng và chưa được giảng viên xác nhận là đủ.
+Kết quả chỉ áp dụng cho một thiết bị, một khóa và một chiến dịch đo. Final test lấy cùng thiết bị và cùng chiến dịch với development. Chỉ xét một bit của một byte, và nhãn cần biết mask, nên các con số không cho biết khóa có lấy được hay không. Không thấy rò rỉ ở một phép thử không chứng minh thiết bị an toàn. Phần tự dịch D = 10 và 25 chưa chạy trên final test vì máy đánh giá không có file raw. Đối sách dùng cho SR-04 là mô phỏng và chưa được giảng viên xác nhận là đủ. Trước lượt chạy final test, một phần `Attack_traces` đã được đọc để kiểm tra dữ liệu/nhãn và thống kê, nên tính "mù" của tập đánh giá không còn nguyên vẹn; ảnh hưởng của việc này cần được đánh giá.
 
 Dữ liệu là bộ công khai dùng cho nghiên cứu. Đồ án không công bố công cụ khôi phục khóa và không thử trên thiết bị của người khác.
 

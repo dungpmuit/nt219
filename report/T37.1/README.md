@@ -5,6 +5,8 @@ Nguyễn Tuấn Kiệt phụ trách, Phạm Minh Dũng duyệt chéo.
 
 **Tình trạng.** Ma trận điền theo kết quả development và final test tính đến 01/01/2027. `SR-01` không đạt; `SR-02` đạt trong phạm vi một chiến dịch đo; `SR-03` đạt trên development; `SR-04` chưa kết luận (chỉ có đối sách mô phỏng); `SR-05` không áp dụng. Final test đã chạy **một lần duy nhất** ngày 31/12/2026 tại commit `91ea216` (tag `freeze-t32.1`).
 
+> **Lưu ý về quy trình final test:** một phần `Attack_traces` đã được đọc trước lượt chạy này (xem [T36.1](../T36.1/README.md)). Phát biểu "final test hoàn toàn chưa được đọc trước đó" là không chính xác; tính "mù" của tập đánh giá không còn nguyên vẹn và cần nhóm/giảng viên đánh giá ảnh hưởng.
+
 ---
 
 ## Yêu cầu an toàn (SR)

@@ -44,7 +44,7 @@ ROC-AUC và PR-AUC phù hợp hơn khi cần đánh giá khả năng phân biệ
 
 ## 6. Có dùng final test để chọn model hoặc ROI không?
 
-Không. Mô hình, checkpoint, ngưỡng và z-score được đóng băng ở T32.1, sau đó final test chạy một lần ngày 31/12/2026 tại commit `91ea216`.
+Không. Mô hình, checkpoint, ngưỡng và z-score được đóng băng ở T32.1, sau đó final test chạy một lần ngày 31/12/2026 tại commit `91ea216`. Lưu ý: một phần `Attack_traces` đã được đọc trước lượt chạy (xem T36.1), nên tính "mù" của tập đánh giá không còn nguyên vẹn.
 
 ## 7. T27.2 xác minh checkpoint ra sao?
 
