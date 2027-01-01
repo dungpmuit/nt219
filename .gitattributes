@@ -20,3 +20,10 @@ report/T14-duyet-cheo/** -text
 *.npz binary
 *.png binary
 experiments/logs/t19.2-pipeline.json -text
+# Các log final tham gia SHA256SUMS phải giữ LF trên mọi hệ điều hành.
+experiments/logs/final/** -text
+report/T39.1/SHA256SUMS -text
+# Mọi tệp được make_package đưa vào SHA256SUMS phải giữ nguyên byte.
+experiments/logs/** -text
+configs/** -text
+data/manifests/** -text

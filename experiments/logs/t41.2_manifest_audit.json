@@ -1,0 +1,85 @@
+{
+  "task": "T41.2",
+  "started_at": "2026-12-31T09:18:27+07:00",
+  "finished_at": "2026-12-31T09:18:27+07:00",
+  "final_test_read": false,
+  "hashes": {
+    "manifest.csv": {
+      "exists": true,
+      "bytes": 4946807,
+      "sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76"
+    },
+    "split_s-v0.csv": {
+      "exists": true,
+      "bytes": 1350015,
+      "sha256": "67323916149e5930866963f0810f7c66576b85f9140d03cd48ca32d461789dfa"
+    },
+    "split_s-v0_dev.csv": {
+      "exists": true,
+      "bytes": 1080015,
+      "sha256": "ac752d70954dca1f4578ae615e397618f6b8a9d9bf9ab5556aceabb72c92e1ff"
+    },
+    "dataset_manifest.json": {
+      "exists": true,
+      "bytes": 2878,
+      "sha256": "41bc85f91c333abdb1853151f8efaf5b3da2991b89f25cb8a36c2ccaeb6c7b43"
+    },
+    "source_record": {
+      "exists": true,
+      "bytes": 2169,
+      "sha256": "2e59a823373473e5e01f4a32a8685a5b494260e83bd9b5474df5cc1110d1ee1d"
+    }
+  },
+  "local_ascad": {
+    "exists": true,
+    "bytes": 46566904,
+    "sha256": "f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91"
+  },
+  "raw_tracked": [],
+  "checks": {
+    "manifest_hash_matches_metadata": true,
+    "dev_split_hash_matches_config": true,
+    "raw_trace_not_tracked": true,
+    "license_present": true,
+    "local_ascad_hash_matches_metadata": true
+  },
+  "source": {
+    "publisher": "ANSSI",
+    "distribution_url": "https://www.data.gouv.fr/api/1/datasets/r/e7ab6f9e-79bf-431f-a5ed-faf0ebe9b08e",
+    "dataset_page": "https://www.data.gouv.fr/datasets/ascad",
+    "upstream_repository": "https://github.com/ANSSI-FR/ASCAD",
+    "upstream_commit": "5d0086353269fe03ebf447e8a7ae85a80d071c56",
+    "license_dataset_portal": "Licence Ouverte / Open Licence",
+    "license_upstream_repository": "BSD"
+  },
+  "trace_manifest": {
+    "name": "manifest.csv",
+    "source": "https://drive.google.com/file/d/1lBnq-PQWHU8N4hTvJ28SE_ztL06JuVoA/view",
+    "sha256": "6da2e0ee7269fe9122c2156fa922eca009b696293f5393615de2b7e0d4adcd76",
+    "rows": 60000,
+    "grouping_rule_version": "g-v0",
+    "group_labels": {
+      "A": 0,
+      "B": 1
+    },
+    "label_definition": "https://docs.google.com/document/d/19881ykUE9AFPBgXkU4cH0jTAQdsryRFBUgfnU5zViXY",
+    "group_counts": {
+      "train": {
+        "A": 20015,
+        "B": 19985
+      },
+      "validation": {
+        "A": 5004,
+        "B": 4996
+      },
+      "final_test": {
+        "A": 4940,
+        "B": 5060
+      }
+    },
+    "session_id_available": false,
+    "device_count": 1,
+    "interpretation_scope": "One acquisition campaign and one device. Metadata assumptions remain subject to E1 review.",
+    "integrity_evidence": "https://github.com/dungpmuit/nt219/blob/530a281688d8b03d07f9c78dca32f9f79b6fb43f/experiments/logs/t13.2-integrity.txt"
+  }
+}

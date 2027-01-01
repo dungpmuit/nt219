@@ -14,6 +14,23 @@
 | `notebooks/` | Notebook khám phá dữ liệu |
 | `report/` | Báo cáo đồ án |
 
+## Chạy lại toàn bộ
+
+1. Clone repo, cài môi trường (Python 3.12): `python -m venv .venv`, rồi `.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt`.
+2. Tải [`ASCAD_data.zip`](https://www.data.gouv.fr/api/1/datasets/r/e7ab6f9e-79bf-431f-a5ed-faf0ebe9b08e) (4,4 GB), giải nén, chép `ASCAD.h5`, `ASCAD_desync50.h5`, `ASCAD_desync100.h5` vào `data/raw/`.
+3. Đối chiếu `Get-FileHash -Algorithm SHA256`:
+
+| Tệp | SHA-256 |
+|---|---|
+| `ASCAD.h5` | `f56625977fb6db8075ab620b1f3ef49a2a349ae75511097505855376e9684f91` |
+| `ASCAD_desync50.h5` | `8716a01d4aea2df0650636504803af57dd597623854facfa75beae5a563c0937` |
+| `ASCAD_desync100.h5` | `f6b9e967af287e82f0a152320e58f8f0ded35cd74d499b5f7b1505a5ce338b8e` |
+
+4. Chạy từng bước theo [report/CHAY_LAI.md](report/CHAY_LAI.md), mỗi bước một lệnh, có thời gian chạy.
+5. Kiểm tra bảng so sánh khớp với log đã commit: `.\.venv\Scripts\python.exe -m src.make_package`. Bước này không cần dữ liệu.
+
+Final test (`Attack_traces`) chỉ được đọc một lần ở bước đánh giá cuối, xem [report/T36.1](report/T36.1/README.md).
+
 ## Chạy thử cấu hình ASCAD
 
 Yêu cầu Python 3.12. Mở PowerShell tại thư mục gốc của repo và chạy:
@@ -61,3 +78,7 @@ Minh chứng nằm ở `experiments/logs/t13.2-integrity.json`.
 `config_sha256` trong log smoke test được tính sau khi chuẩn hóa dấu xuống dòng của tệp cấu hình về LF. `config_hash_mode` ghi quy ước `sha256-lf` để có thể đối chiếu giữa các máy.
 
 Hồ sơ nguồn, phiên bản, checksum và thông tin bàn giao manifest nằm ở `data/manifests/dataset_manifest.json`.
+
+## Hồ sơ nộp
+
+[Ma trận yêu cầu T37.1](report/T37.1/README.md) · [Đóng gói kết quả T39.1](report/T39.1/README.md) · [Kiểm tra clone sạch T41.1](report/T41.1/README.md) · [Checklist nộp bài T43.1](report/T43.1/README.md) · [Báo cáo cuối (nháp) T40.1](report/T40.1/bao_cao_nhap.md) · [Chốt báo cáo T40.2](report/T40.2/README.md) · [Slide và hỏi đáp T44.1](report/T44.1/README.md)

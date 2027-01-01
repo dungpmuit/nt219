@@ -8,6 +8,20 @@ Phân tích dựa trên tập **validation** (`9.992` trace, cân bằng). **Fin
 
 ---
 
+## So sánh với mốc một mẫu (T22.1) — Seed 0
+
+| Mô hình / Mốc | Val ROC-AUC | PR-AUC | Balanced accuracy | Chênh lệch ROC-AUC so với mẫu 492 |
+|---|---:|---:|---:|---:|
+| Mốc một mẫu (T22.1, mẫu 492) | 0,6106 | 0,5835 | 0,5801 | 0,0000 |
+| Logistic Regression (E2, seed 0) | 0,6748 | — | 0,6257 | +0,0642 |
+| Random Forest (E2, seed 0) | 0,6608 | — | 0,6182 | +0,0502 |
+| MLP nông (E2, seed 0) | 0,7255 | — | 0,6647 | +0,1149 |
+| **1D-CNN `cnn_head` (E2, seed 0)** | **0,7560** | — | **0,6854** | **+0,1454** |
+
+1D-CNN `cnn_head` seed 0 cao hơn mốc một mẫu (T22.1, mẫu 492) **`+0,1454`** ROC-AUC trên validation, và cao hơn Logistic Regression `+0,0812` ở cùng seed 0.
+
+---
+
 ## Confusion matrix — Seed 0
 
 | Mô hình | TP | FP | TN | FN | Tỉ lệ lỗi |
@@ -17,7 +31,7 @@ Phân tích dựa trên tập **validation** (`9.992` trace, cân bằng). **Fin
 | MLP nông | 3.402 | 1.756 | 3.240 | 1.594 | 33,53% |
 | **1D-CNN `cnn_head` (E2)** | **3.326** | **1.473** | **3.523** | **1.670** | **31,46%** |
 
-CNN đạt tỉ lệ lỗi thấp nhất (31,46%), chủ yếu nhờ giảm FP (1.473 so với 1.774 của LR), cho thấy CNN đặt ngưỡng quyết định tốt hơn ở vùng âm tính.
+CNN đạt tỉ lệ lỗi thấp nhất (`31,46%`), chủ yếu nhờ giảm FP (`1.473` so với `1.774` của LR).
 
 ---
 
@@ -25,7 +39,7 @@ CNN đạt tỉ lệ lỗi thấp nhất (31,46%), chủ yếu nhờ giảm FP (
 
 | Chỉ số | Giá trị |
 |---|---|
-| Đồng thuận cả 4 mô hình | 5.846 / 9.992 (58,5%) |
+| Đồng thuận cả 4 mô hình | 5.846 / 9.992 (58,51%) |
 | CNN đúng, 3 mô hình còn lại sai | 521 |
 | CNN đúng, LR sai | 1.654 |
 | CNN đúng, MLP sai | 1.061 |
@@ -33,31 +47,33 @@ CNN đạt tỉ lệ lỗi thấp nhất (31,46%), chủ yếu nhờ giảm FP (
 | CNN và LR cùng sai | 2.086 |
 | CNN sai, LR và MLP cùng đúng | 594 |
 
-CNN đúng mà cả ba mô hình tuyến tính/nông sai **521 trace** (5,2% tổng validation) — đây là phần thông tin mà biểu diễn phi tuyến của CNN khai thác được nhưng các mô hình khác không học được. So sánh hai chiều: CNN đúng LR sai là 1.654 trace, LR đúng CNN sai là 1.057 trace — CNN có lợi thế thuần 597 trace so với LR (khoảng 6% validation).
+CNN đúng mà cả ba mô hình tuyến tính/nông sai **521 trace** (`5,2%` tổng validation) — đây là phần thông tin mà biểu diễn phi tuyến của CNN khai thác được nhưng các mô hình khác không học được. So sánh hai chiều: CNN đúng LR sai là `1.654` trace, LR đúng CNN sai là `1.057` trace — CNN có lợi thế thuần `597` trace so với LR (khoảng `6%` validation).
 
 ---
 
-## Phân tích lỗi CNN
+## Phân tích lỗi CNN (khoảng cách tới ngưỡng)
 
 | Chỉ số | Giá trị |
-|---|---|
-| Số FP (dự đoán 1, nhãn thật 0) | 1.473 |
-| Số FN (dự đoán 0, nhãn thật 1) | 1.670 |
-| Score trung bình trên FP | 0,619 |
-| Score trung bình trên FN | −0,512 |
-| Ngưỡng CNN seed 0 | 0,060821 |
+|---|---:|
+| Ngưỡng CNN seed 0 (`thr`) | 0,060821 |
+| Số trace đoán đúng (TP + TN) | 6.849 (TP: 3.326, TN: 3.523) |
+| Số trace đoán sai (FP + FN) | 3.143 (FP: 1.473, FN: 1.670) |
+| Score trung bình trên TP / TN | +0,9549 / −0,8917 |
+| Score trung bình trên FP / FN | +0,6190 / −0,5122 |
+| `mean \|score − thr\|` (đoán đúng vs đoán sai) | **0,9241** vs **0,5660** |
+| `median \|score − thr\|` (đoán đúng vs đoán sai) | **0,7910** vs **0,4438** |
 
-FP có score trung bình 0,619 — rõ ràng vượt ngưỡng (0,061). FN có score trung bình −0,512 — rõ ràng dưới ngưỡng. Hai cụm lỗi này không tập trung ở gần biên quyết định mà nằm ở phía đối diện xa, gợi ý đây là các trace mà tín hiệu rò rỉ yếu hoặc bị nhiễu che khuất, không phải lỗi ngưỡng.
+**Nhận xét đã sửa:** các trace đoán sai **gần ngưỡng quyết định hơn rõ rệt** so với các trace đoán đúng (trung bình khoảng cách tới ngưỡng `0,5660` so với `0,9241`; trung vị `0,4438` so với `0,7910`). Điểm trung bình của FP (`+0,6190`) và FN (`−0,5122`) vẫn vượt ngưỡng về phía sai, nhưng độ tự tin thấp hơn rõ rệt so với TP (`+0,9549`) và TN (`−0,8917`). Điều này phù hợp với trường hợp nhiều trace lỗi có biên độ tín hiệu rò yếu hoặc bị nhiễu che khuất gần vùng bất định của bộ phân loại.
 
 ---
 
 ## Liên hệ với RQ1–RQ2
 
-**RQ1**: CNN học được đặc trưng từ dạng sóng nguyên — tỉ lệ lỗi validation thấp hơn tất cả baseline, và 521 trace CNN đúng khi cả baseline đều sai cho thấy CNN khai thác được thông tin phi tuyến bổ sung.
+**RQ1**: CNN học được đặc trưng từ dạng sóng nguyên — tỉ lệ lỗi validation thấp hơn tất cả baseline (`31,46%`), cao hơn mốc một mẫu `+0,1454` ROC-AUC, và `521` trace CNN đúng khi cả ba baseline đều sai cho thấy CNN khai thác được thông tin phi tuyến bổ sung.
 
-**RQ2**: Phần thông tin CNN thêm được so với kiểm định từng mẫu (LR) là 1.654 trace đúng thêm, so với chi phí là 1.057 trace CNN sai mà LR đúng. Mức lợi thế này nhất quán với ΔROC-AUC CNN − LR = 0,079 đã ghi ở T29.1.
+**RQ2**: Phần thông tin CNN thêm được so với LR là `1.654` trace đúng thêm, so với chi phí là `1.057` trace CNN sai mà LR đúng. Mức lợi thế này nhất quán với `ΔROC-AUC` CNN − LR đã ghi ở T29.1 (`+0,079` trên validation).
 
-Tất cả kết luận chỉ áp dụng cho split validation và không được suy rộng sang final test trước khi có T33.2.
+Tất cả kết luận chỉ áp dụng cho split validation và không được suy rộng sang final test trước khi có T36.1.
 
 ---
 

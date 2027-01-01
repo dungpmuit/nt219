@@ -1,7 +1,7 @@
 {
   "task": "T31.1",
-  "started_at": "2026-12-31T13:31:48+07:00",
-  "finished_at": "2026-12-31T13:31:48+07:00",
+  "started_at": "2027-01-01T09:31:02+00:00",
+  "finished_at": "2027-01-01T09:31:02+00:00",
   "command": "python -m src.make_t31_1 experiments/logs/ml experiments/logs/e3",
   "config_sha256": "418aa17e9f49cb613e8fea537d67576619f300905d5f954c7b00d6b3ea25dbac",
   "final_test_read": false,
@@ -19,6 +19,13 @@
     "rf": 0.66082,
     "mlp": 0.725529,
     "cnn_head": 0.755986
+  },
+  "one_sample_baseline": {
+    "sample": 492,
+    "roc_auc": 0.610634,
+    "pr_auc": 0.583478,
+    "balanced_accuracy": 0.580064,
+    "cnn_seed0_minus_one_sample_auc": 0.145352
   },
   "confusion_seed0": {
     "logreg": {
@@ -61,14 +68,22 @@
     "cnn_wrong_lr_mlp_right": 594
   },
   "cnn_error_analysis": {
+    "correct_count": 6849,
+    "wrong_count": 3143,
+    "tp_score_mean": 0.9549,
+    "tn_score_mean": -0.8917,
     "fp_count": 1473,
     "fn_count": 1670,
     "fp_score_mean": 0.619,
     "fn_score_mean": -0.5122,
+    "correct_dist_mean": 0.9241,
+    "correct_dist_median": 0.791,
+    "wrong_dist_mean": 0.566,
+    "wrong_dist_median": 0.4438,
     "cnn_thr": 0.060821
   },
   "environment": {
-    "python": "3.12.10",
-    "numpy": "2.5.3"
+    "python": "3.14.4",
+    "numpy": "2.3.5"
   }
 }

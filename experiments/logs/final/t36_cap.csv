@@ -1,0 +1,6 @@
+mo_hinh_1,mo_hinh_2,delta_auc,ci95_duoi,ci95_tren
+cnn_head,logreg,0.0741,0.0656,0.083
+cnn_head,mlp,0.0093,0.0034,0.0152
+cnn_head,rf,0.0863,0.078,0.0948
+mlp,logreg,0.0648,0.0574,0.0722
+rf,logreg,-0.0122,-0.0188,-0.0056
