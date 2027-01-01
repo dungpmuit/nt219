@@ -222,7 +222,7 @@ Chia theo chỉ số trace và đánh giá sang nửa còn lại làm ROC-AUC gi
 
 ## 10. Ma trận yêu cầu và minh chứng
 
-Bảng 12. Kết luận theo từng yêu cầu. Chi tiết và link ở hồ sơ T37.1.
+Bảng 12. Kết luận theo từng yêu cầu. Chi tiết và link ở hồ sơ [T37.1](../T37.1/README.md).
 
 | Yêu cầu | Mối đe dọa, giả định | Phép kiểm | Minh chứng | Kết luận |
 |---|---|---|---|---|
@@ -240,7 +240,7 @@ Bảng 12. Kết luận theo từng yêu cầu. Chi tiết và link ở hồ sơ
 
 Mã nguồn, config, manifest, log và checkpoint nằm ở https://github.com/dungpmuit/nt219, nhánh `codex/fix-t23-t26`. `report/CHAY_LAI.md` liệt kê lệnh và thời gian chạy của từng task. `python -m src.make_package` sinh lại các bảng so sánh, hình độ bền và đối chiếu điểm final test đã lưu. `python -m src.demo` hiển thị đường Welch, điểm của mô hình và trường hợp lệch có và không căn chỉnh.
 
-Final test được chạy ngày 31/12/2026 tại commit `91ea216` (Python 3.13.18, scikit-learn 1.10.0, PyTorch 2.16.0).
+Final test được chạy ngày 31/12/2026 tại commit `91ea216` (tag `freeze-t32.1`, Python 3.13.18, scikit-learn 1.10.0, PyTorch 2.16.0).
 
 ## 12. Giới hạn, rủi ro còn lại và đạo đức
 

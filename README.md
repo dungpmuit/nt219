@@ -81,4 +81,4 @@ Hồ sơ nguồn, phiên bản, checksum và thông tin bàn giao manifest nằm
 
 ## Hồ sơ nộp
 
-[Đóng gói kết quả](report/T39.1/README.md) · [Kiểm tra clone sạch](report/T41.1/README.md) · [Checklist nộp bài](report/T43.1/README.md) · [Báo cáo cuối (nháp)](report/T40.1/bao_cao_nhap.md) · [Slide và hỏi đáp](report/T44.1/README.md)
+[Ma trận yêu cầu T37.1](report/T37.1/README.md) · [Đóng gói kết quả T39.1](report/T39.1/README.md) · [Kiểm tra clone sạch T41.1](report/T41.1/README.md) · [Checklist nộp bài T43.1](report/T43.1/README.md) · [Báo cáo cuối (nháp) T40.1](report/T40.1/bao_cao_nhap.md) · [Chốt báo cáo T40.2](report/T40.2/README.md) · [Slide và hỏi đáp T44.1](report/T44.1/README.md)

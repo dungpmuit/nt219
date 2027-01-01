@@ -11,7 +11,12 @@ Slide: [slide_nt219.pptx](slide_nt219.pptx) (10 slide, khoảng 12 phút).
 | 9 | Ma trận kết luận và giới hạn | Dũng | 1,5 |
 | 10 | Demo | Kiệt | 1 |
 
-Chưa tập lần nào. Ghi thời gian hai lần tập vào đây trước khi nộp.
+Chưa tập lần nào. Ghi thời gian hai lần tập vào bảng dưới đây trước khi nộp:
+
+| Lần tập | Ngày | Tổng thời lượng (phút) | Ghi chú / điểm cần chỉnh |
+|---:|---|---:|---|
+| 1 | — | — | Chưa thực hiện |
+| 2 | — | — | Chưa thực hiện |
 
 ## Hỏi đáp dự kiến
 

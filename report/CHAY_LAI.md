@@ -24,7 +24,9 @@ Mọi lệnh chạy từ thư mục gốc của repo, sau khi đặt `ASCAD.h5` 
 | T29 | `src.compare configs/ml_v1.json experiments/logs/ml` | 1 phút |
 | T30.1 | `src.run_ablation configs/ml_v1.json experiments/logs/ml` | 2 giờ |
 | T30.2 | `src.run_m1 configs/ml_v1.json experiments/logs/ml` | 1,5 giờ, cần hai tệp desync |
+| T31.1, phân tích lỗi validation | `src.make_t31_1 experiments/logs/ml` | vài giây, không cần dữ liệu |
 | T33–T35, thử trên validation | `src.run_robust configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml` | 5 phút |
+| T34.2, đối chiếu desync chính thức | `src.make_t34_2 --from-saved` (hoặc bỏ `--from-saved` khi có 2 file desync) | vài giây |
 | T34, thử căn chỉnh với mô hình cũ | `src.run_align_check configs/ml_v1.json configs/e5_rehearsal.json experiments/logs/ml/can_chinh_mo_hinh_cu.csv` | 1 phút |
 | T35.1, bổ sung kiểm tra trôi | `src.make_t35_1 configs/ml_v1.json experiments/logs/ml` | dưới 1 phút |
 | T41.2, kiểm manifest và giấy phép | `src.check_t41_2` | vài giây |

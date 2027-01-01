@@ -76,8 +76,29 @@ def main(out_dir: str = "experiments/logs/ml"):
 
     # CNN error analysis
     cnn_scores = npz["cnn_head"]["scores"][0]
+    cnn_thr = float(thresholds["cnn_head"])
     fp_idx = np.where((preds["cnn_head"] == 1) & (y_true == 0))[0]
     fn_idx = np.where((preds["cnn_head"] == 0) & (y_true == 1))[0]
+    tp_idx = np.where((preds["cnn_head"] == 1) & (y_true == 1))[0]
+    tn_idx = np.where((preds["cnn_head"] == 0) & (y_true == 0))[0]
+    correct_mask = preds["cnn_head"] == y_true
+    wrong_mask = ~correct_mask
+    dist_thr = np.abs(cnn_scores - cnn_thr)
+
+    # One-sample baseline (T22.1) from checks.json
+    one_sample = None
+    checks_path = out / "checks.json"
+    if checks_path.exists():
+        chk = json.loads(checks_path.read_text(encoding="utf-8"))
+        os_b = chk.get("one_sample_threshold")
+        if os_b:
+            one_sample = {
+                "sample": int(os_b["sample"]),
+                "roc_auc": round(float(os_b["roc_auc"]), 6),
+                "pr_auc": round(float(os_b["pr_auc"]), 6),
+                "balanced_accuracy": round(float(os_b["balanced_accuracy"]), 6),
+                "cnn_seed0_minus_one_sample_auc": round(float(val_aucs["cnn_head"] - os_b["roc_auc"]), 6),
+            }
 
     # val_ids_sha256 from T29.1 compare
     e3_dir = Path("experiments/logs/e3")
@@ -98,6 +119,7 @@ def main(out_dir: str = "experiments/logs/ml"):
         "seed": 0,
         "thresholds": {m: round(thresholds[m], 6) for m in models_names},
         "val_auc_seed0": {m: round(val_aucs[m], 6) for m in models_names},
+        "one_sample_baseline": one_sample,
         "confusion_seed0": confusion,
         "agreement": {
             "agree_all4": agree4,
@@ -110,11 +132,19 @@ def main(out_dir: str = "experiments/logs/ml"):
             "cnn_wrong_lr_mlp_right": cnn_wrong_lr_mlp,
         },
         "cnn_error_analysis": {
+            "correct_count": int(correct_mask.sum()),
+            "wrong_count": int(wrong_mask.sum()),
+            "tp_score_mean": round(float(cnn_scores[tp_idx].mean()), 4),
+            "tn_score_mean": round(float(cnn_scores[tn_idx].mean()), 4),
             "fp_count": len(fp_idx),
             "fn_count": len(fn_idx),
             "fp_score_mean": round(float(cnn_scores[fp_idx].mean()), 4),
             "fn_score_mean": round(float(cnn_scores[fn_idx].mean()), 4),
-            "cnn_thr": round(float(thresholds["cnn_head"]), 6),
+            "correct_dist_mean": round(float(dist_thr[correct_mask].mean()), 4),
+            "correct_dist_median": round(float(np.median(dist_thr[correct_mask])), 4),
+            "wrong_dist_mean": round(float(dist_thr[wrong_mask].mean()), 4),
+            "wrong_dist_median": round(float(np.median(dist_thr[wrong_mask])), 4),
+            "cnn_thr": round(cnn_thr, 6),
         },
         "environment": env(),
     }

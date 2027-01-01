@@ -18,6 +18,12 @@ Cả hai thành viên xác nhận danh sách dưới đây trước khi mở fin
 
 **Mô hình chính cho final test**: 1D-CNN `cnn_head` seed 0 (E3), ngưỡng `0,113313`.
 
+## Git tag mốc đóng băng
+
+- Tag: **`freeze-t32.1`** (annotated tag)
+- Commit trỏ tới: **`91ea21606f724d9e32f1c9d47f8a6299389f1aa3`** (`91ea216`) — khớp `code_commit` trong [`experiments/logs/final/final.json`](../../experiments/logs/final/final.json).
+- Kiểm tra: `git show freeze-t32.1 --stat`
+
 ---
 
 ## Pipeline tiền xử lý được khóa

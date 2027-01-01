@@ -37,6 +37,16 @@ Các bước E1, ML, E4, M1 và E5a chỉ dùng development hoặc validation th
 
 Kết quả clone sạch khớp log T42.1, không cần mạng trong lúc chạy. `roi800_dev.npz` là dữ liệu dẫn xuất bị Git ignore và cần được tạo hoặc chép theo quy trình nội bộ trước các lệnh có `--shift`.
 
+## Kiểm tra clone sạch ngày 01/01/2027 (nhánh `codex/fix-t23-t26`)
+
+Đã clone sạch từ nhánh `codex/fix-t23-t26` vào thư mục tạm `/tmp/nt219_clean_verify` (không mạng, không dùng `final_test`) và chạy thành công:
+
+- `python -m src.make_t31_1 experiments/logs/ml`
+- `python -m src.make_t34_2 --from-saved`
+- `python -m src.make_package` (4/4 bảng validation + `final/t36, e5a, e5b` khớp tuyệt đối)
+- `sha256sum -c report/T39.1/SHA256SUMS` (tất cả tệp `OK`)
+- Log `experiments/logs/t13.1-kat.json` xác nhận `286/286` vector KAT PASS (chạy lại script `tests/test_aes_kat.py` cần thư mục vector NIST CAVS `ECB*128.rsp`).
+
 ## Ghi chú tái lập
 
 - `data/raw/ASCAD.h5` không được commit.

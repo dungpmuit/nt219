@@ -1,0 +1,67 @@
+{
+  "task": "T34.2",
+  "mode": "from_saved",
+  "started_at": "2027-01-01T09:31:04+00:00",
+  "finished_at": "2027-01-01T09:31:04+00:00",
+  "command": "python -m src.make_t34_2 --from-saved",
+  "final_test_read": false,
+  "n_validation": 9992,
+  "official_auc": {
+    "cnn_head": {
+      "D0": 0.75767,
+      "D50": 0.51126,
+      "D100": 0.50557
+    },
+    "logreg": {
+      "D0": 0.67483,
+      "D50": 0.51204,
+      "D100": 0.50139
+    }
+  },
+  "self_shifted_source": "experiments/logs/ml/e5_thu.csv",
+  "saved_scores_source": "experiments/logs/ml/t34_2_scores.npz",
+  "comparison": {
+    "cnn_head": {
+      "D50": {
+        "official_auc": 0.51126,
+        "self_shifted_mean": 0.50577,
+        "self_shifted_sd": 0.00884,
+        "self_shifted_n": 3,
+        "diff_official_minus_self": 0.00549,
+        "diff_in_sd": 0.62
+      },
+      "D100": {
+        "official_auc": 0.50557,
+        "self_shifted_mean": 0.50704,
+        "self_shifted_sd": 0.0075,
+        "self_shifted_n": 3,
+        "diff_official_minus_self": -0.00147,
+        "diff_in_sd": -0.2
+      }
+    },
+    "logreg": {
+      "D50": {
+        "official_auc": 0.51204,
+        "self_shifted_mean": 0.50351,
+        "self_shifted_sd": 0.00691,
+        "self_shifted_n": 3,
+        "diff_official_minus_self": 0.00853,
+        "diff_in_sd": 1.23
+      },
+      "D100": {
+        "official_auc": 0.50139,
+        "self_shifted_mean": 0.5052,
+        "self_shifted_sd": 0.011,
+        "self_shifted_n": 3,
+        "diff_official_minus_self": -0.00381,
+        "diff_in_sd": -0.35
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "sklearn": "1.10.0"
+  }
+}

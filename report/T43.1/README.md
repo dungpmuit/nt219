@@ -41,8 +41,8 @@ Bản kiểm kê dựa trên 20 mục checklist của Topic 01 và 7 nhóm sản
 
 ## Việc còn lại trước khi nộp
 
-1. Dũng duyệt T40.1, T37.1, T38.1 và các task đang chờ ở cột kết quả duyệt trên sheet.
-2. Sửa theo nhận xét, kiểm số hình, số bảng, tài liệu tham khảo rồi xuất PDF cuối (T40.2).
-3. Merge nhánh `codex/fix-t23-t26` vào `main`.
+1. Hoàn tất duyệt chéo hai chiều trên Google Sheet: Kiệt duyệt các task của Dũng (`T23.2`, `T26.2`, `T28.1`, `T28.2`, `T31.1`, `T32.1`, `T34.1`, `T34.2`, `T36.1`, `T36.2`, `T38.1`, `T40.1`, `T43.1`, `T44.1`); Dũng duyệt các task của Kiệt (`T33.2`, `T35.2`, `T37.1`, `T39.1`, `T41.1`, `T41.2`, `T42.1`).
+2. Chốt báo cáo và xuất PDF cuối ([T40.2](../T40.2/README.md)).
+3. Merge nhánh `codex/fix-t23-t26` vào `main` và đẩy tag `freeze-t32.1` lên remote.
 4. Hỏi giảng viên M1 có đủ cho SR-04 không.
-5. Tập thuyết trình hai lần có bấm giờ (T44.1).
+5. Tập thuyết trình hai lần có bấm giờ ([T44.1](../T44.1/README.md)).
