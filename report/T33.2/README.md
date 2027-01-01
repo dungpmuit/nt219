@@ -17,3 +17,7 @@ Nhiễu `X + k × std_train × N(0,1)`, noise seed 0, 1, 2 (k = 0 một lần), 
 ![Độ bền](../../experiments/logs/final/hinh_do_ben.png)
 
 k = 0 ra đúng kết quả T36.1. Ở k = 2, CNN còn 0,5767 và vẫn cao nhất. MLP xuống thấp hơn Logistic Regression từ k = 1.
+
+---
+
+> **Lưu ý:** xem mục "Lưu ý về quy trình final test" trong [`T36.1`](../T36.1/README.md) về việc một phần `Attack_traces` đã được đọc trước lượt chạy này.

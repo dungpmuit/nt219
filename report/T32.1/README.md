@@ -1,7 +1,7 @@
 # NT219 · Tuần 9 · T32.1: Đóng băng mô hình và protocol đánh giá cuối
 
 Phạm Minh Dũng phụ trách, Nguyễn Tuấn Kiệt duyệt chéo.
-Cả hai thành viên xác nhận danh sách dưới đây trước khi mở final test.
+Danh sách dưới đây cần được cả hai thành viên xác nhận trước khi mở final test (trạng thái xác nhận ghi ở mục cuối).
 
 **Mốc này đánh dấu kết thúc phát triển trên development. Sau commit này không được thay đổi mô hình, checkpoint, ngưỡng quyết định hay pipeline tiền xử lý. Final test vẫn đóng cho đến T33.2.**
 
@@ -60,7 +60,9 @@ Không dùng bước nào thêm (cửa sổ cắt, làm mượt, giảm mẫu đ
 | Thành viên | Vai trò | Xác nhận |
 |---|---|---|
 | Phạm Minh Dũng | Phụ trách T32.1 | ✓ Đồng ý đóng băng — 31/12/2026 |
-| Nguyễn Tuấn Kiệt | Duyệt chéo T32.1 | ✓ Đồng ý đóng băng — 31/12/2026 |
+| Nguyễn Tuấn Kiệt | Duyệt chéo T32.1 | ⏳ Chưa có bằng chứng xác nhận |
+
+> **Lưu ý:** dòng xác nhận của Kiệt trước đây do Dũng ghi nhưng chưa có bằng chứng (tin nhắn/ghi chú) từ Kiệt. Không coi mốc đóng băng là đã được cả hai thành viên nghiệm thu cho đến khi Kiệt xác nhận lại.
 
 ---
 

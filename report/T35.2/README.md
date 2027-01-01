@@ -20,3 +20,10 @@ Byte 2, 3 và 9 có \|t\| hơi vượt mốc tham khảo 4,5 nhưng không mẫu
 ## Cách dùng cho SR-04
 
 So trước/sau chính là M1 (T30.2): cùng trace, cùng điều kiện, chỉ khác độ dịch do nhóm tạo. Bảng trên là bằng chứng bổ sung, vì hai nhánh là các byte khác nhau chứ không phải cùng một phép tính bật rồi tắt mask. SR-04 ghi **đạt một phần**: đối sách được so là đối sách mô phỏng.
+
+---
+
+## Trạng thái nghiệm thu
+
+- Kết quả SR-04 ghi **đạt một phần** (đối sách được so là đối sách mô phỏng).
+- Chưa có xác nhận đồng ý của Dũng và chưa hỏi giảng viên về việc chấp nhận phạm vi tham chiếu. Hai mục này cần hoàn tất trước khi ghi "Đạt" trên Sheet.

@@ -22,3 +22,11 @@ Số của mỗi mô hình là trung bình 3 seed. Ngưỡng lấy từ log vali
 | Random Forest − Logistic Regression | −0,0122 | −0,0188 đến −0,0056 |
 
 Mô hình chính đã chọn ở T32.1 (CNN seed 0, ngưỡng 0,113313): ROC-AUC 0,7519, PR-AUC 0,7476, balanced accuracy 0,6815. Kết quả từng seed ở `t36_tung_seed.csv`, danh sách ID ở `ids.csv`.
+
+---
+
+## Lưu ý về quy trình "chỉ mở final test một lần"
+
+Trước lượt chạy final test ngày 31/12/2026 (do Kiệt thực hiện), trong một phiên làm việc trước đó, Dũng đã đọc một phần dữ liệu/nhãn và thống kê liên quan đến `Attack_traces`. Do đó, phát biểu "final test hoàn toàn chưa được đọc trước đó" là **không chính xác**.
+
+Ảnh hưởng của việc đọc trước này đối với quy trình "chỉ mở một lần" cần được nhóm và giảng viên đánh giá. Các kết quả final test (T33.2, T36.1, T36.2) vẫn được tạo từ một lượt chạy duy nhất bằng `src.run_final test` tại commit `91ea216`, nhưng tính "mù" (blind) của tập đánh giá không còn nguyên vẹn như mô tả ban đầu.
