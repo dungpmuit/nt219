@@ -204,7 +204,7 @@ Bảng 11. ROC-AUC trên final test khi thêm nhiễu Gauss k × độ lệch ch
 
 Hình 7. ROC-AUC trên final test theo mức nhiễu và desync.
 
-CNN cao nhất ở mọi mức nhiễu. MLP xuống dưới Logistic Regression từ k = 1. Mô hình học vị trí của tín hiệu trong cửa sổ, nên trace lệch làm cả ba mất khả năng phân biệt. D = 10 và 25 chỉ chạy trên validation (CNN 0,52 và 0,51).
+CNN cao nhất ở mọi mức nhiễu. MLP xuống dưới Logistic Regression từ k = 1. Mô hình học vị trí của tín hiệu trong cửa sổ, nên trace lệch làm cả ba mất khả năng phân biệt. D = 10 và 25 chỉ chạy trên validation: CNN seed 0 đạt 0,52 và 0,51, trung bình ba seed mô hình và ba seed độ dịch là 0,56 và 0,52.
 
 Căn chỉnh lại khôi phục được phần lớn tín hiệu trên validation: ở D = 50 và 100, huấn luyện lại sau căn chỉnh cho CNN 0,7251 và 0,7123.
 
