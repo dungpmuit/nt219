@@ -1,33 +1,54 @@
-# Đề xuất cập nhật trạng thái Sheet (cột N)
+# Đối chiếu duyệt chéo trên Google Sheet
 
-Quy ước cột N: **Chưa kiểm tra** / **Cần sửa** / **Đạt** — chỉ ghi "Đạt" khi đủ tiêu chí.
+Cập nhật ngày 02/01/2027. Trong tab **Công việc**, cột **L** là `Duyệt`, cột **M** là `Trạng thái`, cột **N** là `Cảnh báo`, cột **P** là `Vướng mắc`. Trong các tab task tuần, cột **N** là `Kết quả duyệt chéo`.
 
-Tài liệu này ghi lại các trạng thái cần sửa so với lần thao tác gần nhất, kèm lý do. Sau khi sửa task và cập nhật minh chứng trên Sheet thì chờ duyệt lại.
+## Trạng thái đã nhập trên Sheet
 
-## 1. Dũng duyệt chéo task của Kiệt
+| Tab | Ô | Task | Giá trị | Ghi chú |
+|---|---|---|---|---|
+| Task tuần 10 | N8 | T33.2 | Cần sửa | Đã nhập 02/01/2027, xác nhận qua CSV |
+| Task tuần 10 | N10 | T35.2 | Cần sửa | Đã nhập 02/01/2027, xác nhận qua CSV |
 
-| Task | Đề xuất | Lý do |
+## Còn lại — chờ nhập tay trên Sheet
+
+### Tab "Task tuần 11" (gid=1512511011)
+
+| Ô | Task | Cần nhập |
 |---|---|---|
-| T33.2 | Cần sửa | Số liệu khớp T36.1, nhưng còn vướng (a) mốc đóng băng T32.1 chưa có xác nhận của Kiệt, (b) disclosure đã đọc trước một phần `Attack_traces`. |
-| T35.2 | Cần sửa | Báo cáo rõ ràng ("đạt một phần"), nhưng thiếu xác nhận đồng ý của Dũng và chưa hỏi giảng viên về phạm vi tham chiếu. |
-| T37.1 | Cần sửa | Ma trận đầy đủ, đã bổ sung disclosure. Kết luận SR-02 "Đạt trong một chiến dịch đo" cần giảng viên đánh giá lại ảnh hưởng của việc đọc trước `Attack_traces`. |
-| T39.1 | Đạt | Gói bảng/hình/SHA-256 đầy đủ, clone sạch khớp (T41.1). |
-| T41.1 | Đạt | Kiểm tra clone sạch thành công, không cần mạng. |
-| T41.2 | Đạt | Audit manifest đầy đủ, `final_test_read: false`. |
-| T42.1 | Đạt | Demo tái lập đầy đủ, chạy dưới 3 phút. |
+| N7 | T37.1 | `Cần sửa` |
+| N9 | T39.1 | `Đạt` |
 
-## 2. Task của Dũng chờ Kiệt duyệt (giữ "Chưa kiểm tra")
+### Tab "Task tuần 12" (gid=1512511012)
 
-| Task | Lưu ý |
-|---|---|
-| T32.1 | Xác nhận đóng băng của Kiệt chưa có bằng chứng → chưa thể "Đạt" cho đến khi Kiệt xác nhận lại. |
-| T31.1 | Kiệt đã sửa trên nhánh riêng (phân tích lỗi, bảng so sánh T22.1). Cần Dũng đối chiếu bản sửa trước khi duyệt. |
-| T34.1 | Chưa đủ 100%: D = 10 và D = 25 chưa chạy trên final test (thiếu `ATMega8515_raw_traces.h5`). |
-| T34.2 | Chưa đủ 100%: chưa đối chiếu final test cho D = 10 và D = 25. |
-| T36.1 | Kết quả final test hợp lệ về mặt "chạy một lần", nhưng cần ghi nhận disclosure đã đọc trước một phần `Attack_traces`. |
-| T36.2 | Tương tự T36.1. |
-| T23.2, T26.2, T28.1, T28.2, T38.1, T40.1, T43.1, T44.1 | Chờ Kiệt duyệt chéo, chưa có ghi chú đặc biệt. |
+| Ô | Task | Cần nhập |
+|---|---|---|
+| N6 | T41.1 | `Đạt` |
+| N7 | T41.2 | `Đạt` |
+| N8 | T42.1 | `Đạt` |
 
-## 3. Không thay đổi
+### Tab "Công việc" (gid=302216314) — cột L, M, P
 
-Các task đã ghi "Đạt" và không nằm trong diện xem lại ở trên: T27.1, T27.2, T29.1, T30.1, T30.2, T33.1, T35.1.
+| Dòng | Task | L (Duyệt) | M (Trạng thái) | P (Vướng mắc) |
+|---|---|---|---|---|
+| 33 | T33 | `Cần sửa` | *(giữ nguyên)* | Chờ Kiệt xác nhận T32.1 và đánh giá ảnh hưởng đọc trước `Attack_traces` |
+| 35 | T35 | `Cần sửa` | *(giữ nguyên)* | Chờ Dũng duyệt chéo và chờ giảng viên chốt phạm vi M1 cho SR-04 |
+| 37 | T37 | `Cần sửa` | *(giữ nguyên)* | SR-02 cần đánh giá lại sau disclosure truy cập trước final test |
+| 42 | T42 | `Đạt` | `Hoàn thành` | *(để trống)* |
+
+## Lý do từng kết luận
+
+| Task | Kết luận | Cơ sở |
+|---|---|---|
+| T33.2 | Cần sửa | Minh chứng đủ nhưng chờ Kiệt xác nhận T32.1 và đánh giá ảnh hưởng đọc trước `Attack_traces`. Không ghi final test hoàn toàn mù. |
+| T35.2 | Cần sửa | Chưa có xác nhận duyệt chéo của Dũng; chưa chốt với giảng viên phạm vi M1 (đối sách mô phỏng) cho SR-04. |
+| T37.1 | Cần sửa | Ma trận và disclosure đã có; Kiệt đã sửa nội dung. Kết luận SR-02 cần đánh giá lại sau disclosure truy cập trước. |
+| T39.1 | Đạt (subtask) | Báo cáo gói và checksum có đủ; task cha T39 vẫn 90%/Đang làm, không tự nâng cha sang Hoàn thành. |
+| T41.1 | Đạt (subtask) | Hồ sơ clone sạch có; task cha T41 vẫn 93,3%/Đang làm. |
+| T41.2 | Đạt (subtask) | Audit manifest có hồ sơ; task cha T41 vẫn 93,3%/Đang làm. |
+| T42.1 | Đạt | T42 đang 100%/Chờ nghiệm thu; log demo PASS, `final_test_read: false`, 3 biến thể hoạt động. |
+
+## Task của Dũng chờ Kiệt duyệt
+
+Giữ cột L = `Chưa kiểm tra` cho tới khi Kiệt rà và phản hồi. Danh sách: `T23.2`, `T26.2`, `T28.1`, `T28.2`, `T31.1`, `T32.1`, `T34.1`, `T34.2`, `T36.1`, `T36.2`, `T38.1`, `T40.1`, `T43.1`, `T44.1`.
+
+Riêng T32.1: bằng chứng Kiệt đã xác nhận đóng băng chưa có trong hồ sơ hiện truy cập được.

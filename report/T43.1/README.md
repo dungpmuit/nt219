@@ -43,7 +43,7 @@ Bản kiểm kê dựa trên 20 mục checklist của Topic 01 và 7 nhóm sản
 
 1. Hoàn tất duyệt chéo hai chiều trên Google Sheet: Kiệt duyệt các task của Dũng (`T23.2`, `T26.2`, `T28.1`, `T28.2`, `T31.1`, `T32.1`, `T34.1`, `T34.2`, `T36.1`, `T36.2`, `T38.1`, `T40.1`, `T43.1`, `T44.1`); Dũng duyệt các task của Kiệt (`T33.2`, `T35.2`, `T37.1`, `T39.1`, `T41.1`, `T41.2`, `T42.1`).
 2. Chốt báo cáo và xuất PDF cuối ([T40.2](../T40.2/README.md)).
-3. Merge nhánh `codex/fix-t23-t26` vào `main` và đẩy tag `freeze-t32.1` lên remote.
-4. Hỏi giảng viên M1 có đủ cho SR-04 không.
+3. ~~Merge nhánh `codex/fix-t23-t26` vào `main` và đẩy tag `freeze-t32.1` lên remote.~~ Hoàn tất: `main` và `origin/main` ở `2da2793`; tag remote `freeze-t32.1` trỏ tới `91ea216`.
+4. Hỏi giảng viên M1 có đủ cho SR-04 không; thống nhất cách xử lý việc một phần `Attack_traces` đã được đọc trước final test (xem [T36.1](../T36.1/README.md)).
 5. Tập thuyết trình hai lần có bấm giờ ([T44.1](../T44.1/README.md)).
-6. Báo cáo giảng viên về việc một phần `Attack_traces` đã được đọc trước final test (xem [T36.1](../T36.1/README.md)) và xin đánh giá ảnh hưởng.
+6. Đối chiếu disclosure T40.1 trên Google Docs và bổ sung/liên kết minh chứng M12. Link M12 chưa có trong repo hoặc nội dung hiện được chia sẻ.
