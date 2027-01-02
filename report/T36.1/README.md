@@ -30,3 +30,5 @@ Mô hình chính đã chọn ở T32.1 (CNN seed 0, ngưỡng 0,113313): ROC-AUC
 Trước lượt chạy final test ngày 31/12/2026 (do Kiệt thực hiện), trong một phiên làm việc trước đó, Dũng đã đọc một phần dữ liệu/nhãn và thống kê liên quan đến `Attack_traces`. Do đó, phát biểu "final test hoàn toàn chưa được đọc trước đó" là **không chính xác**.
 
 Ảnh hưởng của việc đọc trước này đối với quy trình "chỉ mở một lần" cần được nhóm và giảng viên đánh giá. Các kết quả final test (T33.2, T36.1, T36.2) vẫn được tạo từ một lượt chạy duy nhất bằng `src.run_final test` tại commit `91ea216`, nhưng tính "mù" (blind) của tập đánh giá không còn nguyên vẹn như mô tả ban đầu.
+
+Bản tường trình chi tiết: [`report/T36.1/tuong_trinh_truy_cap.md`](tuong_trinh_truy_cap.md).
